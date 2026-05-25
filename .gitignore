@@ -40,9 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# AI / agent config files — local only, not for repo
-CLAUDE.md
-AGENTS.md
-GEMINI.md
-.claude/
-docs/superpowers/
+# AI / agent config files — temporarily enabled for laptop migration
+# CLAUDE.md
+# AGENTS.md
+# GEMINI.md
+# .claude/
+# docs/superpowers/
