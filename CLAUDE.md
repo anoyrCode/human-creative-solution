@@ -2,6 +2,69 @@
 
 ---
 
+## Setup Laptop Baru (Lanjutan dari Tahap 1-3)
+
+> Tahap 1-3 (install Node.js, Git, Docker Desktop, clone repo, pnpm install) sudah selesai.
+
+### Tahap 4 — Buat file `.env.local`
+
+Buat file `human-creative-solution/.env.local` (tidak ikut di repo, harus dibuat manual):
+
+```env
+NEXT_PUBLIC_DIRECTUS_URL=http://localhost:8055
+DIRECTUS_ADMIN_TOKEN=<salin dari laptop lama>
+REVALIDATE_SECRET=<salin dari laptop lama>
+```
+
+Untuk tahu nilai tepatnya: lihat file `.env.local` di laptop lama (folder `human-creative-solution/`).
+
+### Tahap 5 — Jalankan Directus (CMS lokal)
+
+```bash
+# Masuk folder directus (satu level di atas human-creative-solution)
+cd directus
+docker compose up -d
+```
+
+Tunggu ~15 detik. Buka `http://localhost:8055/admin`  
+Login: `admin@humancreativesolution.id` / `changeme-use-strong-password`
+
+Jika database kosong (fresh Docker volume), jalankan:
+
+```bash
+cd ../human-creative-solution
+pnpm setup:cms   # buat semua collections + permissions
+pnpm seed:cms    # isi data awal (services, jobs, site_settings)
+```
+
+### Tahap 6 — Jalankan dev server
+
+```bash
+cd human-creative-solution
+pnpm dev
+```
+
+Buka `http://localhost:3000` — semua halaman harus berjalan normal.
+
+### Tahap 7 — Setup Claude Code (opsional)
+
+Install Claude Code CLI, jalankan di folder `human-creative-solution/`.  
+`CLAUDE.md`, `AGENTS.md`, `PRD.md`, dan `docs/superpowers/` sudah ada di repo — langsung bisa dipakai.
+
+### Setelah semua berjalan
+
+Minta AI untuk menjalankan perintah berikut (re-exclude AI config dari GitHub):
+
+```bash
+git rm --cached CLAUDE.md AGENTS.md PRD.md
+git rm --cached -r docs/superpowers/
+# buka .gitignore, uncomment kembali 5 baris AI config di bagian bawah
+git commit -m "chore: re-exclude AI config files from repo"
+git push
+```
+
+---
+
 # HCS Web Redesign — Progress Log
 
 **Project:** Human Creative Solution (PT Handal Amanah Cipta Sukses) website redesign  
