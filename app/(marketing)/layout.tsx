@@ -2,6 +2,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { JsonLd } from '@/components/JsonLd';
 import ScrollProgress from '@/components/ui/ScrollProgress';
+import MotionProvider from '@/components/ui/MotionProvider';
 
 const SITE_URL = 'https://humancreativesolution.id';
 
@@ -31,12 +32,12 @@ export default function MarketingLayout({
   };
 
   return (
-    <>
+    <MotionProvider>
       <ScrollProgress />
       <JsonLd data={organizationSchema} />
       <Navbar />
       <main id="main-content" className="flex-1 pt-18">{children}</main>
       <Footer />
-    </>
+    </MotionProvider>
   );
 }

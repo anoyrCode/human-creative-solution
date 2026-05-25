@@ -45,7 +45,7 @@ export default function Partners({ partners }: Props) {
           <div className="flex flex-wrap items-center justify-center gap-12 lg:gap-20">
             {partners.map((partner, i) => (
               <motion.div
-                key={partner.id ?? `${partner.name}-${i}`}
+                key={`${partner.name}-${i}`}
                 initial={{ opacity: 0, y: 12, filter: 'blur(3px)' }}
                 whileInView={{ opacity: 0.85, y: 0, filter: 'blur(0px)' }}
                 whileHover={{ opacity: 1, filter: 'grayscale(0%)' }}

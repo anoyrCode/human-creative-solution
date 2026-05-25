@@ -39,27 +39,27 @@ export default function Hero() {
         {/* Ambient glow — top right */}
         <motion.div
           className="absolute -top-20 -right-20 w-[700px] h-[700px] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(203,164,71,0.18) 0%, transparent 60%)', y: glowTopY }}
+          style={{ background: 'radial-gradient(circle, rgba(203,164,71,0.18) 0%, transparent 60%)', y: glowTopY, willChange: 'transform' }}
         />
 
         {/* Ambient glow — bottom left */}
         <motion.div
           className="absolute -bottom-20 -left-10 w-[500px] h-[500px] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(203,164,71,0.10) 0%, transparent 65%)', y: glowBotY }}
+          style={{ background: 'radial-gradient(circle, rgba(203,164,71,0.10) 0%, transparent 65%)', y: glowBotY, willChange: 'transform' }}
         />
 
         {/* Decorative rings — right side, 3 layers */}
         <motion.div
           className="absolute top-1/2 -translate-y-1/2 right-[2%] w-[560px] h-[560px] rounded-full"
-          style={{ border: '1px solid rgba(203,164,71,0.18)', y: ring1Y }}
+          style={{ border: '1px solid rgba(203,164,71,0.18)', y: ring1Y, willChange: 'transform' }}
         />
         <motion.div
           className="absolute top-1/2 -translate-y-1/2 right-[2%] w-[400px] h-[400px] rounded-full"
-          style={{ border: '1px solid rgba(203,164,71,0.13)', y: ring2Y }}
+          style={{ border: '1px solid rgba(203,164,71,0.13)', y: ring2Y, willChange: 'transform' }}
         />
         <motion.div
           className="absolute top-1/2 -translate-y-1/2 right-[2%] w-[240px] h-[240px] rounded-full"
-          style={{ border: '1px solid rgba(203,164,71,0.08)', y: ring3Y }}
+          style={{ border: '1px solid rgba(203,164,71,0.08)', y: ring3Y, willChange: 'transform' }}
         />
 
         {/* Dot grid — top right */}

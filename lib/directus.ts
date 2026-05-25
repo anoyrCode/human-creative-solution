@@ -11,8 +11,12 @@ export async function getServices(): Promise<Service[]> {
 }
 
 export async function getServiceBySlug(slug: string): Promise<Service | null> {
-  const items = await directus.request(readItems('services', { filter: { slug: { _eq: slug }, status: { _eq: 'published' } } })) as Service[];
-  return items[0] ?? null;
+  const items = await directus.request(readItems('services', { filter: { slug: { _eq: slug }, status: { _eq: 'published' } } })) as (Service & { items: unknown[] })[];
+  if (!items[0]) return null;
+  const raw = items[0];
+  // Directus sometimes returns JSON string arrays as [{item:"..."}] — normalize
+  const normalizeArr = (arr: unknown[]) => arr.map(r => (r && typeof r === 'object' && 'item' in r ? (r as {item: string}).item : String(r)));
+  return { ...raw, items: normalizeArr(raw.items ?? []) };
 }
 
 export async function getNews(limit = 9): Promise<NewsArticle[]> {
@@ -29,8 +33,12 @@ export async function getJobs(): Promise<Job[]> {
 }
 
 export async function getJobBySlug(slug: string): Promise<Job | null> {
-  const items = await directus.request(readItems('jobs', { filter: { slug: { _eq: slug }, status: { _eq: 'open' } } })) as Job[];
-  return items[0] ?? null;
+  const items = await directus.request(readItems('jobs', { filter: { slug: { _eq: slug }, status: { _eq: 'open' } } })) as (Job & { requirements: unknown[]; benefits: unknown[] })[];
+  if (!items[0]) return null;
+  const raw = items[0];
+  // Directus sometimes returns JSON arrays as [{item:"..."}] — normalize to string[]
+  const normalizeArr = (arr: unknown[]) => arr.map(r => (r && typeof r === 'object' && 'item' in r ? (r as {item: string}).item : String(r)));
+  return { ...raw, requirements: normalizeArr(raw.requirements ?? []), benefits: normalizeArr(raw.benefits ?? []) };
 }
 
 export async function getPartners(): Promise<Partner[]> {

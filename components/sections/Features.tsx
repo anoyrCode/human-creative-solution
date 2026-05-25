@@ -87,7 +87,7 @@ export default function Features() {
           />
         </div>
 
-        {/* Blocky 2-col alternating cards — 3D tilt on hover */}
+        {/* Blocky 2-col alternating cards */}
         <div className="grid md:grid-cols-3 gap-4 md:gap-0">
           {features.map(({ Icon, num, title, description }, i) => (
             <motion.div
@@ -96,13 +96,10 @@ export default function Features() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-10%' }}
               transition={{ delay: i * 0.1, duration: 0.65, ease }}
+              className={`group relative overflow-hidden p-10 md:p-12 ${
+                i % 2 === 0 ? 'bg-ink-900' : 'bg-paper-pure'
+              } ${i === 0 ? 'md:rounded-l-3xl' : ''} ${i === features.length - 1 ? 'md:rounded-r-3xl' : ''}`}
             >
-              <TiltCard
-                intensity={5}
-                className={`group relative overflow-hidden p-10 md:p-12 h-full ${
-                  i % 2 === 0 ? 'bg-ink-900' : 'bg-paper-pure'
-                } ${i === 0 ? 'md:rounded-l-3xl' : ''} ${i === features.length - 1 ? 'md:rounded-r-3xl' : ''}`}
-              >
               {/* Ghost number */}
               <span
                 className="absolute -top-6 -right-2 font-display leading-none select-none pointer-events-none"
@@ -146,7 +143,6 @@ export default function Features() {
                   </span>
                 </div>
               </div>
-              </TiltCard>
             </motion.div>
           ))}
         </div>

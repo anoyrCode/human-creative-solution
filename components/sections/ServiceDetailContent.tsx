@@ -107,7 +107,7 @@ export default function ServiceDetailContent({ service }: Props) {
             <div>
               {service.items.map((item, i) => (
                 <motion.div
-                  key={item}
+                  key={`item-${i}`}
                   initial={{ opacity: 0, x: -8 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}

@@ -32,7 +32,7 @@ export default function LetterReveal({
         ) : (
           <motion.span
             key={i}
-            initial={{ opacity: 0, y: '0.5em', filter: 'blur(8px)' }}
+            initial={{ opacity: 0, y: '0.5em', filter: 'blur(3px)' }}
             whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             viewport={{ once: true, margin: '-15%' }}
             transition={{ delay: delay + i * stagger, duration, ease }}

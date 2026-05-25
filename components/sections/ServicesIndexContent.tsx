@@ -82,7 +82,7 @@ export default function ServicesIndexContent({ services }: Props) {
         {/* Ambient glow — top-right (breathing) */}
         <motion.div
           className="absolute -top-20 -right-20 w-96 h-96 rounded-full pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(203,164,71,0.18) 0%, transparent 70%)', y: glowTopY }}
+          style={{ background: 'radial-gradient(circle, rgba(203,164,71,0.18) 0%, transparent 70%)', y: glowTopY, willChange: 'transform, opacity' }}
           animate={{ scale: [1, 1.06, 1], opacity: [0.9, 1, 0.9] }}
           transition={{ duration: 8, ease: 'easeInOut', repeat: Infinity }}
           aria-hidden="true"
@@ -90,7 +90,7 @@ export default function ServicesIndexContent({ services }: Props) {
         {/* Ambient glow — bottom-left (breathing) */}
         <motion.div
           className="absolute -bottom-32 -left-20 w-md h-112 rounded-full pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(203,164,71,0.12) 0%, transparent 70%)', y: glowBotY }}
+          style={{ background: 'radial-gradient(circle, rgba(203,164,71,0.12) 0%, transparent 70%)', y: glowBotY, willChange: 'transform, opacity' }}
           animate={{ scale: [1, 1.08, 1], opacity: [0.85, 1, 0.85] }}
           transition={{ duration: 10, ease: 'easeInOut', repeat: Infinity, delay: 1 }}
           aria-hidden="true"

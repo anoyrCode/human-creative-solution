@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
-import { ReactNode, MouseEvent } from 'react';
+import { ReactNode, MouseEvent, useRef } from 'react';
 
 interface Props {
   children: ReactNode;
@@ -12,6 +12,7 @@ interface Props {
 export default function TiltCard({ children, className = '', intensity = 6 }: Props) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
+  const rafId = useRef<number>(0);
 
   const springConfig = { stiffness: 250, damping: 30, mass: 0.5 };
   const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [intensity, -intensity]), springConfig);
@@ -19,13 +20,17 @@ export default function TiltCard({ children, className = '', intensity = 6 }: Pr
 
   function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
-    const xPct = (e.clientX - rect.left) / rect.width - 0.5;
-    const yPct = (e.clientY - rect.top) / rect.height - 0.5;
-    x.set(xPct);
-    y.set(yPct);
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    cancelAnimationFrame(rafId.current);
+    rafId.current = requestAnimationFrame(() => {
+      x.set((clientX - rect.left) / rect.width - 0.5);
+      y.set((clientY - rect.top) / rect.height - 0.5);
+    });
   }
 
   function handleMouseLeave() {
+    cancelAnimationFrame(rafId.current);
     x.set(0);
     y.set(0);
   }
@@ -34,7 +39,13 @@ export default function TiltCard({ children, className = '', intensity = 6 }: Pr
     <motion.div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ rotateX, rotateY, transformStyle: 'preserve-3d', transformPerspective: 1200 }}
+      style={{
+        rotateX,
+        rotateY,
+        transformStyle: 'preserve-3d',
+        transformPerspective: 1200,
+        willChange: 'transform',
+      }}
       className={className}
     >
       {children}
