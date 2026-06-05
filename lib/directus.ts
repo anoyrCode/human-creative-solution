@@ -33,12 +33,20 @@ export async function getJobs(): Promise<Job[]> {
 }
 
 export async function getJobBySlug(slug: string): Promise<Job | null> {
-  const items = await directus.request(readItems('jobs', { filter: { slug: { _eq: slug }, status: { _eq: 'open' } } })) as (Job & { requirements: unknown[]; benefits: unknown[] })[];
+  const items = await directus.request(readItems('jobs', { filter: { slug: { _eq: slug }, status: { _eq: 'open' } } })) as (Job & {
+    requirements: unknown[]; responsibilities: unknown[]; must_have: unknown[]; nice_to_have: unknown[]; benefits: unknown[];
+  })[];
   if (!items[0]) return null;
   const raw = items[0];
-  // Directus sometimes returns JSON arrays as [{item:"..."}] — normalize to string[]
   const normalizeArr = (arr: unknown[]) => arr.map(r => (r && typeof r === 'object' && 'item' in r ? (r as {item: string}).item : String(r)));
-  return { ...raw, requirements: normalizeArr(raw.requirements ?? []), benefits: normalizeArr(raw.benefits ?? []) };
+  return {
+    ...raw,
+    requirements: normalizeArr(raw.requirements ?? []),
+    responsibilities: normalizeArr(raw.responsibilities ?? []),
+    must_have: normalizeArr(raw.must_have ?? []),
+    nice_to_have: normalizeArr(raw.nice_to_have ?? []),
+    benefits: normalizeArr(raw.benefits ?? []),
+  };
 }
 
 export async function getPartners(): Promise<Partner[]> {

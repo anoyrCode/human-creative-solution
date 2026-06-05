@@ -158,15 +158,140 @@ export default function JobDetailContent({ job }: Props) {
                 className="font-display italic font-normal text-paper leading-[1.1] tracking-[-0.02em]"
                 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 3rem)' }}
               >
-                &ldquo;{job.description}&rdquo;
+                &ldquo;{job.description.replace(/<[^>]+>/g, '').trim()}&rdquo;
               </motion.p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Requirements ────────────────────────────────────── */}
-      {job.requirements && job.requirements.length > 0 && (
+      {/* ── Role at a glance (editorial 3-column) — driven by Directus ──── */}
+      {(() => {
+        const cols = [
+          { title: 'Responsibilities', items: job.responsibilities ?? [] },
+          { title: 'Must Have',        items: job.must_have ?? [] },
+          { title: 'Nice to have',     items: job.nice_to_have ?? [] },
+        ].filter((c) => c.items.length > 0);
+        if (cols.length === 0) return null;
+        return (
+          <section
+            className="py-section-md relative overflow-hidden"
+            style={{ background: 'linear-gradient(180deg, #faf8f3 0%, #f4ecd1 100%)' }}
+          >
+            <div
+              className="absolute -top-40 -right-32 w-[560px] h-[560px] rounded-full pointer-events-none"
+              style={{ background: 'radial-gradient(circle, rgba(203,164,71,0.10) 0%, transparent 70%)' }}
+              aria-hidden="true"
+            />
+            <div
+              className="absolute -bottom-32 -left-24 w-[420px] h-[420px] rounded-full pointer-events-none"
+              style={{ background: 'radial-gradient(circle, rgba(203,164,71,0.06) 0%, transparent 70%)' }}
+              aria-hidden="true"
+            />
+
+            <div className="relative max-w-330 mx-auto px-6 md:px-10 lg:px-16">
+              {/* Section eyebrow + Fraunces headline */}
+              <div className="grid lg:grid-cols-12 gap-10 mb-16">
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-15%' }}
+                  transition={{ duration: 0.6, ease }}
+                  className="lg:col-span-7"
+                >
+                  <div className="flex items-center gap-3 mb-6">
+                    <span className="w-8 h-px bg-brand-gold block" />
+                    <span className="font-mono text-[0.7rem] tracking-[0.15em] uppercase text-brand-gold-deep">
+                      Role at a glance
+                    </span>
+                  </div>
+                  <h2
+                    className="font-display font-normal text-ink-900 leading-[0.95] tracking-tight"
+                    style={{ fontSize: 'clamp(2rem, 4.2vw, 3.5rem)' }}
+                  >
+                    What you&apos;ll{' '}
+                    <span className="italic text-brand-gold-deep">bring.</span>
+                  </h2>
+                </motion.div>
+                <motion.p
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-15%' }}
+                  transition={{ delay: 0.12, duration: 0.6, ease }}
+                  className="lg:col-span-5 lg:pt-8 font-sans text-base text-ink-500 leading-[1.65]"
+                >
+                  A breakdown of what the role asks of you — what you&apos;ll own, what we need from day one, and what would set you apart.
+                </motion.p>
+              </div>
+
+              {/* Editorial 3-column */}
+              <div className={`grid gap-px bg-ink-200 border border-ink-200 rounded-2xl overflow-hidden ${cols.length === 3 ? 'lg:grid-cols-3' : cols.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-1'}`}>
+                {cols.map((col, ci) => (
+                  <motion.div
+                    key={col.title}
+                    initial={{ opacity: 0, y: 20, filter: 'blur(4px)' }}
+                    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    viewport={{ once: true, margin: '-10%' }}
+                    transition={{ delay: ci * 0.12, duration: 0.7, ease }}
+                    className="bg-paper relative flex flex-col"
+                  >
+                    {/* Ghost watermark number */}
+                    <span
+                      className="absolute -top-4 -right-2 font-display italic leading-none select-none pointer-events-none"
+                      style={{
+                        fontSize: 'clamp(7rem, 14vw, 11rem)',
+                        color: 'rgba(203,164,71,0.10)',
+                      }}
+                      aria-hidden
+                    >
+                      {String(ci + 1).padStart(2, '0')}
+                    </span>
+
+                    {/* Header */}
+                    <div className="relative px-8 pt-10 pb-7">
+                      <div className="flex items-center gap-2.5 mb-4">
+                        <span className="font-mono text-[0.65rem] tracking-[0.2em] uppercase text-brand-gold-deep">
+                          N°&nbsp;{String(ci + 1).padStart(2, '0')}
+                        </span>
+                        <span className="h-px flex-1 bg-brand-gold/30" />
+                      </div>
+                      <h3
+                        className="font-display font-normal text-ink-900 leading-[1.05] tracking-tight"
+                        style={{ fontSize: 'clamp(1.5rem, 2.2vw, 1.875rem)' }}
+                      >
+                        {col.title}
+                      </h3>
+                      <span className="block w-10 h-0.5 bg-brand-gold mt-5" />
+                    </div>
+
+                    {/* Items */}
+                    <ul className="relative flex-1 flex flex-col border-t border-ink-100">
+                      {col.items.map((item, i) => (
+                        <li
+                          key={i}
+                          className="group relative flex gap-4 px-8 py-4 border-b border-ink-100 last:border-b-0 hover:pl-10 transition-[padding] duration-300"
+                          style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
+                        >
+                          <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-6 bg-brand-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                          <span className="font-mono text-[0.65rem] tracking-[0.15em] text-brand-gold/50 group-hover:text-brand-gold-deep shrink-0 pt-1 w-6 transition-colors duration-300">
+                            {String(i + 1).padStart(2, '0')}
+                          </span>
+                          <p className="font-sans text-sm text-ink-700 leading-[1.65] group-hover:text-ink-900 transition-colors duration-300">
+                            {item}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* ── Requirements (legacy) ─────────────────────────────── */}
+      {(!job.responsibilities?.length && !job.must_have?.length && !job.nice_to_have?.length) && job.requirements && job.requirements.length > 0 && (
         <section
           className="py-section-md"
           style={{ background: 'linear-gradient(180deg, #ffffff 0%, #faf8f3 100%)' }}

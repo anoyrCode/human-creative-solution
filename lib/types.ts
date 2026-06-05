@@ -34,6 +34,9 @@ export interface Job {
   open_positions: number;
   description: string;
   requirements: string[];
+  responsibilities: string[];
+  must_have: string[];
+  nice_to_have: string[];
   benefits: string[];
   posted_at: string;
   status: 'open' | 'closed';
