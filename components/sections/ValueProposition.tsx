@@ -8,7 +8,7 @@ import LetterReveal from '@/components/ui/LetterReveal';
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const stats = [
-  { Icon: Users, end: 50, suffix: '+', label: 'Clients Served' },
+  { Icon: Users, end: 25, suffix: '+', label: 'Clients Served' },
   { Icon: LayoutGrid, end: 4, suffix: '', label: 'Core Services' },
   { Icon: CalendarDays, end: 3, suffix: '+', label: 'Years Active' },
 ];
