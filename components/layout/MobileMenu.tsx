@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -40,9 +41,15 @@ export default function MobileMenu({ open, onClose, links }: Props) {
           >
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-5 border-b border-ink-200">
-              <span className="font-display text-ink-900 text-base font-medium">
-                Human Creative Solution
-              </span>
+              <Image
+                src="/logo.png"
+                alt="Human Creative Solution"
+                width={80}
+                height={40}
+                sizes="80px"
+                className="h-10 w-auto"
+                style={{ width: 'auto', height: '40px' }}
+              />
               <button
                 onClick={onClose}
                 className="p-2 text-ink-500 hover:text-ink-900 transition-colors"

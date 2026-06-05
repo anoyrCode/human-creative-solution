@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import Link from 'next/link';
 import { MapPin, Phone, Mail } from 'lucide-react';
 
@@ -61,17 +62,35 @@ export default function Footer() {
             transition={{ duration: 0.7, ease }}
             className="lg:col-span-1"
           >
-            <p className="font-display text-xl font-medium text-paper mb-2">
-              Human Creative Solution
-            </p>
+            <Image
+              src="/logo.png"
+              alt="Human Creative Solution"
+              width={128}
+              height={64}
+              sizes="128px"
+              className="h-16 w-auto mb-3"
+              style={{ width: 'auto', height: '64px' }}
+            />
             <p className="font-mono text-[0.7rem] tracking-[0.15em] text-ink-500 uppercase mb-8">
               Smart HAC&apos;S for Smarter Business
             </p>
             <div className="flex items-center gap-4">
-              <a href="#" aria-label="LinkedIn" className="text-ink-300 hover:text-brand-gold transition-colors duration-200">
+              <a
+                href="https://id.linkedin.com/company/human-creative-solution"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="text-ink-300 hover:text-brand-gold transition-colors duration-200"
+              >
                 <LinkedInIcon />
               </a>
-              <a href="#" aria-label="Instagram" className="text-ink-300 hover:text-brand-gold transition-colors duration-200">
+              <a
+                href="https://www.instagram.com/humancreativesolution/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="text-ink-300 hover:text-brand-gold transition-colors duration-200"
+              >
                 <InstagramIcon />
               </a>
               <a href="#" aria-label="Facebook" className="text-ink-300 hover:text-brand-gold transition-colors duration-200">

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Menu } from 'lucide-react';
 import MobileMenu from './MobileMenu';
@@ -35,11 +36,17 @@ export default function Navbar() {
       >
         <div className="max-w-330 mx-auto px-6 md:px-10 lg:px-16 flex items-center justify-between h-18">
           {/* Logo */}
-          <Link
-            href="/"
-            className="font-display text-ink-900 text-lg font-medium tracking-tight"
-          >
-            Human Creative Solution
+          <Link href="/" aria-label="Human Creative Solution — Home" className="block">
+            <Image
+              src="/logo.png"
+              alt="Human Creative Solution"
+              width={104}
+              height={52}
+              priority
+              sizes="104px"
+              className="h-13 w-auto"
+              style={{ width: 'auto', height: '52px' }}
+            />
           </Link>
 
           {/* Desktop Nav */}
