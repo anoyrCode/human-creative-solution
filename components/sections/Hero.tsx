@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Users, LayoutGrid, MapPin } from 'lucide-react';
 import CountUp from '@/components/ui/CountUp';
@@ -100,11 +101,13 @@ export default function Hero() {
             WebkitMaskImage: 'linear-gradient(to left, black 0%, black 30%, transparent 100%)',
           }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80"
             alt=""
-            className="w-full h-full object-cover"
+            fill
+            priority
+            sizes="45vw"
+            className="object-cover"
             style={{ filter: 'grayscale(0.5) sepia(0.4) brightness(1.1) opacity(0.45)' }}
           />
         </div>
@@ -114,11 +117,12 @@ export default function Hero() {
           className="absolute top-1/2 -translate-y-1/2 right-[2%] w-60 h-60 rounded-full overflow-hidden"
           style={{ border: '1px solid rgba(203,164,71,0.35)', y: ring3Y }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src="https://images.unsplash.com/photo-1664575602807-ed01ce93b5a4?w=800&q=80"
             alt=""
-            className="w-full h-full object-cover"
+            fill
+            sizes="240px"
+            className="object-cover"
             style={{ filter: 'grayscale(0.6) sepia(0.3) brightness(1.05)' }}
           />
           <div
@@ -256,7 +260,7 @@ export default function Hero() {
                     className="font-display font-normal text-brand-gold leading-none block mb-1"
                     style={{ fontSize: '3.25rem' }}
                   >
-                    <CountUp end={50} suffix="+" />
+                    <CountUp end={25} suffix="+" />
                   </span>
                   <p className="font-sans text-xs text-ink-400">Businesses across Indonesia</p>
                 </motion.div>

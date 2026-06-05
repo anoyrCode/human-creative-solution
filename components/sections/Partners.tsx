@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import type { Partner } from '@/lib/types';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -56,19 +57,25 @@ export default function Partners({ partners }: Props) {
                 {partner.logo ? (
                   partner.website_url ? (
                     <a href={partner.website_url} target="_blank" rel="noopener noreferrer" aria-label={partner.name}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <Image
                         src={`${process.env.NEXT_PUBLIC_DIRECTUS_URL}/assets/${partner.logo}`}
                         alt={partner.name}
+                        width={200}
+                        height={64}
+                        sizes="200px"
                         className="h-16 w-auto object-contain"
+                        style={{ width: 'auto', height: '64px' }}
                       />
                     </a>
                   ) : (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
+                    <Image
                       src={`${process.env.NEXT_PUBLIC_DIRECTUS_URL}/assets/${partner.logo}`}
                       alt={partner.name}
+                      width={200}
+                      height={64}
+                      sizes="200px"
                       className="h-16 w-auto object-contain"
+                      style={{ width: 'auto', height: '64px' }}
                     />
                   )
                 ) : null}

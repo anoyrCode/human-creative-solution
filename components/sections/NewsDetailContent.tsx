@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Calendar, User, ArrowLeft, Check, Copy } from 'lucide-react';
 import type { NewsArticle } from '@/lib/types';
@@ -115,12 +116,15 @@ export default function NewsDetailContent({ article }: Props) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.7, ease }}
+              className="relative w-full aspect-16/7 rounded-2xl overflow-hidden"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={`${process.env.NEXT_PUBLIC_DIRECTUS_URL}/assets/${article.cover_image}`}
                 alt={article.title}
-                className="w-full aspect-16/7 object-cover rounded-2xl"
+                fill
+                priority
+                sizes="(max-width: 1320px) 100vw, 1320px"
+                className="object-cover"
               />
             </motion.div>
           </div>

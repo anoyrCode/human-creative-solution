@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import type { NewsArticle } from '@/lib/types';
@@ -188,12 +189,16 @@ export default function NewsIndexContent({ articles }: Props) {
 
                     <div className="lg:col-span-5 order-1 lg:order-2">
                       {featured.cover_image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={`${process.env.NEXT_PUBLIC_DIRECTUS_URL}/assets/${featured.cover_image}`}
-                          alt={featured.title}
-                          className="w-full aspect-[4/3] object-cover rounded-2xl"
-                        />
+                        <div className="relative w-full aspect-4/3 rounded-2xl overflow-hidden">
+                          <Image
+                            src={`${process.env.NEXT_PUBLIC_DIRECTUS_URL}/assets/${featured.cover_image}`}
+                            alt={featured.title}
+                            fill
+                            priority
+                            sizes="(max-width: 1024px) 100vw, 40vw"
+                            className="object-cover"
+                          />
+                        </div>
                       ) : (
                         <div className="aspect-[4/3] bg-brand-gold/15 border border-brand-gold/30 rounded-2xl flex items-center justify-center">
                           <span
@@ -256,12 +261,15 @@ export default function NewsIndexContent({ articles }: Props) {
                             {String(i + 2).padStart(2, '0')}
                           </span>
                           {article.cover_image ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
-                              src={`${process.env.NEXT_PUBLIC_DIRECTUS_URL}/assets/${article.cover_image}`}
-                              alt={article.title}
-                              className="w-full aspect-video object-cover transition-transform duration-700 group-hover:scale-105"
-                            />
+                            <div className="relative w-full aspect-video overflow-hidden">
+                              <Image
+                                src={`${process.env.NEXT_PUBLIC_DIRECTUS_URL}/assets/${article.cover_image}`}
+                                alt={article.title}
+                                fill
+                                sizes="(max-width: 768px) 100vw, 33vw"
+                                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                              />
+                            </div>
                           ) : (
                             <div className="aspect-video bg-ink-900 flex items-center justify-center">
                               <span
