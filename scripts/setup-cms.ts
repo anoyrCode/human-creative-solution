@@ -41,6 +41,14 @@ async function api(token: string, method: string, path: string, body?: unknown):
   return true;
 }
 
+async function apiGet<T>(token: string, path: string): Promise<T | null> {
+  const r = await fetch(`${BASE}${path}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!r.ok) return null;
+  return ((await r.json()) as { data: T }).data;
+}
+
 // ── types ──────────────────────────────────────────────────────────────────
 
 type Field = {
@@ -224,7 +232,7 @@ const SCHEMA: CollDef[] = [
     collection: 'partners',
     icon: 'handshake',
     fields: [
-      { field: 'name',        type: 'string',  meta: { interface: 'input', required: true } },
+      { field: 'name',        type: 'string',  meta: { interface: 'input', required: false } },
       { field: 'logo',        type: 'uuid',    meta: { interface: 'file-image', special: ['file'] } },
       { field: 'website_url', type: 'string',  meta: { interface: 'input' } },
       { field: 'order',       type: 'integer', schema: { default_value: 0 },       meta: { interface: 'input' } },
@@ -279,24 +287,62 @@ async function setupRelations(token: string): Promise<void> {
     meta: { junction_field: null },
   });
   console.log('  job_applications.job_id → jobs ✓');
+
+  // partners.logo → directus_files
+  // A uuid field with special:['file'] does NOT auto-create the FK relation,
+  // so the admin file picker selects an image but never binds it. Create it explicitly.
+  await api(token, 'POST', '/relations', {
+    collection: 'partners',
+    field: 'logo',
+    related_collection: 'directus_files',
+    schema: { on_delete: 'SET NULL' },
+    meta: { sort_field: null },
+  });
+  console.log('  partners.logo → directus_files ✓');
 }
 
 // ── public access ──────────────────────────────────────────────────────────
-// Directus 11 uses Policies for access control.
-// These POST /permissions calls work on Directus 10 and in legacy-compat mode on 11.
-// If they fail, configure via: Settings → Access Control → Public Policy.
+// Directus 11 uses Policies (not roles) for access control. Public permissions
+// must be attached to the built-in Public policy ($t:public_label), otherwise
+// the frontend gets 403 on collections AND on /assets (image URLs).
+// directus_files read is required so partner logos / news covers render.
 
-const PUBLIC_READ   = ['services', 'news', 'jobs', 'partners', 'site_settings', 'pages'] as const;
+const PUBLIC_READ   = ['services', 'news', 'jobs', 'partners', 'site_settings', 'pages', 'directus_files'] as const;
 const PUBLIC_CREATE = ['contact_submissions', 'job_applications'] as const;
+
+async function getPublicPolicyId(token: string): Promise<string | null> {
+  const policies = await apiGet<{ id: string; name: string }[]>(
+    token,
+    '/policies?fields=id,name&limit=-1',
+  );
+  return policies?.find((p) => p.name === '$t:public_label')?.id ?? null;
+}
 
 async function setupPublicAccess(token: string): Promise<void> {
   console.log('\nPublic access:');
+
+  const policy = await getPublicPolicyId(token);
+  if (!policy) {
+    console.warn('  ⚠  Public policy not found — configure via Settings → Access Control → Public.');
+    return;
+  }
+
+  // Skip permissions that already exist (Directus does not dedupe permission rows).
+  const existing = (await apiGet<{ collection: string; action: string }[]>(
+    token,
+    `/permissions?fields=collection,action&filter[policy][_eq]=${policy}&limit=-1`,
+  )) ?? [];
+  const has = (coll: string, action: string) =>
+    existing.some((p) => p.collection === coll && p.action === action);
+
   for (const coll of PUBLIC_READ) {
-    const ok = await api(token, 'POST', '/permissions', { role: null, collection: coll, action: 'read', fields: '*', permissions: {} });
+    if (has(coll, 'read')) { console.log(`  read  ${coll} (exists)`); continue; }
+    const ok = await api(token, 'POST', '/permissions', { policy, collection: coll, action: 'read', fields: ['*'], permissions: {}, validation: {} });
     console.log(`  read  ${coll} ${ok ? '✓' : '(see admin UI)'}`);
   }
   for (const coll of PUBLIC_CREATE) {
-    const ok = await api(token, 'POST', '/permissions', { role: null, collection: coll, action: 'create', fields: '*', permissions: {} });
+    if (has(coll, 'create')) { console.log(`  create ${coll} (exists)`); continue; }
+    const ok = await api(token, 'POST', '/permissions', { policy, collection: coll, action: 'create', fields: ['*'], permissions: {}, validation: {} });
     console.log(`  create ${coll} ${ok ? '✓' : '(see admin UI)'}`);
   }
 }
