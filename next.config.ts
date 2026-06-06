@@ -14,6 +14,17 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
+  // Allow the dev server to be reached through an ngrok tunnel. Without this,
+  // Next.js 16 blocks cross-origin dev requests, so client JS never hydrates and
+  // framer-motion content stays at its initial opacity:0 (page looks empty).
+  // Wildcards match any ngrok session subdomain, so no need to update per run.
+  allowedDevOrigins: [
+    "**.ngrok-free.dev",
+    "**.ngrok-free.app",
+    "**.ngrok.dev",
+    "**.ngrok.app",
+    "**.ngrok.io",
+  ],
   images: {
     dangerouslyAllowLocalIP: directusIsLocal,
     remotePatterns: [
