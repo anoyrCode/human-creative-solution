@@ -44,8 +44,7 @@ export default function Navbar() {
               height={52}
               priority
               sizes="104px"
-              className="h-13 w-auto"
-              style={{ width: 'auto', height: '52px' }}
+              className="h-11 md:h-13 w-auto"
             />
           </Link>
 
