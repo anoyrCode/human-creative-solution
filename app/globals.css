@@ -52,6 +52,12 @@
   --color-brand-gold-deep: #a8862f;
   --color-brand-gold-tint: #f7efd9;
 
+  /* ── HCS Warm Accent (terracotta — secondary, human/handmade feel) ── */
+  --color-terracotta: #c97b5c;
+  --color-terracotta-soft: #e8b09a;
+  --color-terracotta-deep: #a85e3f;
+  --color-terracotta-tint: #fbe5d9;
+
   /* ── HCS Ink Neutrals ── */
   --color-ink-900: #0e0e0c;
   --color-ink-700: #2a2a26;

@@ -15,7 +15,15 @@ export async function getServiceBySlug(slug: string): Promise<Service | null> {
   if (!items[0]) return null;
   const raw = items[0];
   // Directus sometimes returns JSON string arrays as [{item:"..."}] — normalize
-  const normalizeArr = (arr: unknown[]) => arr.map(r => (r && typeof r === 'object' && 'item' in r ? (r as {item: string}).item : String(r)));
+  const normalizeArr = (arr: unknown[]): string[] => arr.map(r => {
+    if (typeof r === 'string') return r;
+    if (r && typeof r === 'object') {
+      const o = r as Record<string, unknown>;
+      const v = o.item ?? o.title ?? o.value ?? o.text ?? o.name ?? Object.values(o).find(x => typeof x === 'string');
+      return typeof v === 'string' ? v : String(r);
+    }
+    return String(r);
+  });
   return { ...raw, items: normalizeArr(raw.items ?? []) };
 }
 
@@ -38,7 +46,15 @@ export async function getJobBySlug(slug: string): Promise<Job | null> {
   })[];
   if (!items[0]) return null;
   const raw = items[0];
-  const normalizeArr = (arr: unknown[]) => arr.map(r => (r && typeof r === 'object' && 'item' in r ? (r as {item: string}).item : String(r)));
+  const normalizeArr = (arr: unknown[]): string[] => arr.map(r => {
+    if (typeof r === 'string') return r;
+    if (r && typeof r === 'object') {
+      const o = r as Record<string, unknown>;
+      const v = o.item ?? o.title ?? o.value ?? o.text ?? o.name ?? Object.values(o).find(x => typeof x === 'string');
+      return typeof v === 'string' ? v : String(r);
+    }
+    return String(r);
+  });
   return {
     ...raw,
     requirements: normalizeArr(raw.requirements ?? []),

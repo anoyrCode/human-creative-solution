@@ -457,6 +457,130 @@ docker compose up -d    # tunggu ~15 detik
 
 ---
 
+### ✅ Sesi 2026-06-08 — Fix Partners Logo, ngrok, Footer, Hero (Selesai)
+
+#### Partners logo — 3 akar masalah (akibat Docker volume fresh di laptop baru)
+Semua sudah diperbaiki via API **dan** dimasukkan ke `setup-cms.ts` biar otomatis saat fresh install:
+1. **Relasi `partners.logo → directus_files` hilang** → file picker di admin bisa pilih gambar tapi tidak ke-bind. Fix: dibuat via API + ditambah ke `setupRelations()`.
+2. **`directus_files` tidak punya public read** → `/assets/{uuid}` return 403 → gambar broken di frontend. Fix: ditambah ke `PUBLIC_READ`.
+3. **`next/image` tolak `localhost:8055`** → perlu restart dev server + Next.js 16 blokir IP lokal (SSRF). Fix: `dangerouslyAllowLocalIP` di `next.config.ts` (aktif HANYA kalau Directus di localhost/127.0.0.1).
+- Field `name` Partners → `required: false` (opsional) di `setup-cms.ts` + admin UI.
+
+#### `scripts/setup-cms.ts` — refactor
+- Tambah helper `apiGet<T>()` (baca data, bukan cuma boolean).
+- `setupRelations()` → tambah `partners.logo → directus_files` (`on_delete: SET NULL`).
+- `setupPublicAccess()` ditulis ulang jadi **Directus 11 policy-based**: cari Public policy lewat `name === '$t:public_label'`, lalu POST permissions dengan `policy` (bukan `role: null` gaya Directus 10). **Idempotent** — skip permission yang sudah ada. `directus_files` masuk `PUBLIC_READ`.
+
+#### `next.config.ts`
+- `images.dangerouslyAllowLocalIP: directusIsLocal` — `directusIsLocal` = hostname `localhost`/`127.0.0.1`. Production (domain asli) otomatis mati.
+- `allowedDevOrigins: ["**.ngrok-free.dev", "**.ngrok-free.app", "**.ngrok.dev", "**.ngrok.app", "**.ngrok.io"]` — wildcard, tidak perlu update tiap ganti sesi ngrok.
+
+#### Diagnosis ngrok — konten "hilang"
+- Gejala: lewat ngrok semua konten foreground lenyap (cuma background dekoratif yang muncul).
+- Sebab: **hydration gagal**. Next.js 16 blokir request lintas-origin di mode dev → JS client tidak jalan → elemen framer-motion stuck di `initial opacity:0`. SSR HTML sebenarnya lengkap.
+- Domain ngrok free sekarang TLD-nya **`.ngrok-free.dev`** (bukan `.app`).
+- Fix: `allowedDevOrigins` (di atas). Catatan: untuk demo stabil idealnya `pnpm build` + `pnpm start`, bukan dev mode lewat tunnel.
+
+#### `components/layout/Footer.tsx`
+- Copyright `© 2023` → `© 2026`.
+- Ikon **Facebook dihapus**, diganti **WhatsApp** (`https://wa.me/6287833219823` → +62 878-3321-9823). Urutan sosial: LinkedIn · Instagram · WhatsApp.
+
+#### `components/layout/Navbar.tsx`
+- Logo dibuat **responsif**: `h-11 md:h-13` (44px mobile / 52px desktop). Inline `style` yang konflik dihapus → warning aspect-ratio `/logo.png` ikut hilang.
+
+#### `lib/directus.ts` — `normalizeArr` (fix `[object Object]`)
+- Field `items` service di Directus bentuknya `{title: "..."}`, tapi normalizer lama cuma baca key `item` → `String(object)` → `[object Object]` di halaman detail service ("What we offer").
+- Fix: `normalizeArr` sekarang baca key `item`/`title`/`value`/`text`/`name`, atau string pertama di object. Otomatis melindungi field Jobs (requirements/responsibilities/must_have/nice_to_have/benefits) juga.
+
+#### `components/sections/Hero.tsx` — jarak ke navbar
+- `min-h-[92vh] flex items-center py-section-lg` → `min-h-[82vh] flex items-start pt-24 pb-section-lg`.
+- Konten mulai dari atas (bukan ditengahkan), ~96px dari atas = ~24px di bawah navbar (sebelumnya ada gap besar karena centering).
+
+#### Ruflo (di luar repo)
+- Ruflo V3 (meta-harness multi-agent untuk Claude Code) di-install di folder **terpisah** `c:\Users\daiya\ruflo` via `npx ruflo@latest init`. Terisolasi — `CLAUDE.md` HCS tidak tersentuh. Belum dijalankan (`daemon/memory/swarm` masih opsional).
+
+#### Commit sesi ini
+- `43b46da` fix partner logo: directus file relation + local image optimization
+- `1f8ad02` footer: swap facebook for whatsapp link, bump copyright to 2026
+- `2a74ee8` navbar: shrink logo on mobile
+- `b5f1f0d` allow ngrok origins for dev server
+- **Belum di-commit:** `lib/directus.ts` (normalizeArr) + `Hero.tsx` (spacing).
+- Branch `main` ahead beberapa commit dari `origin/main` — **belum di-push**.
+
+---
+
+### ✅ Sesi 2026-06-10 — Redesign exploration: warm terracotta → dark luxury (In Progress)
+
+#### Konteks
+- Klien feedback: website terlalu "formal, kaku, corporate". User minta soften.
+- Eksplorasi 2 arah: **warm/human (terracotta)** ditolak ("ada pink-pinknya"), pivot ke **dark luxury (hitam + sedikit gold)** — Rolex/Hennessy/luxury-hotel feel.
+
+#### Arah 1 — Warm Terracotta (DITOLAK — kepink-pinkan)
+**Hero live sekarang ([components/sections/Hero.tsx](components/sections/Hero.tsx)) masih versi ini — perlu di-revert atau ditimpa dengan HeroLuxe kalau dark luxury di-approve.**
+
+Yang dipasang:
+- Hero diganti: skyscraper photo → team collab photo Unsplash `1552664730-d307ca884978`
+- Palet: gold + terracotta `#c97b5c` + peach gradient
+- Organic blob SVG rotating, hand-drawn squiggle underline di "potential."
+- Eyebrow italic Fraunces "hello — we're HCS, glad you're here." (BUKAN PRD verbatim)
+- Sticker badges miring (25+ happy clients / made with care in Sidoarjo)
+- Microcopy conversational ("Whether you're starting up, scaling up...")
+- Token terracotta ditambah ke `app/globals.css`: `--color-terracotta` / `-soft` / `-deep` / `-tint`
+
+#### Arah 2 — Dark Luxury (PREVIEW di `/preview`, BELUM live)
+Filosofi: full black `#0a0908` + sparse gold accent. Whispered, exclusive, refined — bukan playful, bukan corporate.
+
+**Design system:**
+- BG: `#0a0908` flat (lebih dalam dari ink-900 `#0e0e0c`)
+- Accent gold: `#cba447` sparing — thin hairlines, faint radial glows, italic gold pada 1 kata kunci per headline
+- Tipografi: Fraunces `font-light` (lebih tipis = lebih luxe), body warm cream `#f0ebde`, muted `#a8a89f`
+- Label monospace ALL CAPS tracking `0.4em` (engraved feel)
+- Numbering: Roman numerals (I · II · III · IV · V), copyright `© MMXXVI`
+- Shapes: thin gold hairlines top/bottom section + warm radial glow + gold corner brackets — TIDAK ADA blob, squiggle, sticker, tape, terracotta
+- Motion: slow 0.9–1s, no springs, no bouncy. Hover = expand hairline `w-10` → `w-20`, scale icon halus 1.1
+- Copy: restrained & whispered ("We do not hand off decks. *We remain.*" / "We accept a limited number of *new engagements* each year.")
+
+**Files baru di `components/experimental/`:**
+- `HeroLuxe.tsx` — portrait dengan gold corner bracket, stat row Roman numerals (25+ / IV / III), caption "Quietly, with great care."
+- `NavbarLuxe.tsx` — dark navbar, labels: Practice / Disciplines / Journal / Careers / Contact
+- `ValuePropositionX.tsx` — 3 principles (Discretion / Continuity / Precision)
+- `FeaturesX.tsx` — 3-col hairline-divided
+- `BenefitsX.tsx` — editorial list "We are not the largest firm... *however, the one that picks up the phone.*"
+- `ServicesGridX.tsx` — 2×2 hairline grid, "Four disciplines, *one quiet standard*."
+- `CTASectionX.tsx` — centered, "We accept a limited number of *new engagements* each year."
+- `FooterX.tsx` — full dark dengan sign-off italic gold
+
+**Route preview:**
+- `app/preview/page.tsx` — di luar `(marketing)` group biar bisa pakai NavbarLuxe + FooterX tanpa konflik. Floating "Concept · Dark Luxe / ← Live" badge di pojok kanan bawah.
+
+#### Status untuk Lanjutan di Laptop Baru
+
+**State live (`/`):**
+- Hero pakai versi terracotta (yang ditolak klien). **Perlu di-revert/ditimpa.**
+- Section lain (ValueProposition, Features, Benefits, ServicesGrid, CTASection, Footer) **belum berubah** — masih versi gold+cream editorial dari sesi sebelumnya.
+
+**State preview (`/preview`):**
+- Full dark luxury homepage end-to-end (Hero + Value + Features + Benefits + Services + CTA + Footer + NavbarLuxe).
+
+**Belum dilakukan (tunggu approval klien dulu):**
+1. Replace `Hero.tsx` live dengan content `HeroLuxe.tsx`
+2. Replace 6 section files asli dengan content dari `experimental/*X.tsx`
+3. Replace `Navbar.tsx` + `Footer.tsx` dengan versi Luxe
+4. Apply pola dark luxury ke subpages (About / Services index+detail / News / Jobs / Contact)
+5. Hapus folder `components/experimental/` + `app/preview/` setelah implement
+6. Hapus token terracotta di `globals.css` kalau tidak dipakai lagi
+7. **Update Hero copy** — verifikasi klien soal microcopy. PRD verbatim ("Our consulting services are designed to elevate...") vs dark luxury whispered ("A private consultancy for businesses that prize precision...").
+
+**Aturan keras yang harus dijaga:**
+- Section 13 PRD design system masih harga mati untuk produksi (tidak boleh blue/purple gradient, dll). Dark luxury baru valid kalau tidak melanggar anti-template Section 13.8.
+- Konten verbatim PRD masih default. Override microcopy hanya kalau klien explicit approve.
+
+#### Commit sesi ini
+- Belum ada (commit dilakukan setelah update CLAUDE.md ini).
+- Files yang akan di-commit: `CLAUDE.md`, `app/globals.css`, `components/sections/Hero.tsx` (terracotta live), `lib/directus.ts` (normalizeArr fix dari sesi lalu, belum committed), `app/preview/` (new), `components/experimental/` (new).
+
+---
+
 ## Konten Penting (verbatim dari PRD)
 
 ### Kontak
