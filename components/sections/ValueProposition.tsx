@@ -1,175 +1,208 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Users, LayoutGrid, CalendarDays } from 'lucide-react';
-import CountUp from '@/components/ui/CountUp';
 import LetterReveal from '@/components/ui/LetterReveal';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const stats = [
-  { Icon: Users, end: 25, suffix: '+', label: 'Clients Served' },
-  { Icon: LayoutGrid, end: 4, suffix: '', label: 'Core Services' },
-  { Icon: CalendarDays, end: 3, suffix: '+', label: 'Years Active' },
+const principles = [
+  {
+    numeral: 'I',
+    label: 'The Silence',
+    title: 'Discretion',
+    body: 'Your business is not material for a case study. What we discuss stays between us.',
+  },
+  {
+    numeral: 'II',
+    label: 'The Tenure',
+    title: 'Continuity',
+    body: 'We do not hand off and disappear. We remain on call long after the engagement begins.',
+  },
+  {
+    numeral: 'III',
+    label: 'The Method',
+    title: 'Precision',
+    body: 'Every recommendation is weighed against your specific circumstances — not a generic playbook.',
+  },
 ];
 
 export default function ValueProposition() {
   return (
     <section
-      className="py-section-md border-t border-ink-200 relative overflow-hidden"
-      style={{ background: 'linear-gradient(135deg, #faf8f3 60%, #f7efd9 100%)' }}
+      className="py-section-md relative overflow-hidden"
+      style={{ background: 'var(--color-luxe-bg)' }}
     >
-      {/* Background dot grid */}
-      <div
-        className="absolute inset-0 opacity-[0.06] pointer-events-none"
-        style={{ backgroundImage: 'radial-gradient(circle, #cba447 1.5px, transparent 1.5px)', backgroundSize: '32px 32px' }}
+      {/* Breathing warm gold radial — center */}
+      <motion.div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] rounded-full pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle, rgba(203,164,71,0.05) 0%, transparent 60%)',
+          willChange: 'transform, opacity',
+        }}
+        animate={{ scale: [1, 1.05, 1], opacity: [0.85, 1, 0.85] }}
+        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
         aria-hidden
       />
-      {/* Ghost number */}
+
+      {/* Top hairline */}
       <div
-        className="absolute -top-10 -right-6 font-display leading-none select-none pointer-events-none"
-        style={{ fontSize: 'clamp(14rem, 28vw, 28rem)', color: 'rgba(203,164,71,0.07)' }}
-        aria-hidden
-      >
-        01
-      </div>
+        className="absolute top-0 left-0 right-0 h-px"
+        style={{ background: 'linear-gradient(90deg, transparent, rgba(203,164,71,0.18) 50%, transparent)' }}
+      />
 
-      <div className="max-w-330 mx-auto px-6 md:px-10 lg:px-16 relative">
+      <div className="relative max-w-330 mx-auto px-6 md:px-10 lg:px-16">
 
-        {/* Divider stripe */}
+        {/* Eyebrow */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-15%' }}
-          transition={{ duration: 0.8, ease }}
-          className="flex items-baseline gap-4 mb-12"
+          transition={{ duration: 0.9, ease }}
+          className="flex items-center gap-4 mb-14"
         >
-          <div className="w-12 h-px bg-brand-gold" />
-          <span className="font-mono text-[0.7rem] tracking-[0.3em] uppercase text-brand-gold-deep">— why choose hcs</span>
-          <div className="flex-1 h-px bg-ink-200" />
-          <span className="font-mono text-[0.7rem] tracking-[0.2em] uppercase text-ink-400">N° 01 · 2026</span>
+          <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
+          <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
+            I · Our Approach
+          </span>
         </motion.div>
 
-        {/* Stacked oversized headline — letter-by-letter reveal */}
-        <div className="mb-16 md:mb-20">
-          <LetterReveal
-            text="STRATEGY,"
-            delay={0.05}
-            stagger={0.05}
-            className="font-display font-normal text-ink-900 leading-[0.9] tracking-[-0.04em] block"
-            style={{ fontSize: 'clamp(3rem, 7vw, 6.5rem)' }}
-          />
-          <LetterReveal
-            text="tailor-made."
-            delay={0.5}
-            stagger={0.045}
-            className="font-display italic font-normal text-brand-gold leading-[0.9] tracking-[-0.04em] pl-12 md:pl-24 block"
-            style={{ fontSize: 'clamp(2.5rem, 5.5vw, 5rem)' }}
-          />
+        {/* Editorial headline — LetterReveal */}
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 mb-14 md:mb-28 items-end">
+          <div className="lg:col-span-8">
+            <div
+              className="font-display font-light leading-[1.05] tracking-tight block"
+              style={{ fontSize: 'clamp(2rem, 5.5vw, 5rem)', color: 'var(--color-luxe-ink)' }}
+            >
+              <LetterReveal
+                text="We do not hand off decks."
+                delay={0.05}
+                stagger={0.025}
+                className="block"
+              />
+              <span className="italic block" style={{ color: 'var(--color-brand-gold)' }}>
+                <LetterReveal
+                  text="We remain."
+                  delay={0.7}
+                  stagger={0.04}
+                  className="block"
+                />
+              </span>
+            </div>
+          </div>
+          <div className="lg:col-span-4">
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-15%' }}
+              transition={{ delay: 0.4, duration: 0.9, ease }}
+              className="font-sans text-base leading-[1.75] max-w-[36ch]"
+              style={{ color: 'var(--color-luxe-muted)' }}
+            >
+              A consultancy chosen by businesses that value quiet competence over loud promises. Our work is measured in years, not quarters.
+            </motion.p>
+          </div>
         </div>
 
-        {/* Body + stats — 5/7 split */}
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 mb-16">
-          <div className="lg:col-span-7">
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-15%' }}
-              transition={{ delay: 0.08, duration: 0.6, ease }}
-              className="font-display italic text-2xl md:text-3xl text-ink-900 leading-[1.3] tracking-[-0.01em] mb-6"
-            >
-              Everything you need, at your fingertips.
-            </motion.p>
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-15%' }}
-              transition={{ delay: 0.14, duration: 0.6, ease }}
-              className="font-sans text-base text-ink-600 leading-[1.7] max-w-[60ch]"
-            >
-              Optimize your processes, boost sales channels, and stay in control — anytime, anywhere. All powered by ERP and marketplace solutions tailored for your business.
-            </motion.p>
-          </div>
-
-          {/* Vertical accent rule */}
-          <div className="hidden lg:block lg:col-span-1">
-            <div className="h-full w-px bg-brand-gold/30 mx-auto" />
-          </div>
-
-          <div className="lg:col-span-4 space-y-4">
+        {/* Three principles — jewelry-box layered cards */}
+        <div className="grid md:grid-cols-3 gap-px" style={{ background: 'rgba(203,164,71,0.35)' }}>
+          {principles.map(({ numeral, label, title, body }, i) => (
             <motion.div
-              initial={{ opacity: 0, x: 12 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-15%' }}
-              transition={{ delay: 0.2, duration: 0.6, ease }}
-              className="bg-ink-900 text-paper p-6 rounded-2xl relative overflow-hidden"
+              key={title}
+              initial={{ opacity: 0, y: 20, filter: 'blur(4px)' }}
+              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              viewport={{ once: true, margin: '-10%' }}
+              transition={{ delay: i * 0.15, duration: 0.9, ease }}
+              className="group relative overflow-hidden"
             >
+              {/* Card surface — gradient */}
+              <div
+                style={{
+                  background: 'linear-gradient(180deg, var(--color-luxe-elevated) 0%, var(--color-luxe-bg-soft) 100%)',
+                  position: 'absolute',
+                  inset: 0,
+                }}
+              />
+              {/* Vertical gold pinstripe — left */}
+              <div
+                className="absolute left-0 top-16 bottom-16 w-px pointer-events-none transition-all duration-700 group-hover:top-6 group-hover:bottom-6"
+                style={{ background: 'linear-gradient(180deg, transparent, rgba(203,164,71,0.5) 50%, transparent)' }}
+                aria-hidden
+              />
+              {/* Ghost watermark numeral */}
               <span
-                className="absolute -top-4 -right-2 font-display leading-none select-none pointer-events-none"
-                style={{ fontSize: '7rem', color: 'rgba(203,164,71,0.12)' }}
+                className="absolute -top-10 right-4 font-display font-light leading-none select-none pointer-events-none"
+                style={{ fontSize: 'clamp(11rem, 20vw, 18rem)', color: 'rgba(203,164,71,0.05)' }}
                 aria-hidden
               >
-                01
+                {numeral}
               </span>
-              <p className="font-mono text-[0.65rem] tracking-[0.2em] uppercase text-brand-gold mb-3 relative">— note</p>
-              <p className="font-display text-xl text-paper leading-snug relative">
-                We don&apos;t hand off decks — we co-build the system that runs after.
-              </p>
-            </motion.div>
-          </div>
-        </div>
+              {/* Corner brackets TL */}
+              <div
+                className="absolute top-6 left-6 w-5 h-5 pointer-events-none transition-all duration-700 group-hover:w-7 group-hover:h-7"
+                style={{ borderTop: '1px solid rgba(203,164,71,0.45)', borderLeft: '1px solid rgba(203,164,71,0.45)' }}
+                aria-hidden
+              />
+              {/* Corner brackets BR */}
+              <div
+                className="absolute bottom-6 right-6 w-5 h-5 pointer-events-none transition-all duration-700 group-hover:w-7 group-hover:h-7"
+                style={{ borderBottom: '1px solid rgba(203,164,71,0.45)', borderRight: '1px solid rgba(203,164,71,0.45)' }}
+                aria-hidden
+              />
 
-        {/* Stat blocks — bold horizontal strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-10%' }}
-          transition={{ delay: 0.3, duration: 0.6, ease }}
-          className="grid md:grid-cols-3 gap-4 md:gap-0"
-        >
-          {stats.map(({ Icon, end, suffix, label }, i) => {
-            const isDark = i === 1;
-            const isFirst = i === 0;
-            const isLast = i === stats.length - 1;
-            return (
-              <motion.div
-                key={label}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-10%' }}
-                transition={{ delay: 0.3 + i * 0.1, duration: 0.5, ease }}
-                className={`relative overflow-hidden p-8 md:p-10 ${
-                  isFirst ? 'md:rounded-l-2xl' : ''
-                } ${isLast ? 'md:rounded-r-2xl' : ''} ${
-                  isDark ? 'bg-ink-900' : 'bg-paper-pure'
-                }`}
-              >
-                <span
-                  className="absolute -top-3 -right-1 font-display leading-none select-none pointer-events-none"
-                  style={{ fontSize: '7rem', color: isDark ? 'rgba(203,164,71,0.10)' : 'rgba(203,164,71,0.12)' }}
-                  aria-hidden
-                >
-                  0{i + 1}
-                </span>
-                <div className="relative">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Icon size={15} strokeWidth={1.5} className="text-brand-gold" />
-                    <span className={`font-mono text-[0.65rem] tracking-[0.2em] uppercase ${isDark ? 'text-brand-gold' : 'text-brand-gold-deep'}`}>
-                      [0{i + 1}]
-                    </span>
-                  </div>
-                  <p
-                    className="font-display font-normal text-brand-gold leading-none mb-2"
-                    style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)' }}
+              <div className="relative p-7 sm:p-10 md:p-14 h-full flex flex-col">
+                {/* Metadata row */}
+                <div className="flex items-center gap-3 mb-12">
+                  <span
+                    className="font-display font-light leading-none"
+                    style={{ fontSize: '1.5rem', color: 'rgba(203,164,71,0.7)' }}
                   >
-                    <CountUp end={end} suffix={suffix} />
-                  </p>
-                  <p className={`font-sans text-sm ${isDark ? 'text-ink-300' : 'text-ink-500'}`}>{label}</p>
+                    {numeral}
+                  </span>
+                  <span className="w-6 h-px" style={{ background: 'rgba(203,164,71,0.4)' }} />
+                  <span className="font-mono text-[0.6rem] tracking-[0.35em] uppercase text-brand-gold">
+                    {label}
+                  </span>
                 </div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+
+                {/* Title */}
+                <p
+                  className="font-display font-light text-2xl sm:text-3xl md:text-4xl mb-6 tracking-[-0.015em]"
+                  style={{ color: 'var(--color-luxe-ink)' }}
+                >
+                  {title}
+                </p>
+
+                {/* Gold accent */}
+                <div
+                  className="w-10 h-px mb-7 transition-all duration-700 group-hover:w-24"
+                  style={{ background: 'var(--color-brand-gold)' }}
+                />
+
+                {/* Body */}
+                <p
+                  className="font-sans text-sm leading-[1.75] max-w-[36ch] flex-1"
+                  style={{ color: 'var(--color-luxe-body)' }}
+                >
+                  {body}
+                </p>
+
+                {/* Footer ornament */}
+                <div
+                  className="flex items-center gap-3 mt-10 pt-6"
+                  style={{ borderTop: '1px solid var(--color-luxe-hairline)' }}
+                >
+                  <span className="font-display italic text-sm" style={{ color: 'var(--color-brand-gold)' }}>
+                    principle
+                  </span>
+                  <span className="flex-1 h-px" style={{ background: 'rgba(203,164,71,0.2)' }} />
+                  <span className="font-mono text-[0.55rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.5)' }}>
+                    {String(i + 1).padStart(2, '0')} / 0{principles.length}
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
 
       </div>
     </section>

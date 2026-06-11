@@ -2,32 +2,35 @@
 
 import { motion } from 'framer-motion';
 import { TrendingUp, Zap, Shield } from 'lucide-react';
-import TiltCard from '@/components/ui/TiltCard';
 import LetterReveal from '@/components/ui/LetterReveal';
+import TiltCard from '@/components/ui/TiltCard';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const features = [
   {
     Icon: TrendingUp,
-    num: '01',
-    title: 'Discover New Strategies',
+    numeral: 'I',
+    label: 'Strategy',
+    title: 'A strategy made for you alone',
     description:
-      'Optimize your digital strategy, uncover new growth opportunities, and strengthen your online presence. Our focus is on you — we listen to your needs and provide tailored solutions.',
+      'We begin by listening. Then we shape a course of action specific to your business — your constraints, your ambitions, your circumstances.',
   },
   {
     Icon: Zap,
-    num: '02',
-    title: 'Everything Made Simple & Fast',
+    numeral: 'II',
+    label: 'Process',
+    title: 'Bureaucracy, handled in silence',
     description:
-      "Simplify your licensing process, avoid delays, and focus on growing your business. Expert guidance is just a call away — and it's hassle-free.",
+      'Licensing, permits, regulatory complexity — managed quietly, behind the scenes. You receive the result, not the friction.',
   },
   {
     Icon: Shield,
-    num: '03',
-    title: 'Optimize Your Finances',
+    numeral: 'III',
+    label: 'Capital',
+    title: 'Finances, refined',
     description:
-      'Unlock the full potential of your finances — fix hidden gaps, reclaim missed savings, and make every tax report work for you. Expert guidance, zero hassle.',
+      'Where most see compliance, we see opportunity. We close the gaps, recover what was missed, and present clarity where there was once confusion.',
   },
 ];
 
@@ -35,114 +38,196 @@ export default function Features() {
   return (
     <section
       className="py-section-md relative overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #ffffff 0%, #faf8f3 100%)' }}
+      style={{ background: 'var(--color-luxe-bg)' }}
     >
-      {/* Decorative dot grid */}
-      <div
-        className="absolute inset-0 opacity-[0.06] pointer-events-none"
-        style={{ backgroundImage: 'radial-gradient(circle, #cba447 1.5px, transparent 1.5px)', backgroundSize: '32px 32px' }}
+      {/* Breathing warm radial — right */}
+      <motion.div
+        className="absolute top-1/3 right-0 w-[700px] h-[700px] rounded-full pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle, rgba(203,164,71,0.06) 0%, transparent 65%)',
+          willChange: 'transform, opacity',
+        }}
+        animate={{ scale: [1, 1.06, 1], opacity: [0.85, 1, 0.85] }}
+        transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
         aria-hidden
       />
 
-      {/* Decorative ghost number — top right */}
+      {/* Top hairline */}
       <div
-        className="absolute -top-10 -right-6 font-display leading-none select-none pointer-events-none"
-        style={{ fontSize: 'clamp(14rem, 28vw, 28rem)', color: 'rgba(203,164,71,0.07)' }}
-        aria-hidden
-      >
-        02
-      </div>
+        className="absolute top-0 left-0 right-0 h-px"
+        style={{ background: 'linear-gradient(90deg, transparent, rgba(203,164,71,0.18) 50%, transparent)' }}
+      />
 
-      <div className="max-w-330 mx-auto px-6 md:px-10 lg:px-16 relative">
+      <div className="relative max-w-330 mx-auto px-6 md:px-10 lg:px-16">
 
-        {/* Section divider stripe */}
+        {/* Eyebrow */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-15%' }}
-          transition={{ duration: 0.8, ease }}
-          className="flex items-baseline gap-4 mb-12"
+          transition={{ duration: 0.9, ease }}
+          className="flex items-center gap-4 mb-14"
         >
-          <div className="w-12 h-px bg-brand-gold" />
-          <span className="font-mono text-[0.7rem] tracking-[0.3em] uppercase text-brand-gold-deep">— why hcs</span>
-          <div className="flex-1 h-px bg-ink-200" />
-          <span className="font-mono text-[0.7rem] tracking-[0.2em] uppercase text-ink-400">N° 02 · 2026</span>
+          <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
+          <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
+            II · The Practice
+          </span>
         </motion.div>
 
-        {/* Stacked oversized headline — letter-by-letter reveal */}
-        <div className="mb-20 md:mb-28">
-          <LetterReveal
-            text="WHAT SETS"
-            delay={0.05}
-            stagger={0.05}
-            className="font-display font-normal text-ink-900 leading-[0.9] tracking-[-0.04em] block"
-            style={{ fontSize: 'clamp(3rem, 8vw, 7.5rem)' }}
-          />
-          <LetterReveal
-            text="us apart."
-            delay={0.5}
-            stagger={0.05}
-            className="font-display italic font-normal text-brand-gold leading-[0.9] tracking-[-0.04em] pl-16 md:pl-32 block"
-            style={{ fontSize: 'clamp(2.5rem, 5.5vw, 5rem)' }}
-          />
+        {/* Editorial headline — LetterReveal */}
+        <div className="mb-14 md:mb-28 max-w-[20ch]">
+          <div
+            className="font-display font-light leading-[1.05] tracking-tight"
+            style={{ fontSize: 'clamp(2rem, 5.5vw, 4.75rem)', color: 'var(--color-luxe-ink)' }}
+          >
+            <LetterReveal
+              text="What distinguishes"
+              delay={0.05}
+              stagger={0.025}
+              className="block"
+            />
+            <span className="italic block" style={{ color: 'var(--color-brand-gold)' }}>
+              <LetterReveal
+                text="our work."
+                delay={0.55}
+                stagger={0.04}
+                className="block"
+              />
+            </span>
+          </div>
         </div>
 
-        {/* Blocky 2-col alternating cards */}
-        <div className="grid md:grid-cols-3 gap-4 md:gap-0">
-          {features.map(({ Icon, num, title, description }, i) => (
+        {/* Three TiltCards — hairline-divided, jewelry-box detailed */}
+        <div className="grid md:grid-cols-3 gap-px" style={{ background: 'rgba(203,164,71,0.35)' }}>
+          {features.map(({ Icon, numeral, label, title, description }, i) => (
             <motion.div
               key={title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 24, filter: 'blur(4px)' }}
+              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               viewport={{ once: true, margin: '-10%' }}
-              transition={{ delay: i * 0.1, duration: 0.65, ease }}
-              className={`group relative overflow-hidden p-10 md:p-12 ${
-                i % 2 === 0 ? 'bg-ink-900' : 'bg-paper-pure'
-              } ${i === 0 ? 'md:rounded-l-3xl' : ''} ${i === features.length - 1 ? 'md:rounded-r-3xl' : ''}`}
+              transition={{ delay: i * 0.15, duration: 0.9, ease }}
             >
-              {/* Ghost number */}
-              <span
-                className="absolute -top-6 -right-2 font-display leading-none select-none pointer-events-none"
-                style={{
-                  fontSize: '11rem',
-                  color: i % 2 === 0 ? 'rgba(203,164,71,0.10)' : 'rgba(203,164,71,0.14)',
-                }}
-                aria-hidden
+              <TiltCard
+                intensity={4}
+                className="group relative h-full"
               >
-                {num}
-              </span>
+                {/* Card surface — elevated */}
+                <div
+                  style={{
+                    background: 'linear-gradient(180deg, var(--color-luxe-elevated) 0%, var(--color-luxe-bg-soft) 100%)',
+                    position: 'absolute',
+                    inset: 0,
+                  }}
+                />
 
-              <div className="relative">
-                <div className="flex items-center justify-between mb-8">
-                  <span className={`font-mono text-[0.7rem] tracking-[0.2em] uppercase ${i % 2 === 0 ? 'text-brand-gold' : 'text-brand-gold-deep'}`}>
-                    [{num}]
-                  </span>
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-300 ${i % 2 === 0 ? 'bg-brand-gold/15 group-hover:bg-brand-gold' : 'bg-brand-gold-tint group-hover:bg-brand-gold'}`}>
-                    <Icon
-                      size={16}
-                      strokeWidth={1.5}
-                      className={`${i % 2 === 0 ? 'text-brand-gold group-hover:text-ink-900' : 'text-brand-gold group-hover:text-ink-900'} transition-colors duration-300`}
-                    />
+                {/* Vertical gold pinstripe — left edge */}
+                <div
+                  className="absolute left-0 top-12 bottom-12 w-px pointer-events-none transition-all duration-700 group-hover:top-6 group-hover:bottom-6"
+                  style={{
+                    background: 'linear-gradient(180deg, transparent, rgba(203,164,71,0.5) 50%, transparent)',
+                  }}
+                  aria-hidden
+                />
+
+                {/* Ghost Roman numeral watermark — huge, top-right */}
+                <span
+                  className="absolute -top-8 right-4 font-display font-light leading-none select-none pointer-events-none transition-opacity duration-700"
+                  style={{
+                    fontSize: 'clamp(11rem, 20vw, 18rem)',
+                    color: 'rgba(203,164,71,0.05)',
+                  }}
+                  aria-hidden
+                >
+                  {numeral}
+                </span>
+
+                {/* Corner brackets — top-left */}
+                <div
+                  className="absolute top-6 left-6 w-5 h-5 pointer-events-none transition-all duration-700 group-hover:w-7 group-hover:h-7"
+                  style={{
+                    borderTop: '1px solid rgba(203,164,71,0.45)',
+                    borderLeft: '1px solid rgba(203,164,71,0.45)',
+                  }}
+                  aria-hidden
+                />
+                {/* Corner brackets — bottom-right */}
+                <div
+                  className="absolute bottom-6 right-6 w-5 h-5 pointer-events-none transition-all duration-700 group-hover:w-7 group-hover:h-7"
+                  style={{
+                    borderBottom: '1px solid rgba(203,164,71,0.45)',
+                    borderRight: '1px solid rgba(203,164,71,0.45)',
+                  }}
+                  aria-hidden
+                />
+
+                <div className="relative p-7 sm:p-10 md:p-14 lg:p-16 h-full flex flex-col">
+                  {/* Top metadata row — engraved label + icon */}
+                  <div className="flex items-center justify-between mb-12">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className="font-display font-light leading-none"
+                        style={{ fontSize: '1.5rem', color: 'rgba(203,164,71,0.7)' }}
+                      >
+                        {numeral}
+                      </span>
+                      <span
+                        className="w-6 h-px"
+                        style={{ background: 'rgba(203,164,71,0.4)' }}
+                      />
+                      <span className="font-mono text-[0.6rem] tracking-[0.35em] uppercase text-brand-gold">
+                        {label}
+                      </span>
+                    </div>
+                    {/* Icon in delicate gold-outlined circle */}
+                    <div
+                      className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-700 group-hover:scale-110 group-hover:rotate-[8deg]"
+                      style={{ border: '1px solid rgba(203,164,71,0.4)' }}
+                    >
+                      <Icon
+                        size={14}
+                        strokeWidth={1.2}
+                        style={{ color: 'rgba(203,164,71,0.8)' }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Title */}
+                  <h3
+                    className="font-display font-light leading-[1.1] tracking-[-0.015em] mb-6"
+                    style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2rem)', color: 'var(--color-luxe-ink)' }}
+                  >
+                    {title}
+                  </h3>
+
+                  {/* Gold accent line */}
+                  <div
+                    className="w-10 h-px mb-7 transition-all duration-700 group-hover:w-24"
+                    style={{ background: 'var(--color-brand-gold)' }}
+                  />
+
+                  {/* Body */}
+                  <p
+                    className="font-sans text-sm leading-[1.75] mb-10 flex-1"
+                    style={{ color: 'var(--color-luxe-body)' }}
+                  >
+                    {description}
+                  </p>
+
+                  {/* Footer — decorative ornamental line */}
+                  <div
+                    className="flex items-center gap-3 pt-6"
+                    style={{ borderTop: '1px solid var(--color-luxe-hairline)' }}
+                  >
+                    <span className="font-display italic text-base" style={{ color: 'var(--color-brand-gold)' }}>
+                      in practice
+                    </span>
+                    <span className="flex-1 h-px" style={{ background: 'rgba(203,164,71,0.2)' }} />
+                    <span className="font-mono text-[0.55rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.5)' }}>
+                      {String(i + 1).padStart(2, '0')} / {String(features.length).padStart(2, '0')}
+                    </span>
                   </div>
                 </div>
-                <h3
-                  className={`font-display font-normal leading-[0.95] tracking-[-0.02em] mb-5 ${i % 2 === 0 ? 'text-paper' : 'text-ink-900'}`}
-                  style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2rem)' }}
-                >
-                  {title}
-                </h3>
-                <p className={`font-sans text-sm leading-[1.7] ${i % 2 === 0 ? 'text-ink-300' : 'text-ink-600'}`}>
-                  {description}
-                </p>
-
-                {/* Bottom accent line */}
-                <div className="flex items-center gap-2 mt-8 pt-6 border-t border-current/10">
-                  <div className={`w-6 h-px transition-all duration-300 group-hover:w-12 ${i % 2 === 0 ? 'bg-brand-gold' : 'bg-ink-900 group-hover:bg-brand-gold-deep'}`} />
-                  <span className={`font-mono text-[0.65rem] tracking-[0.2em] uppercase ${i % 2 === 0 ? 'text-brand-gold' : 'text-ink-700'}`}>
-                    {String(i + 1).padStart(2, '0')} / 0{features.length}
-                  </span>
-                </div>
-              </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>
