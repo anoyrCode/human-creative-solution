@@ -1,108 +1,96 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Sparkles, Heart } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import CountUp from '@/components/ui/CountUp';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const glowY = useTransform(scrollYProgress, [0, 1], ['0%', '-30%']);
+  const ringY = useTransform(scrollYProgress, [0, 1], ['0%', '-15%']);
+
   return (
-    <section className="relative min-h-[88vh] pt-10 md:pt-14 pb-section-md overflow-hidden">
-
-      {/* ── Background — soft, warm, organic ── */}
-      <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
-
-        {/* Cream → peach → warm gradient */}
-        <div
-          className="absolute inset-0"
-          style={{ background: 'linear-gradient(165deg, #faf8f3 0%, #fbf1e4 55%, #f6dfca 100%)' }}
+    <section
+      ref={sectionRef}
+      className="relative min-h-[92vh] flex items-center pt-10 md:pt-14 pb-section-md overflow-hidden"
+      style={{ background: 'var(--color-luxe-bg)' }}
+    >
+      {/* ── Background — dark luxury, sparse gold ── */}
+      <div className="absolute inset-0 pointer-events-none select-none" aria-hidden>
+        {/* Breathing warm gold radial — top right */}
+        <motion.div
+          className="absolute -top-40 -right-40 w-[800px] h-[800px] rounded-full"
+          style={{
+            background: 'radial-gradient(circle, rgba(203,164,71,0.10) 0%, rgba(203,164,71,0.04) 35%, transparent 70%)',
+            y: glowY,
+            willChange: 'transform, opacity',
+          }}
+          animate={{ scale: [1, 1.06, 1], opacity: [0.9, 1, 0.9] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        {/* Faint warm vignette — bottom left */}
+        <motion.div
+          className="absolute -bottom-32 -left-32 w-[600px] h-[600px] rounded-full"
+          style={{
+            background: 'radial-gradient(circle, rgba(203,164,71,0.05) 0%, transparent 60%)',
+            willChange: 'transform, opacity',
+          }}
+          animate={{ scale: [1, 1.08, 1], opacity: [0.85, 1, 0.85] }}
+          transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
         />
 
-        {/* Big organic blob — gold, top right */}
-        <motion.svg
-          className="absolute -top-40 -right-40 w-[720px] h-[720px]"
-          viewBox="0 0 600 600"
-          animate={{ rotate: [0, 8, 0], scale: [1, 1.04, 1] }}
-          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <path
-            d="M421.3,326.1Q412,402.2,341.3,438.7Q270.5,475.1,202,438.6Q133.5,402.1,98.8,335Q64.1,267.9,103.2,201.9Q142.3,135.9,209.9,108.4Q277.4,80.9,343.8,114.5Q410.1,148.2,425.7,224.1Q441.3,300,421.3,326.1Z"
-            fill="rgba(203,164,71,0.28)"
-          />
-        </motion.svg>
+        {/* Thin gold hairlines — top + bottom of section */}
+        <div
+          className="absolute top-0 left-0 right-0 h-px"
+          style={{ background: 'linear-gradient(90deg, transparent, rgba(203,164,71,0.35) 30%, rgba(203,164,71,0.35) 70%, transparent)' }}
+        />
+        <div
+          className="absolute bottom-0 left-0 right-0 h-px"
+          style={{ background: 'linear-gradient(90deg, transparent, rgba(203,164,71,0.18) 50%, transparent)' }}
+        />
 
-        {/* Secondary organic blob — terracotta, bottom left */}
-        <motion.svg
-          className="absolute -bottom-40 -left-32 w-[560px] h-[560px]"
-          viewBox="0 0 500 500"
-          animate={{ rotate: [0, -6, 0], scale: [1, 1.05, 1] }}
-          transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-        >
-          <path
-            d="M408,316Q381,382,316,409Q251,436,184,408Q117,380,91,316Q65,252,90,186Q115,120,180,90Q245,60,309,89Q373,118,402,184Q431,250,408,316Z"
-            fill="rgba(201,123,92,0.20)"
-          />
-        </motion.svg>
+        {/* Vertical thin gold rule — left edge */}
+        <div
+          className="absolute left-10 top-1/4 bottom-1/4 w-px hidden lg:block"
+          style={{ background: 'linear-gradient(180deg, transparent, rgba(203,164,71,0.25) 50%, transparent)' }}
+        />
 
-        {/* Hand-drawn scribble accent — top center */}
-        <svg
-          className="absolute top-24 left-1/3 w-32 h-12 opacity-50"
-          viewBox="0 0 120 40"
-          fill="none"
-        >
-          <motion.path
-            d="M5,20 Q15,5 25,20 T45,20 T65,20 T85,20 T105,20 T115,20"
-            stroke="var(--color-terracotta)"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ delay: 0.8, duration: 1.8, ease }}
-          />
-        </svg>
-
-        {/* Floating star ornaments */}
+        {/* Decorative gold rings — right side, parallax */}
         <motion.div
-          className="absolute top-1/3 left-12"
-          animate={{ y: [0, -10, 0], rotate: [0, 12, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <Sparkles size={20} strokeWidth={1.5} className="text-brand-gold opacity-60" />
-        </motion.div>
+          className="absolute top-1/2 -translate-y-1/2 right-[8%] w-[640px] h-[640px] rounded-full hidden lg:block"
+          style={{ border: '1px solid rgba(203,164,71,0.12)', y: ringY, willChange: 'transform' }}
+        />
         <motion.div
-          className="absolute top-1/2 right-1/3"
-          animate={{ y: [0, -8, 0], rotate: [0, -10, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
-        >
-          <Sparkles
-            size={14}
-            strokeWidth={1.5}
-            style={{ color: 'var(--color-terracotta)' }}
-            className="opacity-70"
-          />
-        </motion.div>
-
+          className="absolute top-1/2 -translate-y-1/2 right-[8%] w-[480px] h-[480px] rounded-full hidden lg:block"
+          style={{ border: '1px solid rgba(203,164,71,0.07)', y: ringY, willChange: 'transform' }}
+        />
       </div>
 
       <div className="relative max-w-330 mx-auto px-6 md:px-10 lg:px-16 w-full">
 
-        {/* ── Friendly eyebrow — italic Fraunces, not monospace caps ── */}
+        {/* ── Refined eyebrow ── */}
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.05, duration: 0.6, ease }}
-          className="flex items-center gap-3 mb-8"
+          transition={{ delay: 0.05, duration: 0.9, ease }}
+          className="flex items-center gap-4 mb-12 md:mb-16"
         >
-          <Heart
-            size={16}
-            strokeWidth={1.5}
-            style={{ color: 'var(--color-terracotta)' }}
-            fill="var(--color-terracotta-soft)"
-          />
-          <span className="font-display italic text-[1.15rem] text-ink-700">
-            hello — we&rsquo;re <span className="not-italic font-medium text-ink-900">HCS</span>, glad you&rsquo;re here.
+          <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
+          <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
+            Human Creative Solution
+          </span>
+          <span className="hidden md:block flex-1 h-px" style={{ background: 'rgba(203,164,71,0.15)' }} />
+          <span className="hidden md:block font-mono text-[0.65rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.5)' }}>
+            Est. Sidoarjo, 2023
           </span>
         </motion.div>
 
@@ -111,178 +99,200 @@ export default function Hero() {
           {/* ── Left — 7 cols ── */}
           <div className="lg:col-span-7">
 
-            {/* H1 with hand-drawn underline */}
+            {/* H1 — serif, gold italic, word stagger blur */}
             <h1
-              className="font-display font-normal text-ink-900 leading-[0.98] tracking-[-0.025em] mb-10 relative inline-block"
-              style={{ fontSize: 'clamp(3rem, 6.5vw, 5.5rem)' }}
+              className="font-display font-light leading-[1] tracking-[-0.025em] mb-10 md:mb-12"
+              style={{ fontSize: 'clamp(2.5rem, 8vw, 6rem)', color: 'var(--color-luxe-ink)' }}
             >
               <motion.span
-                initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+                initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ delay: 0.15, duration: 0.75, ease }}
+                transition={{ delay: 0.2, duration: 1, ease }}
                 className="inline"
               >
                 Unlock your{' '}
               </motion.span>
               <motion.span
-                initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+                initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ delay: 0.28, duration: 0.75, ease }}
-                className="italic text-brand-gold inline"
+                transition={{ delay: 0.4, duration: 1, ease }}
+                className="italic inline-block relative"
+                style={{ color: 'var(--color-brand-gold)' }}
               >
                 business
-              </motion.span>
-              <motion.span
-                initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ delay: 0.41, duration: 0.75, ease }}
-                className="inline relative"
-              >
-                {' '}potential.
-                {/* Hand-drawn underline squiggle */}
-                <svg
-                  className="absolute -bottom-3 left-1 w-[88%] h-4"
-                  viewBox="0 0 280 16"
-                  fill="none"
+                {/* Hand-drawn wavy underline — drawn in after word reveals */}
+                <motion.svg
+                  viewBox="0 0 100 8"
                   preserveAspectRatio="none"
+                  fill="none"
+                  className="absolute left-0 -bottom-1 w-full pointer-events-none"
+                  style={{ height: '0.18em' }}
+                  aria-hidden
                 >
                   <motion.path
-                    d="M3,9 C45,3 80,13 120,7 C160,1 200,12 240,6 C260,3 270,8 277,7"
-                    stroke="var(--color-terracotta)"
-                    strokeWidth="3"
+                    d="M1,4 C12,1 22,7 35,4 C48,1 60,7 72,4 C84,1 92,6 99,3"
+                    stroke="currentColor"
+                    strokeWidth="2"
                     strokeLinecap="round"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ delay: 1.1, duration: 1.2, ease }}
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 0.8 }}
+                    transition={{ delay: 1.1, duration: 1.4, ease: [0.65, 0, 0.35, 1] }}
+                    vectorEffect="non-scaling-stroke"
                   />
-                </svg>
+                </motion.svg>
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                transition={{ delay: 0.6, duration: 1, ease }}
+                className="inline"
+              >
+                {' '}potential.
               </motion.span>
             </h1>
 
+            {/* Refined paragraph */}
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.6, ease }}
-              className="font-sans text-xl text-ink-700 leading-[1.6] max-w-[55ch] mb-5"
+              transition={{ delay: 0.85, duration: 0.9, ease }}
+              className="font-sans text-base md:text-lg leading-[1.7] max-w-[52ch] mb-10 md:mb-12"
+              style={{ color: 'var(--color-luxe-body)' }}
             >
-              Whether you&rsquo;re starting up, scaling up, or just figuring it out — we&rsquo;re the team that walks alongside you.
+              A private consultancy for businesses that prize precision, discretion, and outcomes over decks. We work alongside you — and we stay.
             </motion.p>
 
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6, ease }}
-              className="font-sans text-base text-ink-500 leading-[1.7] max-w-[58ch] mb-8"
-            >
-              From licensing headaches to tax season to that website you&rsquo;ve been meaning to build — we make the boring stuff disappear so you can focus on what you actually love.
-            </motion.p>
-
+            {/* CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.6, ease }}
-              className="flex flex-wrap items-center gap-4"
+              transition={{ delay: 1, duration: 0.9, ease }}
+              className="flex flex-wrap items-center gap-x-6 gap-y-4"
             >
-              <motion.div
-                whileHover={{ y: -2, rotate: -1 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 12 }}
+              <Link
+                href="/services"
+                className="group inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-none border transition-all duration-500 hover:bg-[rgba(203,164,71,0.06)]"
+                style={{ borderColor: 'rgba(203,164,71,0.6)', color: 'var(--color-brand-gold)' }}
               >
-                <Link
-                  href="/services"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-ink-900 text-paper font-sans text-[0.9375rem] font-medium transition-shadow"
-                  style={{ boxShadow: '4px 4px 0 var(--color-terracotta)' }}
-                >
-                  See what we do
-                  <ArrowRight size={16} strokeWidth={1.5} />
-                </Link>
-              </motion.div>
-              <motion.div
-                whileHover={{ y: -2, rotate: 1 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 12 }}
+                <span className="font-sans text-xs sm:text-sm tracking-[0.15em] uppercase font-medium">
+                  Discover our practice
+                </span>
+                <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-500 group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/contact"
+                className="font-sans text-xs sm:text-sm tracking-[0.15em] uppercase font-medium transition-colors duration-500 hover:text-brand-gold"
+                style={{ color: 'var(--color-luxe-muted)' }}
               >
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center px-6 py-3.5 font-display italic text-lg text-ink-900 underline underline-offset-4 decoration-2 hover:decoration-[3px] transition-all"
-                  style={{ textDecorationColor: 'var(--color-terracotta)' }}
+                Request an introduction
+              </Link>
+            </motion.div>
+
+            {/* Refined stat row — CountUp on numerals */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.2, duration: 0.9, ease }}
+              className="mt-14 md:mt-20 pt-8 md:pt-10 grid grid-cols-3 gap-3 sm:gap-6 md:flex md:items-end md:gap-16"
+              style={{ borderTop: '1px solid rgba(203,164,71,0.15)' }}
+            >
+              <div>
+                <p
+                  className="font-display font-light leading-none mb-1.5 md:mb-2"
+                  style={{ fontSize: 'clamp(1.75rem, 5vw, 3.5rem)', color: 'var(--color-brand-gold)' }}
                 >
-                  or just say hello
-                </Link>
-              </motion.div>
+                  <CountUp end={25} suffix="+" />
+                </p>
+                <p className="font-mono text-[0.55rem] sm:text-[0.6rem] tracking-[0.2em] sm:tracking-[0.3em] uppercase leading-snug" style={{ color: 'var(--color-luxe-quiet)' }}>
+                  Businesses entrusted
+                </p>
+              </div>
+              <div className="hidden md:block w-px h-12" style={{ background: 'rgba(203,164,71,0.18)' }} />
+              <div>
+                <p
+                  className="font-display font-light leading-none mb-1.5 md:mb-2"
+                  style={{ fontSize: 'clamp(1.75rem, 5vw, 3.5rem)', color: 'var(--color-brand-gold)' }}
+                >
+                  <CountUp end={4} />
+                </p>
+                <p className="font-mono text-[0.55rem] sm:text-[0.6rem] tracking-[0.2em] sm:tracking-[0.3em] uppercase leading-snug" style={{ color: 'var(--color-luxe-quiet)' }}>
+                  Disciplines
+                </p>
+              </div>
+              <div className="hidden md:block w-px h-12" style={{ background: 'rgba(203,164,71,0.18)' }} />
+              <div>
+                <p
+                  className="font-display font-light leading-none mb-1.5 md:mb-2"
+                  style={{ fontSize: 'clamp(1.75rem, 5vw, 3.5rem)', color: 'var(--color-brand-gold)' }}
+                >
+                  III
+                </p>
+                <p className="font-mono text-[0.55rem] sm:text-[0.6rem] tracking-[0.2em] sm:tracking-[0.3em] uppercase leading-snug" style={{ color: 'var(--color-luxe-quiet)' }}>
+                  Years
+                </p>
+              </div>
             </motion.div>
           </div>
 
-          {/* ── Right — 5 cols — Photo with sticker badges ── */}
+          {/* ── Right — 5 cols — Framed dark portrait ── */}
           <div className="hidden lg:block lg:col-span-5">
-            <div className="relative">
-
-              {/* Hand-drawn frame backing */}
-              <motion.div
-                className="absolute -inset-3 rounded-[2rem]"
-                style={{ background: 'var(--color-terracotta-soft)', opacity: 0.4 }}
-                initial={{ opacity: 0, rotate: 0 }}
-                animate={{ opacity: 0.4, rotate: -2 }}
-                transition={{ delay: 0.3, duration: 0.8, ease }}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.55, duration: 1.1, ease }}
+              className="relative aspect-[4/5]"
+            >
+              {/* Gold corner brackets */}
+              <div
+                className="absolute -top-3 -left-3 w-10 h-10 pointer-events-none z-10"
+                style={{ borderTop: '1px solid rgba(203,164,71,0.6)', borderLeft: '1px solid rgba(203,164,71,0.6)' }}
+              />
+              <div
+                className="absolute -bottom-3 -right-3 w-10 h-10 pointer-events-none z-10"
+                style={{ borderBottom: '1px solid rgba(203,164,71,0.6)', borderRight: '1px solid rgba(203,164,71,0.6)' }}
               />
 
-              {/* Main photo — real people / collaborative */}
-              <motion.div
-                className="relative aspect-[4/5] rounded-[1.75rem] overflow-hidden shadow-card-hover"
-                initial={{ opacity: 0, y: 20, rotate: 2 }}
-                animate={{ opacity: 1, y: 0, rotate: 0 }}
-                transition={{ delay: 0.35, duration: 0.9, ease }}
-              >
+              {/* Dark portrait — cinematic treatment */}
+              <div className="relative w-full h-full overflow-hidden">
                 <Image
-                  src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80"
-                  alt="Team collaborating at a table"
+                  src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=85"
+                  alt=""
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
+                  style={{ filter: 'grayscale(1) brightness(0.55) contrast(1.15)' }}
                 />
-                {/* Subtle warm overlay so it sits in palette */}
                 <div
                   className="absolute inset-0"
-                  style={{ background: 'linear-gradient(180deg, transparent 40%, rgba(201,123,92,0.18) 100%)' }}
+                  style={{
+                    background: 'linear-gradient(180deg, rgba(10,9,8,0.2) 0%, rgba(10,9,8,0.55) 70%, rgba(10,9,8,0.85) 100%)',
+                  }}
                 />
-              </motion.div>
+                <div
+                  className="absolute inset-0 mix-blend-overlay"
+                  style={{
+                    background: 'linear-gradient(135deg, rgba(203,164,71,0.18) 0%, transparent 60%)',
+                  }}
+                />
+              </div>
 
-              {/* Sticker — clients (top-left, tilted) */}
-              <motion.div
-                className="absolute -top-5 -left-8 bg-paper-pure rounded-2xl px-4 py-3 shadow-card border border-ink-100"
-                initial={{ opacity: 0, scale: 0.6, rotate: -15 }}
-                animate={{ opacity: 1, scale: 1, rotate: -8 }}
-                transition={{ delay: 0.85, duration: 0.6, type: 'spring', stiffness: 200, damping: 14 }}
-                whileHover={{ rotate: -4, scale: 1.05 }}
+              {/* Caption block */}
+              <div
+                className="absolute bottom-6 left-6 right-6 pt-4"
+                style={{ borderTop: '1px solid rgba(203,164,71,0.4)' }}
               >
-                <div className="flex items-center gap-2">
-                  <Sparkles size={14} strokeWidth={1.5} className="text-brand-gold" />
-                  <span className="font-display text-2xl font-normal text-ink-900 leading-none">25+</span>
-                </div>
-                <p className="font-sans text-[0.7rem] text-ink-500 mt-1">happy clients<br />& counting</p>
-              </motion.div>
-
-              {/* Sticker — location (bottom-right, tilted other way) */}
-              <motion.div
-                className="absolute -bottom-6 -right-6 rounded-2xl px-4 py-3 shadow-card"
-                style={{ background: 'var(--color-terracotta)' }}
-                initial={{ opacity: 0, scale: 0.6, rotate: 15 }}
-                animate={{ opacity: 1, scale: 1, rotate: 6 }}
-                transition={{ delay: 1, duration: 0.6, type: 'spring', stiffness: 200, damping: 14 }}
-                whileHover={{ rotate: 2, scale: 1.05 }}
-              >
-                <p className="font-display italic text-paper text-lg leading-none">made with care</p>
-                <p className="font-sans text-[0.7rem] text-paper/80 mt-1">in Sidoarjo, Indonesia</p>
-              </motion.div>
-
-              {/* Small floating dot accent */}
-              <motion.div
-                className="absolute top-1/4 -right-3 w-4 h-4 rounded-full"
-                style={{ background: 'var(--color-terracotta)' }}
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-              />
-
-            </div>
+                <p
+                  className="font-display italic font-light text-xl mb-1"
+                  style={{ color: 'var(--color-luxe-ink)' }}
+                >
+                  &ldquo;Quietly, with great care.&rdquo;
+                </p>
+                <p className="font-mono text-[0.6rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.6)' }}>
+                  — the hcs philosophy
+                </p>
+              </div>
+            </motion.div>
           </div>
 
         </div>
