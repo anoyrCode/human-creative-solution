@@ -27,8 +27,9 @@ export default function MobileMenu({ open, onClose, links }: Props) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-ink-900/50 backdrop-blur-sm"
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-50 backdrop-blur-sm"
+            style={{ background: 'rgba(10,9,8,0.7)' }}
             onClick={onClose}
           />
           <motion.div
@@ -36,11 +37,15 @@ export default function MobileMenu({ open, onClose, links }: Props) {
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed top-0 right-0 bottom-0 z-50 w-[min(360px,90vw)] bg-paper flex flex-col shadow-2xl"
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed top-0 right-0 bottom-0 z-50 w-[min(380px,90vw)] flex flex-col shadow-2xl"
+            style={{ background: 'var(--color-luxe-bg)', borderLeft: '1px solid var(--color-luxe-hairline)' }}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-5 border-b border-ink-200">
+            <div
+              className="flex items-center justify-between px-6 py-5"
+              style={{ borderBottom: '1px solid var(--color-luxe-hairline)' }}
+            >
               <Image
                 src="/logo.png"
                 alt="Human Creative Solution"
@@ -48,34 +53,39 @@ export default function MobileMenu({ open, onClose, links }: Props) {
                 height={40}
                 sizes="80px"
                 className="h-10 w-auto"
-                style={{ width: 'auto', height: '40px' }}
+                style={{ width: 'auto', height: '40px', filter: 'brightness(0.95)' }}
               />
               <button
                 onClick={onClose}
-                className="p-2 text-ink-500 hover:text-ink-900 transition-colors"
+                className="p-2 transition-colors"
+                style={{ color: 'var(--color-brand-gold)' }}
                 aria-label="Close menu"
               >
-                <X size={20} strokeWidth={1.5} />
+                <X size={20} strokeWidth={1.2} />
               </button>
             </div>
 
-            {/* Nav links */}
-            <nav className="flex flex-col px-6 py-8 gap-0 flex-1 overflow-y-auto">
+            {/* Nav links — elegant serif, gold hover */}
+            <nav className="flex flex-col px-6 py-10 gap-0 flex-1 overflow-y-auto">
               {links.map((link, i) => (
                 <motion.div
                   key={link.href}
-                  initial={{ opacity: 0, x: 12 }}
-                  animate={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, x: 16, filter: 'blur(3px)' }}
+                  animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
                   transition={{
-                    delay: i * 0.045 + 0.08,
-                    duration: 0.32,
+                    delay: i * 0.05 + 0.1,
+                    duration: 0.5,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
                   <Link
                     href={link.href}
                     onClick={onClose}
-                    className="block font-display text-[1.5rem] font-normal text-ink-900 py-4 border-b border-ink-100 hover:text-brand-gold transition-colors duration-200"
+                    className="block font-display font-light text-[1.75rem] py-4 transition-colors duration-500 hover:text-brand-gold"
+                    style={{
+                      color: 'var(--color-luxe-ink)',
+                      borderBottom: '1px solid var(--color-luxe-hairline)',
+                    }}
                   >
                     {link.label}
                   </Link>
@@ -84,13 +94,17 @@ export default function MobileMenu({ open, onClose, links }: Props) {
             </nav>
 
             {/* CTA */}
-            <div className="px-6 pb-8 pt-2">
+            <div className="px-6 pb-10 pt-2">
               <Link
                 href="/contact"
                 onClick={onClose}
-                className="block w-full text-center px-7 py-4 rounded-full bg-ink-900 text-paper font-sans text-[0.9375rem] font-medium hover:bg-brand-gold-deep transition-colors duration-200"
+                className="block w-full text-center font-mono text-[0.65rem] tracking-[0.3em] uppercase py-4 border transition-all duration-500 hover:bg-[rgba(203,164,71,0.08)]"
+                style={{
+                  borderColor: 'rgba(203,164,71,0.5)',
+                  color: 'var(--color-brand-gold)',
+                }}
               >
-                Get in Touch
+                Request an Introduction
               </Link>
             </div>
           </motion.div>

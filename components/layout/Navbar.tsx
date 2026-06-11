@@ -8,11 +8,11 @@ import MobileMenu from './MobileMenu';
 
 const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'About Us', href: '/about' },
-  { label: 'Services', href: '/services' },
-  { label: 'News', href: '/news' },
-  { label: 'Jobs', href: '/jobs' },
-  { label: 'Contact Us', href: '/contact' },
+  { label: 'Practice', href: '/about' },
+  { label: 'Disciplines', href: '/services' },
+  { label: 'Journal', href: '/news' },
+  { label: 'Careers', href: '/jobs' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export default function Navbar() {
@@ -28,11 +28,14 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'bg-paper/95 backdrop-blur-sm border-b border-ink-200'
-            : 'bg-transparent'
-        }`}
+        className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+        style={{
+          background: scrolled ? 'rgba(10,9,8,0.85)' : 'transparent',
+          borderBottom: scrolled
+            ? '1px solid var(--color-luxe-hairline)'
+            : '1px solid transparent',
+          backdropFilter: scrolled ? 'blur(12px)' : 'none',
+        }}
       >
         <div className="max-w-330 mx-auto px-6 md:px-10 lg:px-16 flex items-center justify-between h-18">
           {/* Logo */}
@@ -45,19 +48,24 @@ export default function Navbar() {
               priority
               sizes="104px"
               className="h-11 md:h-13 w-auto"
+              style={{ filter: 'brightness(0.95)' }}
             />
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-10">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="relative font-sans text-sm font-medium text-ink-700 hover:text-ink-900 group transition-colors duration-200"
+                className="relative font-mono text-[0.65rem] tracking-[0.3em] uppercase transition-colors duration-500 group"
+                style={{ color: 'var(--color-luxe-body)' }}
               >
                 {link.label}
-                <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-brand-gold transition-all duration-200 group-hover:w-full" />
+                <span
+                  className="absolute -bottom-2 left-0 w-0 h-px transition-all duration-500 group-hover:w-full"
+                  style={{ background: 'var(--color-brand-gold)' }}
+                />
               </Link>
             ))}
           </nav>
@@ -66,26 +74,27 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href="/contact"
-              className="hidden lg:inline-flex items-center px-5 py-2 rounded-full border border-brand-gold font-sans text-sm font-medium text-brand-gold-deep transition-all duration-200 hover:bg-brand-gold hover:text-ink-900"
+              className="hidden lg:inline-flex items-center font-mono text-[0.65rem] tracking-[0.3em] uppercase px-5 py-2.5 border transition-all duration-500 hover:bg-[rgba(203,164,71,0.08)]"
+              style={{
+                borderColor: 'rgba(203,164,71,0.5)',
+                color: 'var(--color-brand-gold)',
+              }}
             >
-              Get in Touch
+              Request an Introduction
             </Link>
             <button
               onClick={() => setMenuOpen(true)}
-              className="lg:hidden p-2 text-ink-700 hover:text-ink-900 transition-colors"
+              className="lg:hidden p-2 transition-colors"
+              style={{ color: 'var(--color-brand-gold)' }}
               aria-label="Open menu"
             >
-              <Menu size={22} strokeWidth={1.5} />
+              <Menu size={22} strokeWidth={1.2} />
             </button>
           </div>
         </div>
       </header>
 
-      <MobileMenu
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        links={navLinks}
-      />
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} links={navLinks} />
     </>
   );
 }
