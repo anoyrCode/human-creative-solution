@@ -44,7 +44,7 @@ export default function RootLayout({
       lang="id"
       className={`${fraunces.variable} ${interTight.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-paper text-ink-900 antialiased min-h-full flex flex-col">
+      <body className="antialiased min-h-full flex flex-col">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-9999 focus:px-4 focus:py-2 focus:rounded-full focus:bg-ink-900 focus:text-paper focus:font-sans focus:text-sm focus:font-medium"
@@ -52,7 +52,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         {children}
-        <Toaster richColors position="top-right" />
+        <Toaster richColors theme="dark" position="top-right" />
       </body>
     </html>
   );

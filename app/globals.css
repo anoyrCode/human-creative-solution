@@ -52,11 +52,16 @@
   --color-brand-gold-deep: #a8862f;
   --color-brand-gold-tint: #f7efd9;
 
-  /* ── HCS Warm Accent (terracotta — secondary, human/handmade feel) ── */
-  --color-terracotta: #c97b5c;
-  --color-terracotta-soft: #e8b09a;
-  --color-terracotta-deep: #a85e3f;
-  --color-terracotta-tint: #fbe5d9;
+  /* ── HCS Dark Luxury — primary brand atmosphere ── */
+  --color-luxe-bg: #0a0908;
+  --color-luxe-bg-soft: #16110b;
+  --color-luxe-elevated: #1c1610;
+  --color-luxe-ink: #f0ebde;
+  --color-luxe-body: #c4bfb1;
+  --color-luxe-muted: #a8a89f;
+  --color-luxe-quiet: #7a7a73;
+  --color-luxe-hairline: rgba(203, 164, 71, 0.22);
+  --color-luxe-hairline-strong: rgba(203, 164, 71, 0.4);
 
   /* ── HCS Ink Neutrals ── */
   --color-ink-900: #0e0e0c;
@@ -179,9 +184,25 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-paper text-ink-900 antialiased;
+    @apply antialiased;
+    background: var(--color-luxe-bg);
+    color: var(--color-luxe-ink);
     font-family: var(--font-sans);
     font-feature-settings: "kern", "liga", "calt", "ss01";
+  }
+  /* ── Film grain overlay — premium print magazine texture ── */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 240px 240px;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    will-change: auto;
   }
   /* Soften Fraunces serif display for a smoother, more refined feel */
   .font-display,
@@ -200,18 +221,39 @@
   }
 }
 
-/* ── Rich text from Directus (news articles) ── */
+/* ── Partner marquee — auto-scrolling horizontal strip ── */
+@keyframes marquee-x {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  animation: marquee-x var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* ── Rich text from Directus (news articles) — dark luxury ── */
 .article-body {
   font-family: var(--font-sans);
-  color: var(--color-ink-700);
-  line-height: 1.75;
+  color: var(--color-luxe-body);
+  line-height: 1.8;
+  font-size: 1.0625rem;
 }
 .article-body p { margin-bottom: 1.5rem; }
 .article-body h2 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 300;
   font-size: clamp(1.75rem, 3vw, 2.5rem);
-  color: var(--color-ink-900);
+  color: var(--color-luxe-ink);
   line-height: 1.1;
   letter-spacing: -0.025em;
   margin-top: 3rem;
@@ -219,49 +261,86 @@
 }
 .article-body h3 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 300;
   font-size: clamp(1.25rem, 2vw, 1.75rem);
-  color: var(--color-ink-900);
+  color: var(--color-luxe-ink);
   line-height: 1.2;
   letter-spacing: -0.02em;
   margin-top: 2.5rem;
   margin-bottom: 0.75rem;
 }
 .article-body ul {
-  list-style-type: disc;
-  padding-left: 1.5rem;
+  list-style-type: none;
+  padding-left: 0;
   margin-bottom: 1.5rem;
+}
+.article-body ul li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+.article-body ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.95em;
+  width: 0.75rem;
+  height: 1px;
+  background: var(--color-brand-gold);
 }
 .article-body ol {
   list-style-type: decimal;
   padding-left: 1.5rem;
   margin-bottom: 1.5rem;
 }
+.article-body ol li::marker {
+  color: var(--color-brand-gold);
+  font-family: var(--font-display);
+  font-style: italic;
+}
 .article-body li { margin-bottom: 0.5rem; }
 .article-body a {
-  color: var(--color-brand-gold-deep);
+  color: var(--color-brand-gold);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-color: rgba(203, 164, 71, 0.4);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.4s ease;
+}
+.article-body a:hover {
+  text-decoration-color: var(--color-brand-gold);
 }
 .article-body strong {
-  font-weight: 600;
-  color: var(--color-ink-900);
+  font-weight: 500;
+  color: var(--color-luxe-ink);
+}
+.article-body em {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--color-luxe-ink);
 }
 .article-body img {
-  border-radius: 0.75rem;
   width: 100%;
   height: auto;
   margin-top: 2rem;
   margin-bottom: 2rem;
+  filter: grayscale(0.2) brightness(0.95);
 }
 .article-body blockquote {
-  border-left: 2px solid var(--color-brand-gold);
-  padding-left: 1.5rem;
+  border-left: 1px solid var(--color-brand-gold);
+  padding-left: 2rem;
   margin-left: 0;
   margin-right: 0;
-  margin-bottom: 1.5rem;
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 1.25rem;
-  color: var(--color-ink-700);
+  font-weight: 300;
+  font-size: 1.5rem;
+  line-height: 1.45;
+  color: var(--color-luxe-ink);
+}
+.article-body hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(203,164,71,0.3) 50%, transparent);
+  margin: 3rem 0;
 }
