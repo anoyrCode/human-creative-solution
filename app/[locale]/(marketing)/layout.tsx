@@ -21,7 +21,7 @@ export default function MarketingLayout({
       '@type': 'ContactPoint',
       telephone: '+62-878-3321-9823',
       contactType: 'customer service',
-      email: 'support@humancreativesolution.id',
+      email: 'hacs.creative@gmail.com',
     },
     address: {
       '@type': 'PostalAddress',

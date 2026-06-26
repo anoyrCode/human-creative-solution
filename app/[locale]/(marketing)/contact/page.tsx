@@ -33,7 +33,7 @@ const localBusinessSchema = {
   legalName: 'PT Handal Amanah Cipta Sukses',
   url: SITE_URL,
   telephone: '+62-878-3321-9823',
-  email: 'support@humancreativesolution.id',
+  email: 'hacs.creative@gmail.com',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '61254 Valencia Garden BB 05/20',
