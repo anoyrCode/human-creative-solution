@@ -1,0 +1,311 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "Practice",
+    "services": "Disciplines",
+    "news": "Journal",
+    "jobs": "Careers",
+    "contact": "Contact",
+    "cta": "Request an Introduction"
+  },
+  "hero": {
+    "eyebrow": "Human Creative Solution",
+    "eyebrow_est": "Est. Sidoarjo, 2023",
+    "h1_1": "Unlock your",
+    "h1_2": "business",
+    "h1_3": "potential.",
+    "body": "A private consultancy for businesses that prize precision, discretion, and outcomes over decks. We work alongside you — and we stay.",
+    "cta_primary": "Discover our practice",
+    "cta_secondary": "Request an introduction",
+    "stat1_label": "Businesses entrusted",
+    "stat2_label": "Disciplines",
+    "stat3_label": "Years",
+    "image_caption": "\"Quietly, with great care.\"",
+    "image_caption_sub": "— the hcs philosophy"
+  },
+  "value_proposition": {
+    "eyebrow": "I · Our Approach",
+    "h2_1": "We do not hand off decks.",
+    "h2_2": "We remain.",
+    "body": "A consultancy chosen by businesses that value quiet competence over loud promises. Our work is measured in years, not quarters.",
+    "principles": {
+      "0": {
+        "label": "The Silence",
+        "title": "Discretion",
+        "body": "Your business is not material for a case study. What we discuss stays between us.",
+        "footer": "principle"
+      },
+      "1": {
+        "label": "The Tenure",
+        "title": "Continuity",
+        "body": "We do not hand off and disappear. We remain on call long after the engagement begins.",
+        "footer": "principle"
+      },
+      "2": {
+        "label": "The Method",
+        "title": "Precision",
+        "body": "Every recommendation is weighed against your specific circumstances — not a generic playbook.",
+        "footer": "principle"
+      }
+    }
+  },
+  "features": {
+    "eyebrow": "II · The Practice",
+    "h2_1": "What distinguishes",
+    "h2_2": "our work.",
+    "body": "We do not operate and step back. Every engagement receives sustained attention, personal contact, and deliberate care — from the same team that began it.",
+    "items": {
+      "0": {
+        "label": "Strategy",
+        "title": "A strategy made for you alone",
+        "description": "We begin by listening. Then we shape a course of action specific to your business — your constraints, your ambitions, your circumstances.",
+        "footer": "in practice"
+      },
+      "1": {
+        "label": "Process",
+        "title": "Bureaucracy, handled in silence",
+        "description": "Licensing, permits, regulatory complexity — managed quietly, behind the scenes. You receive the result, not the friction.",
+        "footer": "in practice"
+      },
+      "2": {
+        "label": "Capital",
+        "title": "Finances, refined",
+        "description": "Where most see compliance, we see opportunity. We close the gaps, recover what was missed, and present clarity where there was once confusion.",
+        "footer": "in practice"
+      }
+    }
+  },
+  "benefits": {
+    "eyebrow": "III · Why Clients Remain",
+    "h2_1": "We are not the largest firm in the room.",
+    "h2_2": "We are, however, the one that picks up the phone.",
+    "reason_label": "Reason",
+    "items": {
+      "0": {
+        "title": "Quiet attention",
+        "body": "No mass marketing. No CRM cadences. When you write, a partner reads it. When you call, a partner answers."
+      },
+      "1": {
+        "title": "Embedded craft",
+        "body": "Your concerns become ours. Our team learns your operation as if we had built it ourselves."
+      },
+      "2": {
+        "title": "A single relationship",
+        "body": "Licensing, finance, technology, marketing — four disciplines, one accountable team. You will never be passed between vendors."
+      }
+    }
+  },
+  "services_grid": {
+    "eyebrow": "IV · Disciplines",
+    "link_all": "View the full register →",
+    "h2_1": "Four disciplines,",
+    "h2_2": "one quiet standard.",
+    "services": {
+      "management-license-consultant": {
+        "label": "Statute",
+        "title": "Management & Licensing",
+        "description": "Regulatory architecture, permits, operational refinement — the foundation upon which serious businesses are built.",
+        "footer": "explore"
+      },
+      "finance-tax-planning": {
+        "label": "Capital",
+        "title": "Finance & Tax",
+        "description": "Strategic financial planning and tax optimization, designed to preserve capital and reveal opportunity within compliance.",
+        "footer": "explore"
+      },
+      "it-services": {
+        "label": "System",
+        "title": "Technology",
+        "description": "Considered, durable systems — built to outlast the trend cycle and serve the operation, not the demo.",
+        "footer": "explore"
+      },
+      "digital-marketing": {
+        "label": "Voice",
+        "title": "Marketing",
+        "description": "A deliberate approach to audience and message. Reach the right rooms; spare yourself the noise.",
+        "footer": "explore"
+      }
+    }
+  },
+  "cta_section": {
+    "eyebrow": "V · An Invitation",
+    "h2_1": "We accept a limited number",
+    "h2_2": "of new engagements",
+    "h2_3": "each year.",
+    "body": "Should our practice align with your needs, we would be glad to begin a conversation. There is no obligation — only an exchange.",
+    "cta": "Request an introduction",
+    "or": "or write to us directly at"
+  },
+  "about": {
+    "eyebrow": "About HCS",
+    "h1_1": "About Human",
+    "h1_2": "Creative",
+    "h1_3": "Solution",
+    "intro": "A company dedicated to providing innovative solutions to meet your business needs. Founded as PT Handal Amanah Cipta Sukses, we specialize in services designed to streamline operations, enhance efficiency, and propel your brand to new heights.",
+    "manifesto_eyebrow": "The Manifesto",
+    "manifesto_filed": "Filed under",
+    "manifesto_est": "Est. Sidoarjo · MMXXIII",
+    "commitment_eyebrow": "I · Our Commitment",
+    "commitment_h2_1": "What we",
+    "commitment_h2_2": "promise.",
+    "commitment_body": "Four principles that have guided every engagement since we began. Not aspirations — the way we actually work.",
+    "commitment_footer": "commitment",
+    "commitments": {
+      "0": { "label": "Service", "text": "Delivering superior service" },
+      "1": { "label": "Standard", "text": "Exceeding expectations" },
+      "2": { "label": "Manner", "text": "Humanistic approach" },
+      "3": { "label": "Ambition", "text": "Empowering business growth" }
+    },
+    "divider": "focus over breadth.",
+    "focus_eyebrow": "II · Our Focus",
+    "focus_h2_1": "Three",
+    "focus_h2_2": "pillars.",
+    "focus_body": "The three areas where our attention is most deliberate — and where clients tend to find the clearest return.",
+    "focus_footer": "pillar",
+    "focus_items": {
+      "0": { "label": "Counsel", "title": "Expert guidance" },
+      "1": { "label": "Foresight", "title": "Innovative thinking" },
+      "2": { "label": "Devotion", "title": "Dedication to client success" }
+    }
+  },
+  "services_index": {
+    "eyebrow": "Our Disciplines",
+    "h1_1": "What we",
+    "h1_2": "attend to",
+    "intro": "Four core service areas designed to help your business grow, operate efficiently, and reach new heights.",
+    "contents_label": "— contents",
+    "contents_num": "N° 01 · Disciplines",
+    "footer_read": "read in full",
+    "divider": "every discipline, deliberate.",
+    "service_labels": {
+      "management-license-consultant": "Statute",
+      "finance-tax-planning": "Capital",
+      "it-services": "System",
+      "digital-marketing": "Voice"
+    }
+  },
+  "news_index": {
+    "eyebrow": "The Journal",
+    "h1_1": "Recent",
+    "h1_2": "correspondence",
+    "featured_label": "— featured",
+    "featured_num": "N° 01 · Cover Story",
+    "read_article": "Read in full",
+    "archive_label": "— archive",
+    "empty": "Further dispatches in due course"
+  },
+  "news_detail": {
+    "back": "← Journal",
+    "share_label": "Share this article",
+    "share_x": "Share on X",
+    "share_linkedin": "Share on LinkedIn",
+    "share_copy": "Copy Link",
+    "share_copied": "Copied"
+  },
+  "jobs_index": {
+    "eyebrow": "Careers",
+    "h1_1": "Join the",
+    "h1_2": "practice",
+    "intro": "We accept a small number of new colleagues each year. Those we engage are entrusted with real work, real responsibility, and the time to do it properly.",
+    "openings_label": "— openings",
+    "open_badge": "Open",
+    "footer_apply": "examine"
+  },
+  "jobs_detail": {
+    "back": "← Careers",
+    "role_eyebrow": "Role at a glance",
+    "bring_h2_1": "What you'll",
+    "bring_h2_2": "bring.",
+    "bring_body": "A breakdown of what the role asks of you — what you'll own, what we need from day one, and what would set you apart.",
+    "col_duties": "Responsibilities",
+    "col_duties_sub": "What you'll own.",
+    "col_reqs": "Must Have",
+    "col_reqs_sub": "From day one.",
+    "col_nice": "Nice to have",
+    "col_nice_sub": "What sets you apart.",
+    "closure_prefix": "closure of article",
+    "apply_eyebrow": "Make your application",
+    "covenant_h2_1": "The candidate's",
+    "covenant_h2_2": "covenant.",
+    "apply_title": "Application",
+    "apply_sub": "— Your turn, in writing.",
+    "apply_field_name": "01 — Full Name",
+    "apply_field_email": "02 — Email",
+    "apply_field_phone": "03 — Phone Number",
+    "apply_field_cv": "04 — CV / Resume",
+    "apply_cv_hint": "PDF, max 5 MB",
+    "apply_field_cover": "05 — Cover Letter",
+    "apply_cv_upload": "Upload your CV",
+    "apply_submit": "Sign & submit",
+    "apply_submitting": "Sending…",
+    "apply_success_title": "Application received.",
+    "apply_success_body": "Thank you for applying. We will be in touch.",
+    "apply_error": "Something went wrong. Please write to us at hacs.creative@gmail.com",
+    "cv_error_type": "CV must be a PDF file",
+    "cv_error_size": "CV must be smaller than 5 MB",
+    "contact_eyebrow": "Correspondence",
+    "contact_title": "Questions?",
+    "contact_sub": "— Personally answered.",
+    "contact_body": "Write or call us directly. We will respond personally — no auto-replies, no junior associates.",
+    "contact_email_label": "By electronic mail",
+    "contact_phone_label": "By telephone",
+    "what_we_look_for": "What we look for",
+    "positions_open": "{count} position open",
+    "positions_open_plural": "{count} positions open"
+  },
+  "contact": {
+    "eyebrow": "Correspondence",
+    "h1_1": "Begin a",
+    "h1_2": "conversation",
+    "intro": "Tell us what you are considering. We will respond personally — there is no template here.",
+    "big_word_1": "Say",
+    "big_word_2": "hello.",
+    "divider_label": "— begin",
+    "divider_num": "N° 01 · Message",
+    "panel1_label": "Writing Desk",
+    "panel1_sub": "Compose your note",
+    "panel2_label": "Brass Plaque",
+    "panel2_sub": "Or come find us",
+    "sidebar_headline_1": "Visit, call,",
+    "sidebar_headline_2": "or write.",
+    "field_name": "Name",
+    "field_phone": "Phone Number",
+    "field_email": "Email",
+    "field_company": "Company",
+    "field_subject": "Subject",
+    "field_message": "Message",
+    "submit": "Send the message",
+    "submitting": "Sending…",
+    "toast_success": "Message received. We will be in touch.",
+    "toast_error": "Something went wrong. Please write to us directly.",
+    "in_confidence": "in confidence",
+    "sealed": "sealed",
+    "phone_label": "Direct line",
+    "email_label": "Correspondence",
+    "open_in_maps": "Open in Maps"
+  },
+  "footer": {
+    "tagline_1": "A correspondence,",
+    "tagline_2": "whenever you are ready.",
+    "cta": "Begin a conversation →",
+    "nav_heading": "The site",
+    "legal_heading": "Legal",
+    "contact_heading": "Correspondence",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "signoff": "Curated with quiet care from Sidoarjo,",
+    "legal_name": "PT Handal Amanah Cipta Sukses"
+  },
+  "not_found": {
+    "label": "Error · 404",
+    "body": "The page you sought is no longer in residence.",
+    "cta": "Return to the entrance"
+  },
+  "partners": {
+    "eyebrow": "In Company",
+    "heading_1": "Those who have placed",
+    "heading_gold": "their trust",
+    "heading_2": "with us.",
+    "empty": "Further relationships in due course"
+  }
+}

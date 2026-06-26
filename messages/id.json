@@ -1,0 +1,311 @@
+{
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang Kami",
+    "services": "Layanan",
+    "news": "Berita",
+    "jobs": "Karir",
+    "contact": "Kontak",
+    "cta": "Mulai Konsultasi"
+  },
+  "hero": {
+    "eyebrow": "Human Creative Solution",
+    "eyebrow_est": "Berdiri di Sidoarjo, 2023",
+    "h1_1": "Wujudkan",
+    "h1_2": "potensi",
+    "h1_3": "bisnis Anda.",
+    "body": "Konsultan bisnis terpercaya bagi perusahaan yang mengutamakan presisi, kehati-hatian, dan hasil nyata. Kami bekerja berdampingan dengan Anda — dan kami tetap ada.",
+    "cta_primary": "Jelajahi layanan kami",
+    "cta_secondary": "Mulai konsultasi",
+    "stat1_label": "Bisnis yang dipercayakan",
+    "stat2_label": "Layanan",
+    "stat3_label": "Tahun",
+    "image_caption": "\"Dengan penuh perhatian.\"",
+    "image_caption_sub": "— filosofi HCS"
+  },
+  "value_proposition": {
+    "eyebrow": "I · Pendekatan Kami",
+    "h2_1": "Kami tidak sekadar memberikan laporan.",
+    "h2_2": "Kami tetap ada.",
+    "body": "Konsultan pilihan bagi bisnis yang menghargai kompetensi tenang di atas janji-janji besar. Karya kami diukur dalam tahun, bukan kuartal.",
+    "principles": {
+      "0": {
+        "label": "Ketenangan",
+        "title": "Kerahasiaan",
+        "body": "Bisnis Anda bukan bahan studi kasus. Apa yang kita diskusikan tetap di antara kita.",
+        "footer": "prinsip"
+      },
+      "1": {
+        "label": "Kesetiaan",
+        "title": "Kesinambungan",
+        "body": "Kami tidak menyerahkan dan pergi. Kami tetap dapat dihubungi jauh setelah keterlibatan dimulai.",
+        "footer": "prinsip"
+      },
+      "2": {
+        "label": "Metode",
+        "title": "Presisi",
+        "body": "Setiap rekomendasi ditimbang terhadap kondisi spesifik Anda — bukan panduan generik.",
+        "footer": "prinsip"
+      }
+    }
+  },
+  "features": {
+    "eyebrow": "II · Praktik Kami",
+    "h2_1": "Yang membedakan",
+    "h2_2": "cara kerja kami.",
+    "body": "Kami tidak hanya bekerja lalu pergi. Setiap keterlibatan mendapat perhatian berkelanjutan, kontak personal, dan kepedulian penuh — dari tim yang sama sejak awal.",
+    "items": {
+      "0": {
+        "label": "Strategi",
+        "title": "Strategi yang dibuat khusus untuk Anda",
+        "description": "Kami mulai dengan mendengarkan. Kemudian kami merancang arah tindakan yang spesifik untuk bisnis Anda — kendala, ambisi, dan kondisi unik Anda.",
+        "footer": "dalam praktik"
+      },
+      "1": {
+        "label": "Proses",
+        "title": "Birokrasi, ditangani diam-diam",
+        "description": "Perizinan, izin usaha, kerumitan regulasi — dikelola secara tenang, di balik layar. Anda menerima hasilnya, bukan kerumitannya.",
+        "footer": "dalam praktik"
+      },
+      "2": {
+        "label": "Keuangan",
+        "title": "Keuangan yang dikelola baik",
+        "description": "Di mana kebanyakan hanya melihat kepatuhan, kami melihat peluang. Kami menutup celah, memulihkan yang terlewat, dan menghadirkan kejelasan.",
+        "footer": "dalam praktik"
+      }
+    }
+  },
+  "benefits": {
+    "eyebrow": "III · Mengapa Klien Bertahan",
+    "h2_1": "Kami bukan firma terbesar di ruangan.",
+    "h2_2": "Namun, kami yang mengangkat telepon.",
+    "reason_label": "Alasan",
+    "items": {
+      "0": {
+        "title": "Perhatian yang tulus",
+        "body": "Tidak ada pemasaran massal. Tidak ada follow-up otomatis. Ketika Anda mengirim pesan, mitra kami yang membacanya. Ketika Anda menelepon, mitra kami yang menjawab."
+      },
+      "1": {
+        "title": "Keahlian yang mendalam",
+        "body": "Kepentingan Anda menjadi kepentingan kami. Tim kami mempelajari operasional bisnis Anda seolah kami yang membangunnya sendiri."
+      },
+      "2": {
+        "title": "Satu hubungan yang utuh",
+        "body": "Perizinan, keuangan, teknologi, pemasaran — empat layanan, satu tim yang bertanggung jawab. Anda tidak akan pernah dipindahtangankan antar vendor."
+      }
+    }
+  },
+  "services_grid": {
+    "eyebrow": "IV · Layanan",
+    "link_all": "Lihat selengkapnya →",
+    "h2_1": "Empat layanan,",
+    "h2_2": "satu standar terbaik.",
+    "services": {
+      "management-license-consultant": {
+        "label": "Perizinan",
+        "title": "Manajemen & Perizinan",
+        "description": "Arsitektur regulasi, perizinan usaha, penyempurnaan operasional — fondasi di mana bisnis serius dibangun.",
+        "footer": "selengkapnya"
+      },
+      "finance-tax-planning": {
+        "label": "Keuangan",
+        "title": "Keuangan & Pajak",
+        "description": "Perencanaan keuangan strategis dan optimasi pajak, dirancang untuk menjaga modal dan menemukan peluang di balik kepatuhan.",
+        "footer": "selengkapnya"
+      },
+      "it-services": {
+        "label": "Sistem",
+        "title": "Teknologi Informasi",
+        "description": "Sistem yang terencana dan tahan lama — dibangun untuk melampaui tren dan melayani operasional, bukan sekadar demo.",
+        "footer": "selengkapnya"
+      },
+      "digital-marketing": {
+        "label": "Suara",
+        "title": "Pemasaran Digital",
+        "description": "Pendekatan yang disengaja terhadap audiens dan pesan. Jangkau ruang yang tepat; hemat energi dari kebisingan.",
+        "footer": "selengkapnya"
+      }
+    }
+  },
+  "cta_section": {
+    "eyebrow": "V · Undangan",
+    "h2_1": "Kami menerima jumlah terbatas",
+    "h2_2": "klien baru",
+    "h2_3": "setiap tahun.",
+    "body": "Jika praktik kami sesuai dengan kebutuhan Anda, kami dengan senang hati memulai percakapan. Tidak ada kewajiban — hanya sebuah perkenalan.",
+    "cta": "Mulai konsultasi",
+    "or": "atau tulis langsung ke"
+  },
+  "about": {
+    "eyebrow": "Tentang HCS",
+    "h1_1": "Tentang Human",
+    "h1_2": "Creative",
+    "h1_3": "Solution",
+    "intro": "Perusahaan yang berdedikasi menghadirkan solusi inovatif untuk kebutuhan bisnis Anda. Berdiri sebagai PT Handal Amanah Cipta Sukses, kami mengkhususkan diri dalam layanan yang dirancang untuk menyederhanakan operasional, meningkatkan efisiensi, dan mengangkat merek Anda ke ketinggian baru.",
+    "manifesto_eyebrow": "Manifesto",
+    "manifesto_filed": "Tercatat di bawah",
+    "manifesto_est": "Berdiri di Sidoarjo · MMXXIII",
+    "commitment_eyebrow": "I · Komitmen Kami",
+    "commitment_h2_1": "Yang kami",
+    "commitment_h2_2": "janjikan.",
+    "commitment_body": "Empat prinsip yang memandu setiap keterlibatan sejak kami berdiri. Bukan sekadar aspirasi — inilah cara kami benar-benar bekerja.",
+    "commitment_footer": "komitmen",
+    "commitments": {
+      "0": { "label": "Layanan", "text": "Memberikan layanan terbaik" },
+      "1": { "label": "Standar", "text": "Melampaui ekspektasi" },
+      "2": { "label": "Cara", "text": "Pendekatan yang humanis" },
+      "3": { "label": "Ambisi", "text": "Mendorong pertumbuhan bisnis" }
+    },
+    "divider": "fokus, bukan sekadar luas.",
+    "focus_eyebrow": "II · Fokus Kami",
+    "focus_h2_1": "Tiga",
+    "focus_h2_2": "pilar.",
+    "focus_body": "Tiga area yang mendapat perhatian paling serius dari kami — dan di mana klien paling sering merasakan hasilnya secara nyata.",
+    "focus_footer": "pilar",
+    "focus_items": {
+      "0": { "label": "Konsultasi", "title": "Panduan dari ahlinya" },
+      "1": { "label": "Wawasan", "title": "Pemikiran yang inovatif" },
+      "2": { "label": "Dedikasi", "title": "Komitmen untuk kesuksesan klien" }
+    }
+  },
+  "services_index": {
+    "eyebrow": "Layanan Kami",
+    "h1_1": "Yang kami",
+    "h1_2": "kerjakan",
+    "intro": "Empat area layanan utama yang dirancang untuk membantu bisnis Anda tumbuh, beroperasi efisien, dan mencapai ketinggian baru.",
+    "contents_label": "— daftar isi",
+    "contents_num": "N° 01 · Layanan",
+    "footer_read": "baca selengkapnya",
+    "divider": "setiap layanan, dengan tujuan.",
+    "service_labels": {
+      "management-license-consultant": "Perizinan",
+      "finance-tax-planning": "Keuangan",
+      "it-services": "Sistem",
+      "digital-marketing": "Suara"
+    }
+  },
+  "news_index": {
+    "eyebrow": "Jurnal",
+    "h1_1": "Tulisan",
+    "h1_2": "terbaru",
+    "featured_label": "— unggulan",
+    "featured_num": "N° 01 · Artikel Utama",
+    "read_article": "Baca selengkapnya",
+    "archive_label": "— arsip",
+    "empty": "Artikel selanjutnya segera hadir"
+  },
+  "news_detail": {
+    "back": "← Jurnal",
+    "share_label": "Bagikan artikel ini",
+    "share_x": "Bagikan di X",
+    "share_linkedin": "Bagikan di LinkedIn",
+    "share_copy": "Salin Tautan",
+    "share_copied": "Tersalin"
+  },
+  "jobs_index": {
+    "eyebrow": "Karir",
+    "h1_1": "Bergabung",
+    "h1_2": "bersama kami",
+    "intro": "Kami menerima sedikit rekan baru setiap tahun. Mereka yang kami ajak dipercaya dengan pekerjaan nyata, tanggung jawab nyata, dan waktu yang cukup untuk mengerjakannya dengan baik.",
+    "openings_label": "— lowongan",
+    "open_badge": "Buka",
+    "footer_apply": "lamar"
+  },
+  "jobs_detail": {
+    "back": "← Karir",
+    "role_eyebrow": "Sekilas tentang peran ini",
+    "bring_h2_1": "Yang akan Anda",
+    "bring_h2_2": "bawa.",
+    "bring_body": "Gambaran tentang apa yang dibutuhkan peran ini — apa yang akan Anda kelola, apa yang kami butuhkan dari hari pertama, dan apa yang akan membedakan Anda.",
+    "col_duties": "Tanggung Jawab",
+    "col_duties_sub": "Apa yang akan Anda kelola.",
+    "col_reqs": "Persyaratan Wajib",
+    "col_reqs_sub": "Dari hari pertama.",
+    "col_nice": "Kualifikasi Tambahan",
+    "col_nice_sub": "Yang membedakan Anda.",
+    "closure_prefix": "penutup artikel",
+    "apply_eyebrow": "Ajukan lamaran Anda",
+    "covenant_h2_1": "Ikrar",
+    "covenant_h2_2": "pelamar.",
+    "apply_title": "Lamaran",
+    "apply_sub": "— Giliran Anda, secara tertulis.",
+    "apply_field_name": "01 — Nama Lengkap",
+    "apply_field_email": "02 — Surel",
+    "apply_field_phone": "03 — Nomor Telepon",
+    "apply_field_cv": "04 — CV / Resume",
+    "apply_cv_hint": "PDF, maks. 5 MB",
+    "apply_field_cover": "05 — Surat Lamaran",
+    "apply_cv_upload": "Unggah CV Anda",
+    "apply_submit": "Tanda Tangan & Kirim",
+    "apply_submitting": "Mengirim…",
+    "apply_success_title": "Lamaran diterima.",
+    "apply_success_body": "Terima kasih telah melamar. Kami akan segera menghubungi Anda.",
+    "apply_error": "Terjadi kesalahan. Silakan kirim lamaran ke hacs.creative@gmail.com",
+    "cv_error_type": "CV harus berformat PDF",
+    "cv_error_size": "CV tidak boleh lebih dari 5 MB",
+    "contact_eyebrow": "Korespondensi",
+    "contact_title": "Ada pertanyaan?",
+    "contact_sub": "— Dijawab langsung oleh kami.",
+    "contact_body": "Hubungi kami langsung via surel atau telepon. Kami akan merespons secara personal — tanpa balasan otomatis.",
+    "contact_email_label": "Melalui surel",
+    "contact_phone_label": "Melalui telepon",
+    "what_we_look_for": "Yang kami cari",
+    "positions_open": "{count} posisi terbuka",
+    "positions_open_plural": "{count} posisi terbuka"
+  },
+  "contact": {
+    "eyebrow": "Korespondensi",
+    "h1_1": "Mulai",
+    "h1_2": "percakapan",
+    "intro": "Ceritakan apa yang sedang Anda pertimbangkan. Kami akan merespons secara personal — tidak ada template di sini.",
+    "big_word_1": "Kirim",
+    "big_word_2": "pesan Anda.",
+    "divider_label": "— mulai",
+    "divider_num": "N° 01 · Pesan",
+    "panel1_label": "Meja Penulisan",
+    "panel1_sub": "Tulis pesan Anda",
+    "panel2_label": "Plakat Kuningan",
+    "panel2_sub": "Atau temui kami",
+    "sidebar_headline_1": "Kunjungi, hubungi,",
+    "sidebar_headline_2": "atau tulis.",
+    "field_name": "Nama",
+    "field_phone": "Nomor Telepon",
+    "field_email": "Surel",
+    "field_company": "Perusahaan",
+    "field_subject": "Perihal",
+    "field_message": "Pesan",
+    "submit": "Kirim pesan",
+    "submitting": "Mengirim…",
+    "toast_success": "Pesan diterima. Kami akan segera menghubungi Anda.",
+    "toast_error": "Terjadi kesalahan. Silakan tulis langsung kepada kami.",
+    "in_confidence": "bersifat rahasia",
+    "sealed": "terkirim",
+    "phone_label": "Jalur langsung",
+    "email_label": "Korespondensi",
+    "open_in_maps": "Buka di Maps"
+  },
+  "footer": {
+    "tagline_1": "Siap untuk memulai,",
+    "tagline_2": "kapan pun Anda siap.",
+    "cta": "Mulai percakapan →",
+    "nav_heading": "Navigasi",
+    "legal_heading": "Legalitas",
+    "contact_heading": "Kontak",
+    "privacy": "Privasi",
+    "terms": "Ketentuan",
+    "signoff": "Dikerjakan dengan penuh perhatian dari Sidoarjo,",
+    "legal_name": "PT Handal Amanah Cipta Sukses"
+  },
+  "not_found": {
+    "label": "Kesalahan · 404",
+    "body": "Halaman yang Anda cari sudah tidak ada.",
+    "cta": "Kembali ke Beranda"
+  },
+  "partners": {
+    "eyebrow": "Mitra Kami",
+    "heading_1": "Mereka yang telah menaruh",
+    "heading_gold": "kepercayaan mereka",
+    "heading_2": "kepada kami.",
+    "empty": "Informasi mitra segera hadir."
+  }
+}
