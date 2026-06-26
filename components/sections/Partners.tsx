@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import type { Partner } from '@/lib/types';
+import { useTranslations } from 'next-intl';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const MARQUEE_THRESHOLD = 5;
@@ -13,27 +14,46 @@ interface Props {
 
 function PartnerLogo({ partner }: { partner: Partner }) {
   if (!partner.logo) return null;
-  const img = (
-    <Image
-      src={`${process.env.NEXT_PUBLIC_DIRECTUS_URL}/assets/${partner.logo}`}
-      alt={partner.name}
-      width={200}
-      height={64}
-      sizes="200px"
-      className="h-16 w-auto object-contain"
-      style={{ width: 'auto', height: '64px' }}
-    />
+  const card = (
+    <div className="group/logo relative flex items-center justify-center px-8 py-5 transition-all duration-500"
+      style={{
+        background: 'linear-gradient(135deg, #1c1608 0%, #221b08 100%)',
+        border: '1px solid rgba(203,164,71,0.2)',
+        minWidth: '220px',
+        minHeight: '100px',
+      }}
+    >
+      {/* Corner brackets */}
+      <div
+        className="absolute top-2.5 left-2.5 w-4 h-4 pointer-events-none transition-all duration-500 group-hover/logo:w-6 group-hover/logo:h-6"
+        style={{ borderTop: '1px solid rgba(203,164,71,0.6)', borderLeft: '1px solid rgba(203,164,71,0.6)' }}
+      />
+      <div
+        className="absolute bottom-2.5 right-2.5 w-4 h-4 pointer-events-none transition-all duration-500 group-hover/logo:w-6 group-hover/logo:h-6"
+        style={{ borderBottom: '1px solid rgba(203,164,71,0.6)', borderRight: '1px solid rgba(203,164,71,0.6)' }}
+      />
+      <Image
+        src={`${process.env.NEXT_PUBLIC_DIRECTUS_URL}/assets/${partner.logo}`}
+        alt={partner.name}
+        width={140}
+        height={48}
+        sizes="140px"
+        className="h-14 w-auto object-contain relative z-10"
+        style={{ width: 'auto', maxHeight: '64px', filter: 'brightness(1.5) contrast(1.05)' }}
+      />
+    </div>
   );
   return partner.website_url ? (
     <a href={partner.website_url} target="_blank" rel="noopener noreferrer" aria-label={partner.name}>
-      {img}
+      {card}
     </a>
   ) : (
-    img
+    card
   );
 }
 
 export default function Partners({ partners }: Props) {
+  const t = useTranslations('partners');
   const useMarquee = partners.length >= MARQUEE_THRESHOLD;
   // Duplicate so the -50% translation lands seamlessly on the start of the duplicate
   const marqueeItems = useMarquee ? [...partners, ...partners] : partners;
@@ -68,7 +88,7 @@ export default function Partners({ partners }: Props) {
           <div className="flex items-center justify-center gap-4 mb-6">
             <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.5)' }} />
             <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-              In Company
+              {t('eyebrow')}
             </span>
             <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.5)' }} />
           </div>
@@ -76,8 +96,8 @@ export default function Partners({ partners }: Props) {
             className="font-display font-light leading-[1.05] tracking-[-0.02em] mb-4"
             style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)', color: 'var(--color-luxe-ink)' }}
           >
-            Those who have placed{' '}
-            <span className="italic" style={{ color: 'var(--color-brand-gold)' }}>their trust</span> with us.
+            {t('heading_1')}{' '}
+            <span className="italic" style={{ color: 'var(--color-brand-gold)' }}>{t('heading_gold')}</span> {t('heading_2')}
           </h2>
         </motion.div>
 
@@ -93,7 +113,7 @@ export default function Partners({ partners }: Props) {
           className="text-center font-mono text-[0.65rem] tracking-[0.3em] uppercase py-8"
           style={{ color: 'var(--color-luxe-quiet)' }}
         >
-          Further relationships in due course
+          {t('empty')}
         </motion.p>
       ) : useMarquee ? (
         // ── Auto-scrolling marquee — for many partners ──
@@ -111,8 +131,7 @@ export default function Partners({ partners }: Props) {
             {marqueeItems.map((partner, i) => (
               <div
                 key={`${partner.name}-${i}`}
-                className="shrink-0 opacity-50 hover:opacity-100 transition-opacity duration-500"
-                style={{ filter: 'grayscale(1) brightness(2.2) contrast(0.85)' }}
+                className="shrink-0 opacity-70 hover:opacity-100 transition-opacity duration-500"
               >
                 <PartnerLogo partner={partner} />
               </div>
@@ -127,12 +146,10 @@ export default function Partners({ partners }: Props) {
               <motion.div
                 key={`${partner.name}-${i}`}
                 initial={{ opacity: 0, y: 12, filter: 'blur(3px)' }}
-                whileInView={{ opacity: 0.5, y: 0, filter: 'blur(0px)' }}
+                whileInView={{ opacity: 0.75, y: 0, filter: 'blur(0px)' }}
                 whileHover={{ opacity: 1 }}
                 viewport={{ once: true, margin: '-10%' }}
                 transition={{ delay: i * 0.07, duration: 0.6, ease }}
-                className="transition-[filter,opacity] duration-500"
-                style={{ filter: 'grayscale(1) brightness(2.2) contrast(0.85)' }}
               >
                 <PartnerLogo partner={partner} />
               </motion.div>

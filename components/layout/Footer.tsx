@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { MapPin, Phone, Mail } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -49,6 +50,22 @@ const legalLinks = [
 ];
 
 export default function Footer() {
+  const t = useTranslations('footer');
+  const tNav = useTranslations('nav');
+
+  const navLinks = [
+    { label: tNav('about'), href: '/about' },
+    { label: tNav('services'), href: '/services' },
+    { label: tNav('news'), href: '/news' },
+    { label: tNav('jobs'), href: '/jobs' },
+    { label: tNav('contact'), href: '/contact' },
+  ];
+
+  const legalLinks = [
+    { label: t('privacy'), href: '/privacy' },
+    { label: t('terms'), href: '/help' },
+  ];
+
   return (
     <footer
       className="relative overflow-hidden"
@@ -88,10 +105,10 @@ export default function Footer() {
                 className="font-display font-light italic leading-[1.05] tracking-[-0.02em]"
                 style={{ fontSize: 'clamp(1.75rem, 4vw, 3rem)', color: 'var(--color-luxe-ink)' }}
               >
-                A correspondence,
+                {t('tagline_1')}
                 <br />
                 <span className="not-italic" style={{ color: 'var(--color-brand-gold)' }}>
-                  whenever you are ready.
+                  {t('tagline_2')}
                 </span>
               </p>
             </div>
@@ -101,7 +118,7 @@ export default function Footer() {
                 className="font-mono text-[0.65rem] tracking-[0.3em] uppercase border px-6 py-3 transition-all duration-500 hover:bg-[rgba(203,164,71,0.06)]"
                 style={{ borderColor: 'rgba(203,164,71,0.5)', color: 'var(--color-brand-gold)' }}
               >
-                Begin a conversation →
+                {t('cta')}
               </Link>
             </div>
           </div>
@@ -173,7 +190,7 @@ export default function Footer() {
               className="font-mono text-[0.6rem] tracking-[0.4em] uppercase mb-6"
               style={{ color: 'rgba(203,164,71,0.5)' }}
             >
-              The site
+              {t('nav_heading')}
             </p>
             <ul className="space-y-3">
               {navLinks.map((link, i) => (
@@ -208,7 +225,7 @@ export default function Footer() {
               className="font-mono text-[0.6rem] tracking-[0.4em] uppercase mb-6"
               style={{ color: 'rgba(203,164,71,0.5)' }}
             >
-              Legal
+              {t('legal_heading')}
             </p>
             <ul className="space-y-3">
               {legalLinks.map((link, i) => (
@@ -243,12 +260,12 @@ export default function Footer() {
               className="font-mono text-[0.6rem] tracking-[0.4em] uppercase mb-6"
               style={{ color: 'rgba(203,164,71,0.5)' }}
             >
-              Correspondence
+              {t('contact_heading')}
             </p>
             <ul className="space-y-4">
               {[
                 { Icon: Phone, text: '+62 878-3321-9823' },
-                { Icon: Mail, text: 'support@humancreativesolution.id' },
+                { Icon: Mail, text: 'hacs.creative@gmail.com' },
                 { Icon: MapPin, text: '61254 Valencia Garden BB 05/20, Sidoarjo' },
               ].map(({ Icon, text }, i) => (
                 <motion.li
@@ -287,7 +304,7 @@ export default function Footer() {
             className="font-display italic text-base sm:text-lg"
             style={{ color: 'var(--color-luxe-body)' }}
           >
-            Curated with quiet care from Sidoarjo,
+            {t('signoff')}
           </p>
           {/* Hand-drawn flourish — single continuous SVG path */}
           <motion.svg
@@ -323,7 +340,7 @@ export default function Footer() {
             © MMXXVI · Human Creative Solution · Sidoarjo
           </p>
           <p className="font-mono text-[0.6rem] tracking-[0.3em] uppercase" style={{ color: 'var(--color-luxe-quiet)' }}>
-            PT Handal Amanah Cipta Sukses
+            {t('legal_name')}
           </p>
         </motion.div>
       </div>

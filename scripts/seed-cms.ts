@@ -62,7 +62,7 @@ async function seedSiteSettings(token: string): Promise<void> {
     company_name: 'Human Creative Solution',
     legal_name: 'PT Handal Amanah Cipta Sukses',
     tagline: "Smart HAC'S for Smarter Business",
-    email: 'support@humancreativesolution.id',
+    email: 'hacs.creative@gmail.com',
     phone: '+62 878-3321-9823',
     address: '61254 Valencia Garden BB 05/20, Sidoarjo',
     social_links: [],
