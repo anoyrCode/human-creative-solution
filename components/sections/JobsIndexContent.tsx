@@ -6,6 +6,7 @@ import TiltCard from '@/components/ui/TiltCard';
 import Link from 'next/link';
 import { ArrowUpRight, MapPin, Users } from 'lucide-react';
 import type { Job } from '@/lib/types';
+import { useTranslations } from 'next-intl';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -30,6 +31,9 @@ const FALLBACK_JOBS: Job[] = [
       'Communication expertise',
       'Relationship building skills',
     ],
+    responsibilities: [],
+    must_have: [],
+    nice_to_have: [],
     benefits: [],
     posted_at: '2025-01-01T00:00:00Z',
     status: 'open',
@@ -41,6 +45,7 @@ interface Props {
 }
 
 export default function JobsIndexContent({ jobs }: Props) {
+  const t = useTranslations('jobs_index');
   const items = jobs.length > 0 ? jobs : FALLBACK_JOBS;
 
   const heroRef = useRef<HTMLElement>(null);
@@ -104,7 +109,7 @@ export default function JobsIndexContent({ jobs }: Props) {
           >
             <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
             <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-              Careers
+              {t('eyebrow')}
             </span>
           </motion.div>
 
@@ -120,7 +125,7 @@ export default function JobsIndexContent({ jobs }: Props) {
                   transition={{ delay: 0.2, duration: 1, ease }}
                   className="inline"
                 >
-                  Join the{' '}
+                  {t('h1_1')}{' '}
                 </motion.span>
                 <motion.span
                   initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
@@ -129,7 +134,7 @@ export default function JobsIndexContent({ jobs }: Props) {
                   className="italic inline"
                   style={{ color: 'var(--color-brand-gold)' }}
                 >
-                  practice
+                  {t('h1_2')}
                 </motion.span>
               </h1>
             </div>
@@ -144,7 +149,7 @@ export default function JobsIndexContent({ jobs }: Props) {
                 className="font-sans text-base leading-[1.7]"
                 style={{ color: 'var(--color-luxe-body)' }}
               >
-                We accept a small number of new colleagues each year. Those we engage are entrusted with real work, real responsibility, and the time to do it properly.
+                {t('intro')}
               </p>
             </motion.div>
           </div>
@@ -159,7 +164,7 @@ export default function JobsIndexContent({ jobs }: Props) {
         <div className="max-w-330 mx-auto px-6 md:px-10 lg:px-16">
           <div className="flex items-baseline gap-3 sm:gap-4">
             <div className="w-8 sm:w-12 h-px shrink-0" style={{ background: 'var(--color-brand-gold)' }} />
-            <span className="font-mono text-[0.6rem] sm:text-[0.65rem] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-brand-gold shrink-0">— openings</span>
+            <span className="font-mono text-[0.6rem] sm:text-[0.65rem] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-brand-gold shrink-0">{t('openings_label')}</span>
             <div className="flex-1 h-px" style={{ background: 'var(--color-luxe-hairline)' }} />
             <span className="font-mono text-[0.55rem] sm:text-[0.65rem] tracking-[0.25em] sm:tracking-[0.3em] uppercase shrink-0" style={{ color: 'rgba(203,164,71,0.5)' }}>
               {items.length} position{items.length !== 1 ? 's' : ''}
@@ -234,7 +239,7 @@ export default function JobsIndexContent({ jobs }: Props) {
                             </span>
                             <span className="w-6 h-px" style={{ background: 'rgba(203,164,71,0.4)' }} />
                             <span className="font-mono text-[0.6rem] tracking-[0.35em] uppercase text-brand-gold">
-                              Position
+                              {t('open_badge')}
                             </span>
                           </div>
                           <span
@@ -284,7 +289,7 @@ export default function JobsIndexContent({ jobs }: Props) {
                           style={{ borderTop: '1px solid var(--color-luxe-hairline)' }}
                         >
                           <span className="font-display italic text-base" style={{ color: 'var(--color-brand-gold)' }}>
-                            examine
+                            {t('footer_apply')}
                           </span>
                           <span className="flex-1 h-px" style={{ background: 'rgba(203,164,71,0.2)' }} />
                           <ArrowUpRight

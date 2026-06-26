@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowLeft, MapPin, Users, Briefcase, Paperclip, ArrowRight } from 'lucide-react';
 import type { Job } from '@/lib/types';
+import { useTranslations } from 'next-intl';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -26,6 +27,7 @@ const ERROR_STYLE: React.CSSProperties = { color: '#c97b5c' };
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 export default function JobDetailContent({ job }: Props) {
+  const t = useTranslations('jobs_detail');
   const [form, setForm] = useState({ name: '', email: '', phone: '', cover_letter: '' });
   const [cvFile, setCvFile] = useState<File | null>(null);
   const [cvError, setCvError] = useState('');
@@ -42,13 +44,13 @@ export default function JobDetailContent({ job }: Props) {
     setCvError('');
     if (!file) { setCvFile(null); return; }
     if (file.type !== 'application/pdf') {
-      setCvError('CV must be a PDF file');
+      setCvError(t('cv_error_type'));
       setCvFile(null);
       e.target.value = '';
       return;
     }
     if (file.size > MAX_FILE_SIZE) {
-      setCvError('CV must be smaller than 5 MB');
+      setCvError(t('cv_error_size'));
       setCvFile(null);
       e.target.value = '';
       return;
@@ -73,7 +75,7 @@ export default function JobDetailContent({ job }: Props) {
       if (!res.ok) throw new Error();
       setSubmitted(true);
     } catch {
-      setError('Something went wrong. Please write to us at support@humancreative.id');
+      setError(t('apply_error'));
     } finally {
       setSubmitting(false);
     }
@@ -116,7 +118,7 @@ export default function JobDetailContent({ job }: Props) {
               style={{ color: 'var(--color-luxe-muted)' }}
             >
               <ArrowLeft className="w-3 h-3" strokeWidth={1.2} />
-              Careers
+              {t('back')}
             </Link>
           </motion.div>
 
@@ -247,15 +249,15 @@ export default function JobDetailContent({ job }: Props) {
                   <div className="flex items-center gap-4 mb-8">
                     <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
                     <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-                      Role at a glance
+                      {t('role_eyebrow')}
                     </span>
                   </div>
                   <h2
                     className="font-display font-light leading-[1.1] tracking-tight"
                     style={{ fontSize: 'clamp(1.5rem, 4.2vw, 3.5rem)', color: 'var(--color-luxe-ink)' }}
                   >
-                    What you&apos;ll{' '}
-                    <span className="italic" style={{ color: 'var(--color-brand-gold)' }}>bring.</span>
+                    {t('bring_h2_1')}{' '}
+                    <span className="italic" style={{ color: 'var(--color-brand-gold)' }}>{t('bring_h2_2')}</span>
                   </h2>
                 </motion.div>
                 <motion.p
@@ -266,7 +268,7 @@ export default function JobDetailContent({ job }: Props) {
                   className="lg:col-span-5 lg:pt-12 font-sans text-base leading-[1.75]"
                   style={{ color: 'var(--color-luxe-body)' }}
                 >
-                  A breakdown of what the role asks of you — what you&apos;ll own, what we need from day one, and what would set you apart.
+                  {t('bring_body')}
                 </motion.p>
               </div>
 
@@ -278,9 +280,9 @@ export default function JobDetailContent({ job }: Props) {
                 {cols.map((col, ci) => {
                   // Column metadata — labels are legal/HR semantic equivalents; asides paraphrased from intro paragraph above
                   const COL_META = [
-                    { numeral: 'I', label: 'Principal duties', aside: "What you'll own." },
-                    { numeral: 'II', label: 'Minimum requisites', aside: 'From day one.' },
-                    { numeral: 'III', label: 'Supplementary qualifications', aside: 'What sets you apart.' },
+                    { numeral: 'I', label: t('col_duties'), aside: t('col_duties_sub') },
+                    { numeral: 'II', label: t('col_reqs'), aside: t('col_reqs_sub') },
+                    { numeral: 'III', label: t('col_nice'), aside: t('col_nice_sub') },
                   ];
                   const meta = COL_META[ci] ?? { numeral: `${ci + 1}`, label: '', aside: '' };
                   return (
@@ -379,7 +381,7 @@ export default function JobDetailContent({ job }: Props) {
                       >
                         <span className="w-6 h-px" style={{ background: 'rgba(203,164,71,0.3)' }} />
                         <span className="font-display italic font-light text-[0.7rem]" style={{ color: 'var(--color-luxe-muted)' }}>
-                          closure of article {meta.numeral.toLowerCase()}
+                          {t('closure_prefix')} {meta.numeral.toLowerCase()}
                         </span>
                         <span className="w-6 h-px" style={{ background: 'rgba(203,164,71,0.3)' }} />
                       </div>
@@ -464,16 +466,16 @@ export default function JobDetailContent({ job }: Props) {
             <div className="flex items-center gap-4 mb-6 md:mb-8">
               <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
               <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-                Make your application
+                {t('apply_eyebrow')}
               </span>
             </div>
             <h2
               className="font-display font-light leading-[1.1] tracking-tight"
               style={{ fontSize: 'clamp(1.75rem, 4vw, 3rem)', color: 'var(--color-luxe-ink)' }}
             >
-              The candidate&apos;s{' '}
+              {t('covenant_h2_1')}{' '}
               <span className="italic" style={{ color: 'var(--color-brand-gold)' }}>
-                covenant.
+                {t('covenant_h2_2')}
               </span>
             </h2>
           </motion.div>
@@ -519,13 +521,13 @@ export default function JobDetailContent({ job }: Props) {
                   className="font-display font-light leading-[1.05] tracking-tight mb-3"
                   style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2rem)', color: 'var(--color-luxe-ink)' }}
                 >
-                  Application
+                  {t('apply_title')}
                 </h3>
                 <p
                   className="font-display italic font-light text-sm md:text-base leading-snug"
                   style={{ color: 'var(--color-brand-gold)' }}
                 >
-                  &mdash; Your turn, in writing.
+                  {t('apply_sub')}
                 </p>
                 <span className="block w-10 h-px mt-6" style={{ background: 'var(--color-brand-gold)' }} />
               </div>
@@ -542,10 +544,10 @@ export default function JobDetailContent({ job }: Props) {
                       className="font-display italic font-light leading-tight mb-4"
                       style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2rem)', color: 'var(--color-luxe-ink)' }}
                     >
-                      Application received.
+                      {t('apply_success_title')}
                     </p>
                     <p className="font-sans text-base max-w-md mx-auto" style={{ color: 'var(--color-luxe-muted)' }}>
-                      Thank you for applying. We will be in touch.
+                      {t('apply_success_body')}
                     </p>
                   </div>
                 ) : (
@@ -554,7 +556,7 @@ export default function JobDetailContent({ job }: Props) {
                       <div style={INPUT_WRAP_STYLE}>
                         <label className={LABEL_CLASS} style={LABEL_STYLE}>
                           <span className="font-display italic not-uppercase tracking-normal mr-2" style={{ color: 'rgba(203,164,71,0.55)', fontSize: '1.05em' }}>§</span>
-                          01 — Full Name *
+                          {t('apply_field_name')} *
                         </label>
                         <input
                           name="name"
@@ -570,7 +572,7 @@ export default function JobDetailContent({ job }: Props) {
                       <div style={INPUT_WRAP_STYLE}>
                         <label className={LABEL_CLASS} style={LABEL_STYLE}>
                           <span className="font-display italic not-uppercase tracking-normal mr-2" style={{ color: 'rgba(203,164,71,0.55)', fontSize: '1.05em' }}>§</span>
-                          02 — Email *
+                          {t('apply_field_email')} *
                         </label>
                         <input
                           name="email"
@@ -587,7 +589,7 @@ export default function JobDetailContent({ job }: Props) {
                     <div style={INPUT_WRAP_STYLE}>
                       <label className={LABEL_CLASS} style={LABEL_STYLE}>
                         <span className="font-display italic not-uppercase tracking-normal mr-2" style={{ color: 'rgba(203,164,71,0.55)', fontSize: '1.05em' }}>§</span>
-                        03 — Phone Number
+                        {t('apply_field_phone')}
                       </label>
                       <input
                         name="phone"
@@ -603,9 +605,9 @@ export default function JobDetailContent({ job }: Props) {
                     <div>
                       <label className={LABEL_CLASS} style={LABEL_STYLE}>
                         <span className="font-display italic not-uppercase tracking-normal mr-2" style={{ color: 'rgba(203,164,71,0.55)', fontSize: '1.05em' }}>§</span>
-                        04 — CV / Resume{' '}
+                        {t('apply_field_cv')}{' '}
                         <span className="normal-case tracking-normal" style={{ color: 'var(--color-luxe-quiet)' }}>
-                          (PDF, max 5 MB)
+                          ({t('apply_cv_hint')})
                         </span>
                       </label>
                       <label
@@ -615,7 +617,7 @@ export default function JobDetailContent({ job }: Props) {
                       >
                         <Paperclip className="w-4 h-4 shrink-0" strokeWidth={1.2} style={{ color: 'var(--color-brand-gold)' }} />
                         <span className="font-sans text-sm truncate" style={{ color: 'var(--color-luxe-muted)' }}>
-                          {cvFile ? cvFile.name : 'Upload your CV'}
+                          {cvFile ? cvFile.name : t('apply_cv_upload')}
                         </span>
                       </label>
                       <input
@@ -631,7 +633,7 @@ export default function JobDetailContent({ job }: Props) {
                     <div style={INPUT_WRAP_STYLE}>
                       <label className={LABEL_CLASS} style={LABEL_STYLE}>
                         <span className="font-display italic not-uppercase tracking-normal mr-2" style={{ color: 'rgba(203,164,71,0.55)', fontSize: '1.05em' }}>§</span>
-                        05 — Cover Letter *
+                        {t('apply_field_cover')} *
                       </label>
                       <textarea
                         name="cover_letter"
@@ -656,7 +658,7 @@ export default function JobDetailContent({ job }: Props) {
                       style={{ borderColor: 'rgba(203,164,71,0.6)', color: 'var(--color-brand-gold)' }}
                     >
                       <span className="font-mono text-[0.65rem] tracking-[0.3em] uppercase">
-                        {submitting ? 'Sending…' : 'Sign & submit'}
+                        {submitting ? t('apply_submitting') : t('apply_submit')}
                       </span>
                       <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-500 group-hover:translate-x-1" />
                     </button>
@@ -671,7 +673,7 @@ export default function JobDetailContent({ job }: Props) {
               >
                 <span className="w-6 h-px" style={{ background: 'rgba(203,164,71,0.3)' }} />
                 <span className="font-display italic font-light text-[0.7rem]" style={{ color: 'var(--color-luxe-muted)' }}>
-                  closure of article iv
+                  {t('closure_prefix')} iv
                 </span>
                 <span className="w-6 h-px" style={{ background: 'rgba(203,164,71,0.3)' }} />
               </div>
@@ -715,13 +717,13 @@ export default function JobDetailContent({ job }: Props) {
                   className="font-display font-light leading-[1.05] tracking-tight mb-3"
                   style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2rem)', color: 'var(--color-luxe-ink)' }}
                 >
-                  Questions?
+                  {t('contact_title')}
                 </h3>
                 <p
                   className="font-display italic font-light text-sm md:text-base leading-snug"
                   style={{ color: 'var(--color-brand-gold)' }}
                 >
-                  &mdash; Personally answered.
+                  {t('contact_sub')}
                 </p>
                 <span className="block w-10 h-px mt-6" style={{ background: 'var(--color-brand-gold)' }} />
               </div>
@@ -735,7 +737,7 @@ export default function JobDetailContent({ job }: Props) {
                   className="font-display italic font-light leading-normal mb-10"
                   style={{ fontSize: 'clamp(1rem, 1.3vw, 1.15rem)', color: 'var(--color-luxe-body)' }}
                 >
-                  Write or call us directly. We will respond personally — no auto-replies, no junior associates.
+                  {t('contact_body')}
                 </p>
 
                 <div className="space-y-7">
@@ -743,14 +745,14 @@ export default function JobDetailContent({ job }: Props) {
                   <div>
                     <p className="font-mono text-[0.55rem] tracking-[0.3em] uppercase mb-2 flex items-center gap-2" style={{ color: 'rgba(203,164,71,0.55)' }}>
                       <span className="font-display italic not-uppercase tracking-normal" style={{ color: 'rgba(203,164,71,0.55)', fontSize: '1.05em' }}>§</span>
-                      By electronic mail
+                      {t('contact_email_label')}
                     </p>
                     <a
-                      href="mailto:support@humancreative.id"
+                      href="mailto:hacs.creative@gmail.com"
                       className="block font-mono text-[0.75rem] tracking-[0.2em] transition-colors duration-500 hover:text-brand-gold"
                       style={{ color: 'var(--color-luxe-ink)' }}
                     >
-                      support@humancreative.id
+                      hacs.creative@gmail.com
                     </a>
                   </div>
 
@@ -758,7 +760,7 @@ export default function JobDetailContent({ job }: Props) {
                   <div>
                     <p className="font-mono text-[0.55rem] tracking-[0.3em] uppercase mb-2 flex items-center gap-2" style={{ color: 'rgba(203,164,71,0.55)' }}>
                       <span className="font-display italic not-uppercase tracking-normal" style={{ color: 'rgba(203,164,71,0.55)', fontSize: '1.05em' }}>§</span>
-                      By telephone
+                      {t('contact_phone_label')}
                     </p>
                     <a
                       href="tel:+6287833219823"
@@ -778,7 +780,7 @@ export default function JobDetailContent({ job }: Props) {
               >
                 <span className="w-6 h-px" style={{ background: 'rgba(203,164,71,0.3)' }} />
                 <span className="font-display italic font-light text-[0.7rem]" style={{ color: 'var(--color-luxe-muted)' }}>
-                  closure of article v
+                  {t('closure_prefix')} v
                 </span>
                 <span className="w-6 h-px" style={{ background: 'rgba(203,164,71,0.3)' }} />
               </div>

@@ -6,6 +6,7 @@ import TiltCard from '@/components/ui/TiltCard';
 import Link from 'next/link';
 import { ArrowUpRight, Briefcase, Calculator, Laptop, Megaphone } from 'lucide-react';
 import type { Service } from '@/lib/types';
+import { useTranslations } from 'next-intl';
 
 const SERVICE_ICONS: Record<string, React.ComponentType<{ size?: number; strokeWidth?: number; className?: string; style?: React.CSSProperties }>> = {
   'management-license-consultant': Briefcase,
@@ -56,6 +57,7 @@ interface Props {
 }
 
 export default function ServicesIndexContent({ services }: Props) {
+  const t = useTranslations('services_index');
   const items = services.length > 0 ? services : FALLBACK_SERVICES;
 
   const heroRef = useRef<HTMLElement>(null);
@@ -121,7 +123,7 @@ export default function ServicesIndexContent({ services }: Props) {
           >
             <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
             <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-              Our Disciplines
+              {t('eyebrow')}
             </span>
           </motion.div>
 
@@ -135,7 +137,7 @@ export default function ServicesIndexContent({ services }: Props) {
               transition={{ delay: 0.2, duration: 1, ease }}
               className="inline"
             >
-              What we{' '}
+              {t('h1_1')}{' '}
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
@@ -144,7 +146,7 @@ export default function ServicesIndexContent({ services }: Props) {
               className="italic inline"
               style={{ color: 'var(--color-brand-gold)' }}
             >
-              attend to
+              {t('h1_2')}
             </motion.span>
           </h1>
 
@@ -160,7 +162,7 @@ export default function ServicesIndexContent({ services }: Props) {
                 className="font-sans text-base md:text-xl leading-[1.65] tracking-[-0.005em]"
                 style={{ color: 'var(--color-luxe-body)' }}
               >
-                Four core service areas designed to help your business grow, operate efficiently, and reach new heights.
+                {t('intro')}
               </p>
             </motion.div>
           </div>
@@ -175,10 +177,10 @@ export default function ServicesIndexContent({ services }: Props) {
         <div className="max-w-330 mx-auto px-6 md:px-10 lg:px-16">
           <div className="flex items-baseline gap-3 sm:gap-4">
             <div className="w-8 sm:w-12 h-px shrink-0" style={{ background: 'var(--color-brand-gold)' }} />
-            <span className="font-mono text-[0.6rem] sm:text-[0.65rem] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-brand-gold shrink-0">— contents</span>
+            <span className="font-mono text-[0.6rem] sm:text-[0.65rem] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-brand-gold shrink-0">{t('contents_label')}</span>
             <div className="flex-1 h-px" style={{ background: 'var(--color-luxe-hairline)' }} />
             <span className="font-mono text-[0.55rem] sm:text-[0.65rem] tracking-[0.25em] sm:tracking-[0.3em] uppercase shrink-0" style={{ color: 'rgba(203,164,71,0.5)' }}>
-              N° 01 · Disciplines
+              {t('contents_num')}
             </span>
           </div>
         </div>
@@ -194,7 +196,7 @@ export default function ServicesIndexContent({ services }: Props) {
             {items.map((service, i) => {
               const Icon = SERVICE_ICONS[service.slug];
               const numeral = SERVICE_NUMERALS[i] || `${i + 1}`;
-              const label = SERVICE_LABELS[service.slug] || '';
+              const label = t(`service_labels.${service.slug}`) || SERVICE_LABELS[service.slug] || '';
               return (
                 <motion.div
                   key={service.slug}
@@ -290,7 +292,7 @@ export default function ServicesIndexContent({ services }: Props) {
                           style={{ borderTop: '1px solid var(--color-luxe-hairline)' }}
                         >
                           <span className="font-display italic text-base" style={{ color: 'var(--color-brand-gold)' }}>
-                            read in full
+                            {t('footer_read')}
                           </span>
                           <span className="flex-1 h-px" style={{ background: 'rgba(203,164,71,0.2)' }} />
                           <ArrowUpRight
@@ -337,7 +339,7 @@ export default function ServicesIndexContent({ services }: Props) {
               className="font-display italic font-light leading-tight tracking-[-0.02em]"
               style={{ fontSize: 'clamp(1.125rem, 3vw, 2.25rem)', color: 'var(--color-luxe-ink)' }}
             >
-              every discipline, deliberate.
+              {t('divider')}
             </p>
             <span
               className="font-display italic font-light text-3xl md:text-5xl leading-none shrink-0"

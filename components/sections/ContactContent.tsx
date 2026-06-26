@@ -8,6 +8,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import LetterReveal from '@/components/ui/LetterReveal';
 import { toast } from 'sonner';
 import { MapPin, Phone, Mail, Building2, ArrowRight, ExternalLink } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -50,6 +51,7 @@ function FieldUnderline() {
 }
 
 export default function ContactContent() {
+  const t = useTranslations('contact');
   const {
     register,
     handleSubmit,
@@ -79,10 +81,10 @@ export default function ContactContent() {
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error();
-      toast.success('Message received. We will be in touch.');
+      toast.success(t('toast_success'));
       reset();
     } catch {
-      toast.error('Something went wrong. Please write to us directly.');
+      toast.error(t('toast_error'));
     }
   }
 
@@ -137,7 +139,7 @@ export default function ContactContent() {
           >
             <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
             <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-              Correspondence
+              {t('eyebrow')}
             </span>
           </motion.div>
 
@@ -153,7 +155,7 @@ export default function ContactContent() {
                   transition={{ delay: 0.2, duration: 1, ease }}
                   className="inline"
                 >
-                  Begin a{' '}
+                  {t('h1_1')}{' '}
                 </motion.span>
                 <motion.span
                   initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
@@ -162,7 +164,7 @@ export default function ContactContent() {
                   className="italic inline"
                   style={{ color: 'var(--color-brand-gold)' }}
                 >
-                  conversation
+                  {t('h1_2')}
                 </motion.span>
                 <motion.span
                   initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
@@ -185,7 +187,7 @@ export default function ContactContent() {
                 className="font-sans text-base leading-[1.7]"
                 style={{ color: 'var(--color-luxe-body)' }}
               >
-                Tell us what you are considering. We will respond personally — there is no template here.
+                {t('intro')}
               </p>
             </motion.div>
           </div>
@@ -200,10 +202,10 @@ export default function ContactContent() {
         <div className="max-w-330 mx-auto px-6 md:px-10 lg:px-16">
           <div className="flex items-baseline gap-3 sm:gap-4">
             <div className="w-8 sm:w-12 h-px shrink-0" style={{ background: 'var(--color-brand-gold)' }} />
-            <span className="font-mono text-[0.6rem] sm:text-[0.65rem] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-brand-gold shrink-0">— begin</span>
+            <span className="font-mono text-[0.6rem] sm:text-[0.65rem] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-brand-gold shrink-0">{t('divider_label')}</span>
             <div className="flex-1 h-px" style={{ background: 'var(--color-luxe-hairline)' }} />
             <span className="font-mono text-[0.55rem] sm:text-[0.65rem] tracking-[0.25em] sm:tracking-[0.3em] uppercase shrink-0" style={{ color: 'rgba(203,164,71,0.5)' }}>
-              N° 01 · Message
+              {t('divider_num')}
             </span>
           </div>
           <div className="mt-12">
@@ -212,7 +214,7 @@ export default function ContactContent() {
               style={{ fontSize: 'clamp(2.5rem, 5.5vw, 4.75rem)', color: 'var(--color-luxe-ink)' }}
             >
               <LetterReveal
-                text="Say"
+                text={t('big_word_1')}
                 delay={0.05}
                 stagger={0.05}
                 className="inline-block"
@@ -220,7 +222,7 @@ export default function ContactContent() {
               <span className="inline-block">&nbsp;</span>
               <span className="italic" style={{ color: 'var(--color-brand-gold)' }}>
                 <LetterReveal
-                  text="hello."
+                  text={t('big_word_2')}
                   delay={0.3}
                   stagger={0.05}
                   className="inline-block"
@@ -326,10 +328,10 @@ export default function ContactContent() {
                     <span className="hidden sm:block w-6 h-px shrink-0" style={{ background: 'rgba(203,164,71,0.4)' }} />
                     <div className="flex flex-col min-w-0">
                       <span className="font-mono text-[0.55rem] sm:text-[0.6rem] tracking-[0.3em] sm:tracking-[0.35em] uppercase text-brand-gold truncate">
-                        Writing Desk
+                        {t('panel1_label')}
                       </span>
                       <span className="font-display italic text-xs mt-1" style={{ color: 'var(--color-luxe-muted)' }}>
-                        Compose your note
+                        {t('panel1_sub')}
                       </span>
                     </div>
                   </div>
@@ -347,7 +349,7 @@ export default function ContactContent() {
                   <div className="grid sm:grid-cols-2 gap-x-8 md:gap-x-10 gap-y-7 md:gap-y-9">
                     <div className="relative">
                       <label className={LABEL_CLASS} style={LABEL_STYLE}>
-                        Name *
+                        {t('field_name')} *
                       </label>
                       <input
                         {...register('name')}
@@ -363,7 +365,7 @@ export default function ContactContent() {
                     </div>
                     <div className="relative">
                       <label className={LABEL_CLASS} style={LABEL_STYLE}>
-                        Email *
+                        {t('field_email')} *
                       </label>
                       <input
                         {...register('email')}
@@ -382,7 +384,7 @@ export default function ContactContent() {
                   <div className="grid sm:grid-cols-2 gap-x-8 md:gap-x-10 gap-y-7 md:gap-y-9">
                     <div className="relative">
                       <label className={LABEL_CLASS} style={LABEL_STYLE}>
-                        Phone Number
+                        {t('field_phone')}
                       </label>
                       <input
                         {...register('phone')}
@@ -395,7 +397,7 @@ export default function ContactContent() {
                     </div>
                     <div className="relative">
                       <label className={LABEL_CLASS} style={LABEL_STYLE}>
-                        Company
+                        {t('field_company')}
                       </label>
                       <input
                         {...register('company')}
@@ -410,7 +412,7 @@ export default function ContactContent() {
 
                   <div className="relative">
                     <label className={LABEL_CLASS} style={LABEL_STYLE}>
-                      Subject *
+                      {t('field_subject')} *
                     </label>
                     <input
                       {...register('subject')}
@@ -427,7 +429,7 @@ export default function ContactContent() {
 
                   <div className="relative">
                     <label className={LABEL_CLASS} style={LABEL_STYLE}>
-                      Message *
+                      {t('field_message')} *
                     </label>
                     <textarea
                       {...register('message')}
@@ -461,7 +463,7 @@ export default function ContactContent() {
                           aria-hidden
                         />
                         <span className="relative font-mono text-[0.65rem] tracking-[0.3em] uppercase transition-colors duration-700 group-hover/btn:text-luxe-bg">
-                          {isSubmitting ? 'Sending…' : 'Send the message'}
+                          {isSubmitting ? t('submitting') : t('submit')}
                         </span>
                         <ArrowRight
                           size={14}
@@ -471,11 +473,11 @@ export default function ContactContent() {
                       </button>
                       <div className="flex items-center gap-3">
                         <span className="font-display italic text-sm" style={{ color: 'var(--color-brand-gold)' }}>
-                          in confidence
+                          {t('in_confidence')}
                         </span>
                         <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.3)' }} />
                         <span className="font-mono text-[0.55rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.5)' }}>
-                          sealed
+                          {t('sealed')}
                         </span>
                       </div>
                     </div>
@@ -564,10 +566,10 @@ export default function ContactContent() {
                   <div className="flex items-center gap-3 sm:gap-4 ml-auto min-w-0">
                     <div className="flex flex-col items-end min-w-0">
                       <span className="font-mono text-[0.55rem] sm:text-[0.6rem] tracking-[0.3em] sm:tracking-[0.35em] uppercase text-brand-gold truncate">
-                        Brass Plaque
+                        {t('panel2_label')}
                       </span>
                       <span className="font-display italic text-xs mt-1" style={{ color: 'var(--color-luxe-muted)' }}>
-                        Or come find us
+                        {t('panel2_sub')}
                       </span>
                     </div>
                     <span className="hidden sm:block w-6 h-px shrink-0" style={{ background: 'rgba(203,164,71,0.5)' }} />
@@ -589,7 +591,7 @@ export default function ContactContent() {
                   className="font-display font-light leading-[1.05] tracking-[-0.02em] mb-12 relative"
                   style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2rem)', color: 'var(--color-luxe-ink)' }}
                 >
-                  Visit, call, <span className="italic" style={{ color: 'var(--color-brand-gold)' }}>or write.</span>
+                  {t('sidebar_headline_1')} <span className="italic" style={{ color: 'var(--color-brand-gold)' }}>{t('sidebar_headline_2')}</span>
                 </p>
 
                 {/* Interactive contact rows */}
@@ -662,7 +664,7 @@ export default function ContactContent() {
                         <Phone className="w-3.5 h-3.5" strokeWidth={1.5} style={{ color: 'var(--color-brand-gold)' }} />
                       </span>
                       <div className="flex-1 min-w-0">
-                        <p className="font-mono text-[0.55rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.6)' }}>Direct line</p>
+                        <p className="font-mono text-[0.55rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.6)' }}>{t('phone_label')}</p>
                         <p className="font-mono text-sm mt-1" style={{ color: 'var(--color-luxe-ink)' }}>+62 878-3321-9823</p>
                       </div>
                       <ArrowRight
@@ -682,7 +684,7 @@ export default function ContactContent() {
 
                   {/* Email */}
                   <a
-                    href="mailto:support@humancreativesolution.id"
+                    href="mailto:hacs.creative@gmail.com"
                     className="group/row relative block py-5 px-4 -mx-4 transition-colors duration-500 hover:bg-[rgba(203,164,71,0.04)] rounded-sm"
                   >
                     <div className="flex items-center gap-4">
@@ -693,8 +695,8 @@ export default function ContactContent() {
                         <Mail className="w-3.5 h-3.5" strokeWidth={1.5} style={{ color: 'var(--color-brand-gold)' }} />
                       </span>
                       <div className="flex-1 min-w-0">
-                        <p className="font-mono text-[0.55rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.6)' }}>Correspondence</p>
-                        <p className="font-mono text-sm mt-1 break-all" style={{ color: 'var(--color-luxe-ink)' }}>support@humancreativesolution.id</p>
+                        <p className="font-mono text-[0.55rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.6)' }}>{t('email_label')}</p>
+                        <p className="font-mono text-sm mt-1 break-all" style={{ color: 'var(--color-luxe-ink)' }}>hacs.creative@gmail.com</p>
                       </div>
                       <ArrowRight
                         size={14}

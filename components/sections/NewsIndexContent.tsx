@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, BookOpen } from 'lucide-react';
 import type { NewsArticle } from '@/lib/types';
+import { useTranslations } from 'next-intl';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -22,6 +23,7 @@ interface Props {
 }
 
 export default function NewsIndexContent({ articles }: Props) {
+  const t = useTranslations('news_index');
   const [featured, ...rest] = articles;
 
   const heroRef = useRef<HTMLElement>(null);
@@ -87,7 +89,7 @@ export default function NewsIndexContent({ articles }: Props) {
           >
             <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
             <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-              The Journal
+              {t('eyebrow')}
             </span>
           </motion.div>
 
@@ -101,7 +103,7 @@ export default function NewsIndexContent({ articles }: Props) {
               transition={{ delay: 0.2, duration: 1, ease }}
               className="inline"
             >
-              Recent{' '}
+              {t('h1_1')}{' '}
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
@@ -110,7 +112,7 @@ export default function NewsIndexContent({ articles }: Props) {
               className="italic inline"
               style={{ color: 'var(--color-brand-gold)' }}
             >
-              correspondence
+              {t('h1_2')}
             </motion.span>
           </h1>
         </div>
@@ -130,7 +132,7 @@ export default function NewsIndexContent({ articles }: Props) {
             >
               <div className="w-12 h-px mx-auto mb-6" style={{ background: 'var(--color-brand-gold)' }} />
               <p className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-                Further dispatches in due course
+                {t('empty')}
               </p>
             </motion.div>
           </div>
@@ -145,10 +147,10 @@ export default function NewsIndexContent({ articles }: Props) {
             <div className="max-w-330 mx-auto px-6 md:px-10 lg:px-16">
               <div className="flex items-baseline gap-3 sm:gap-4">
                 <div className="w-8 sm:w-12 h-px shrink-0" style={{ background: 'var(--color-brand-gold)' }} />
-                <span className="font-mono text-[0.6rem] sm:text-[0.65rem] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-brand-gold shrink-0">— featured</span>
+                <span className="font-mono text-[0.6rem] sm:text-[0.65rem] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-brand-gold shrink-0">{t('featured_label')}</span>
                 <div className="flex-1 h-px" style={{ background: 'var(--color-luxe-hairline)' }} />
                 <span className="font-mono text-[0.55rem] sm:text-[0.65rem] tracking-[0.25em] sm:tracking-[0.3em] uppercase shrink-0" style={{ color: 'rgba(203,164,71,0.5)' }}>
-                  N° 01 · Cover Story
+                  {t('featured_num')}
                 </span>
               </div>
             </div>
@@ -202,7 +204,7 @@ export default function NewsIndexContent({ articles }: Props) {
                         />
                         <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] tracking-[0.3em] uppercase text-brand-gold">
                           <BookOpen className="w-3 h-3" strokeWidth={1.2} />
-                          Read in full
+                          {t('read_article')}
                           <ArrowUpRight className="w-3 h-3 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" strokeWidth={1.2} />
                         </span>
                       </div>
@@ -264,7 +266,7 @@ export default function NewsIndexContent({ articles }: Props) {
                 <div className="max-w-330 mx-auto px-6 md:px-10 lg:px-16">
                   <div className="flex items-baseline gap-3 sm:gap-4">
                     <div className="w-8 sm:w-12 h-px shrink-0" style={{ background: 'var(--color-brand-gold)' }} />
-                    <span className="font-mono text-[0.6rem] sm:text-[0.65rem] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-brand-gold shrink-0">— archive</span>
+                    <span className="font-mono text-[0.6rem] sm:text-[0.65rem] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-brand-gold shrink-0">{t('archive_label')}</span>
                     <div className="flex-1 h-px" style={{ background: 'var(--color-luxe-hairline)' }} />
                     <span className="font-mono text-[0.55rem] sm:text-[0.65rem] tracking-[0.25em] sm:tracking-[0.3em] uppercase shrink-0" style={{ color: 'rgba(203,164,71,0.5)' }}>
                       {rest.length} further entries
