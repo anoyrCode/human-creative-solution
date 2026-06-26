@@ -4,37 +4,24 @@ import { motion } from 'framer-motion';
 import { TrendingUp, Zap, Shield } from 'lucide-react';
 import LetterReveal from '@/components/ui/LetterReveal';
 import TiltCard from '@/components/ui/TiltCard';
+import { useTranslations } from 'next-intl';
 
 const ease = [0.22, 1, 0.36, 1] as const;
-
-const features = [
-  {
-    Icon: TrendingUp,
-    numeral: 'I',
-    label: 'Strategy',
-    title: 'A strategy made for you alone',
-    description:
-      'We begin by listening. Then we shape a course of action specific to your business — your constraints, your ambitions, your circumstances.',
-  },
-  {
-    Icon: Zap,
-    numeral: 'II',
-    label: 'Process',
-    title: 'Bureaucracy, handled in silence',
-    description:
-      'Licensing, permits, regulatory complexity — managed quietly, behind the scenes. You receive the result, not the friction.',
-  },
-  {
-    Icon: Shield,
-    numeral: 'III',
-    label: 'Capital',
-    title: 'Finances, refined',
-    description:
-      'Where most see compliance, we see opportunity. We close the gaps, recover what was missed, and present clarity where there was once confusion.',
-  },
-];
+const ICONS = [TrendingUp, Zap, Shield];
+const NUMERALS = ['I', 'II', 'III'];
 
 export default function Features() {
+  const t = useTranslations('features');
+
+  const features = [0, 1, 2].map((i) => ({
+    Icon: ICONS[i],
+    numeral: NUMERALS[i],
+    label: t(`items.${i}.label`),
+    title: t(`items.${i}.title`),
+    description: t(`items.${i}.description`),
+    footer: t(`items.${i}.footer`),
+  }));
+
   return (
     <section
       className="py-section-md relative overflow-hidden"
@@ -60,46 +47,65 @@ export default function Features() {
 
       <div className="relative max-w-330 mx-auto px-6 md:px-10 lg:px-16">
 
-        {/* Eyebrow */}
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-15%' }}
-          transition={{ duration: 0.9, ease }}
-          className="flex items-center gap-4 mb-14"
-        >
-          <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
-          <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-            II · The Practice
-          </span>
-        </motion.div>
+        {/* Header row — headline left, body text right */}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 mb-14 md:mb-24">
 
-        {/* Editorial headline — LetterReveal */}
-        <div className="mb-14 md:mb-28 max-w-[20ch]">
-          <div
-            className="font-display font-light leading-[1.05] tracking-tight"
-            style={{ fontSize: 'clamp(2rem, 5.5vw, 4.75rem)', color: 'var(--color-luxe-ink)' }}
-          >
-            <LetterReveal
-              text="What distinguishes"
-              delay={0.05}
-              stagger={0.025}
-              className="block"
-            />
-            <span className="italic block" style={{ color: 'var(--color-brand-gold)' }}>
+          {/* Left: eyebrow + headline */}
+          <div className="lg:col-span-7">
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-15%' }}
+              transition={{ duration: 0.9, ease }}
+              className="flex items-center gap-4 mb-14"
+            >
+              <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
+              <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
+                {t('eyebrow')}
+              </span>
+            </motion.div>
+
+            <div
+              className="font-display font-light leading-[1.05] tracking-tight"
+              style={{ fontSize: 'clamp(2rem, 5.5vw, 4.75rem)', color: 'var(--color-luxe-ink)' }}
+            >
               <LetterReveal
-                text="our work."
-                delay={0.55}
-                stagger={0.04}
+                text={t('h2_1')}
+                delay={0.05}
+                stagger={0.025}
                 className="block"
               />
-            </span>
+              <span className="italic block" style={{ color: 'var(--color-brand-gold)' }}>
+                <LetterReveal
+                  text={t('h2_2')}
+                  delay={0.55}
+                  stagger={0.04}
+                  className="block"
+                />
+              </span>
+            </div>
           </div>
+
+          {/* Right: body text */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-15%' }}
+            transition={{ delay: 0.4, duration: 0.9, ease }}
+            className="lg:col-span-5 flex items-end"
+          >
+            <p
+              className="font-sans text-base leading-[1.75]"
+              style={{ color: 'var(--color-luxe-body)' }}
+            >
+              {t('body')}
+            </p>
+          </motion.div>
         </div>
 
         {/* Three TiltCards — hairline-divided, jewelry-box detailed */}
         <div className="grid md:grid-cols-3 gap-px" style={{ background: 'rgba(203,164,71,0.35)' }}>
-          {features.map(({ Icon, numeral, label, title, description }, i) => (
+          {features.map(({ Icon, numeral, label, title, description, footer }, i) => (
             <motion.div
               key={title}
               initial={{ opacity: 0, y: 24, filter: 'blur(4px)' }}
@@ -219,7 +225,7 @@ export default function Features() {
                     style={{ borderTop: '1px solid var(--color-luxe-hairline)' }}
                   >
                     <span className="font-display italic text-base" style={{ color: 'var(--color-brand-gold)' }}>
-                      in practice
+                      {footer}
                     </span>
                     <span className="flex-1 h-px" style={{ background: 'rgba(203,164,71,0.2)' }} />
                     <span className="font-mono text-[0.55rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.5)' }}>

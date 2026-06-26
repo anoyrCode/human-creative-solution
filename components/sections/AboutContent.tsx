@@ -5,23 +5,31 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import TiltCard from '@/components/ui/TiltCard';
 import LetterReveal from '@/components/ui/LetterReveal';
 import { Star, TrendingUp, Heart, Rocket, Target, Lightbulb, Award } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 const ease = [0.22, 1, 0.36, 1] as const;
-
-const commitments = [
-  { Icon: Star, numeral: 'I', label: 'Service', text: 'Delivering superior service' },
-  { Icon: TrendingUp, numeral: 'II', label: 'Standard', text: 'Exceeding expectations' },
-  { Icon: Heart, numeral: 'III', label: 'Manner', text: 'Humanistic approach' },
-  { Icon: Rocket, numeral: 'IV', label: 'Ambition', text: 'Empowering business growth' },
-];
-
-const focusItems = [
-  { Icon: Target, numeral: 'I', label: 'Counsel', title: 'Expert guidance' },
-  { Icon: Lightbulb, numeral: 'II', label: 'Foresight', title: 'Innovative thinking' },
-  { Icon: Award, numeral: 'III', label: 'Devotion', title: 'Dedication to client success' },
-];
+const COMMIT_ICONS = [Star, TrendingUp, Heart, Rocket];
+const FOCUS_ICONS = [Target, Lightbulb, Award];
+const COMMIT_NUMERALS = ['I', 'II', 'III', 'IV'];
+const FOCUS_NUMERALS = ['I', 'II', 'III'];
 
 export default function AboutContent() {
+  const t = useTranslations('about');
+
+  const commitments = [0, 1, 2, 3].map((i) => ({
+    Icon: COMMIT_ICONS[i],
+    numeral: COMMIT_NUMERALS[i],
+    label: t(`commitments.${i}.label`),
+    text: t(`commitments.${i}.text`),
+  }));
+
+  const focusItems = [0, 1, 2].map((i) => ({
+    Icon: FOCUS_ICONS[i],
+    numeral: FOCUS_NUMERALS[i],
+    label: t(`focus_items.${i}.label`),
+    title: t(`focus_items.${i}.title`),
+  }));
+
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress: heroProgress } = useScroll({
     target: heroRef,
@@ -99,7 +107,7 @@ export default function AboutContent() {
           >
             <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
             <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-              About HCS
+              {t('eyebrow')}
             </span>
           </motion.div>
 
@@ -113,7 +121,7 @@ export default function AboutContent() {
               transition={{ delay: 0.2, duration: 1, ease }}
               className="inline"
             >
-              About Human{' '}
+              {t('h1_1')}{' '}
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
@@ -122,7 +130,7 @@ export default function AboutContent() {
               className="italic inline"
               style={{ color: 'var(--color-brand-gold)' }}
             >
-              Creative
+              {t('h1_2')}
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
@@ -130,7 +138,7 @@ export default function AboutContent() {
               transition={{ delay: 0.6, duration: 1, ease }}
               className="inline"
             >
-              {' '}Solution
+              {' '}{t('h1_3')}
             </motion.span>
           </h1>
 
@@ -146,7 +154,7 @@ export default function AboutContent() {
                 className="font-sans text-base md:text-xl leading-[1.65] tracking-[-0.005em]"
                 style={{ color: 'var(--color-luxe-body)' }}
               >
-                A company dedicated to providing innovative solutions to meet your business needs. Founded as PT Handal Amanah Cipta Sukses, we specialize in services designed to streamline operations, enhance efficiency, and propel your brand to new heights.
+                {t('intro')}
               </p>
             </motion.div>
           </div>
@@ -186,7 +194,7 @@ export default function AboutContent() {
           >
             <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
             <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-              The Manifesto
+              {t('manifesto_eyebrow')}
             </span>
           </motion.div>
 
@@ -272,13 +280,13 @@ export default function AboutContent() {
                 aria-hidden
               />
               <p className="font-mono text-[0.6rem] tracking-[0.4em] uppercase text-brand-gold mb-3 flex items-center gap-2">
-                <span className="opacity-60">⁂</span> Filed under
+                <span className="opacity-60">⁂</span> {t('manifesto_filed')}
               </p>
               <p className="font-display italic text-base sm:text-lg leading-[1.5]" style={{ color: 'var(--color-luxe-body)' }}>
                 PT Handal Amanah Cipta Sukses
               </p>
               <p className="font-mono text-[0.55rem] tracking-[0.3em] uppercase mt-4" style={{ color: 'var(--color-luxe-quiet)' }}>
-                Est. Sidoarjo · MMXXIII
+                {t('manifesto_est')}
               </p>
             </motion.div>
           </div>
@@ -317,31 +325,47 @@ export default function AboutContent() {
           >
             <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
             <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-              I · Our Commitment
+              {t('commitment_eyebrow')}
             </span>
           </motion.div>
 
-          {/* Headline — LetterReveal */}
-          <div className="mb-14 md:mb-24 max-w-[20ch]">
-            <div
-              className="font-display font-light leading-[1.05] tracking-tight"
-              style={{ fontSize: 'clamp(2rem, 5.5vw, 4.75rem)', color: 'var(--color-luxe-ink)' }}
-            >
-              <LetterReveal
-                text="What we"
-                delay={0.05}
-                stagger={0.04}
-                className="block"
-              />
-              <span className="italic block" style={{ color: 'var(--color-brand-gold)' }}>
+          {/* Headline — 2-column: LetterReveal left + body text right */}
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 mb-14 md:mb-24">
+            <div className="lg:col-span-7">
+              <div
+                className="font-display font-light leading-[1.05] tracking-tight"
+                style={{ fontSize: 'clamp(2rem, 5.5vw, 4.75rem)', color: 'var(--color-luxe-ink)' }}
+              >
                 <LetterReveal
-                  text="promise."
-                  delay={0.45}
-                  stagger={0.05}
+                  text={t('commitment_h2_1')}
+                  delay={0.05}
+                  stagger={0.04}
                   className="block"
                 />
-              </span>
+                <span className="italic block" style={{ color: 'var(--color-brand-gold)' }}>
+                  <LetterReveal
+                    text={t('commitment_h2_2')}
+                    delay={0.45}
+                    stagger={0.05}
+                    className="block"
+                  />
+                </span>
+              </div>
             </div>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-15%' }}
+              transition={{ delay: 0.5, duration: 0.9, ease }}
+              className="lg:col-span-5 flex items-end"
+            >
+              <p
+                className="font-sans text-base md:text-lg leading-[1.7] tracking-[-0.005em]"
+                style={{ color: 'var(--color-luxe-body)' }}
+              >
+                {t('commitment_body')}
+              </p>
+            </motion.div>
           </div>
 
           {/* Commitment cards — 2x2 jewelry-box grid */}
@@ -433,7 +457,7 @@ export default function AboutContent() {
                         style={{ borderTop: '1px solid var(--color-luxe-hairline)' }}
                       >
                         <span className="font-display italic text-sm" style={{ color: 'var(--color-brand-gold)' }}>
-                          commitment
+                          {t('commitment_footer')}
                         </span>
                         <span className="flex-1 h-px" style={{ background: 'rgba(203,164,71,0.2)' }} />
                         <span className="font-mono text-[0.55rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.5)' }}>
@@ -473,7 +497,7 @@ export default function AboutContent() {
               className="font-display italic font-light leading-tight tracking-[-0.02em]"
               style={{ fontSize: 'clamp(1.125rem, 3vw, 2.25rem)', color: 'var(--color-luxe-ink)' }}
             >
-              focus over breadth.
+              {t('divider')}
             </p>
             <span
               className="font-display italic font-light text-3xl md:text-5xl leading-none shrink-0"
@@ -514,31 +538,47 @@ export default function AboutContent() {
           >
             <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
             <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-              II · Our Focus
+              {t('focus_eyebrow')}
             </span>
           </motion.div>
 
-          {/* Headline — LetterReveal */}
-          <div className="mb-14 md:mb-24 max-w-[20ch]">
-            <div
-              className="font-display font-light leading-[1.05] tracking-tight"
-              style={{ fontSize: 'clamp(2rem, 5.5vw, 4.75rem)', color: 'var(--color-luxe-ink)' }}
-            >
-              <LetterReveal
-                text="Three"
-                delay={0.05}
-                stagger={0.05}
-                className="block"
-              />
-              <span className="italic block" style={{ color: 'var(--color-brand-gold)' }}>
+          {/* Headline — 2-column: LetterReveal left + body text right */}
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 mb-14 md:mb-24">
+            <div className="lg:col-span-7">
+              <div
+                className="font-display font-light leading-[1.05] tracking-tight"
+                style={{ fontSize: 'clamp(2rem, 5.5vw, 4.75rem)', color: 'var(--color-luxe-ink)' }}
+              >
                 <LetterReveal
-                  text="pillars."
-                  delay={0.4}
+                  text={t('focus_h2_1')}
+                  delay={0.05}
                   stagger={0.05}
                   className="block"
                 />
-              </span>
+                <span className="italic block" style={{ color: 'var(--color-brand-gold)' }}>
+                  <LetterReveal
+                    text={t('focus_h2_2')}
+                    delay={0.4}
+                    stagger={0.05}
+                    className="block"
+                  />
+                </span>
+              </div>
             </div>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-15%' }}
+              transition={{ delay: 0.5, duration: 0.9, ease }}
+              className="lg:col-span-5 flex items-end"
+            >
+              <p
+                className="font-sans text-base md:text-lg leading-[1.7] tracking-[-0.005em]"
+                style={{ color: 'var(--color-luxe-body)' }}
+              >
+                {t('focus_body')}
+              </p>
+            </motion.div>
           </div>
 
           {/* 3-column jewelry-box TiltCards */}
@@ -630,7 +670,7 @@ export default function AboutContent() {
                         style={{ borderTop: '1px solid var(--color-luxe-hairline)' }}
                       >
                         <span className="font-display italic text-sm" style={{ color: 'var(--color-brand-gold)' }}>
-                          pillar
+                          {t('focus_footer')}
                         </span>
                         <span className="flex-1 h-px" style={{ background: 'rgba(203,164,71,0.2)' }} />
                         <span className="font-mono text-[0.55rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.5)' }}>
