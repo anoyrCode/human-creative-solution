@@ -3,10 +3,12 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function CTASection() {
+  const t = useTranslations('cta_section');
   return (
     <section
       className="py-section-md relative overflow-hidden"
@@ -52,7 +54,7 @@ export default function CTASection() {
           >
             <span className="w-16 h-px" style={{ background: 'rgba(203,164,71,0.5)' }} />
             <span className="font-mono text-[0.6rem] tracking-[0.5em] uppercase" style={{ color: 'var(--color-brand-gold)' }}>
-              V · An Invitation
+              {t('eyebrow')}
             </span>
             <span className="w-16 h-px" style={{ background: 'rgba(203,164,71,0.5)' }} />
           </motion.div>
@@ -66,9 +68,10 @@ export default function CTASection() {
             className="font-display font-light leading-[1.1] tracking-[-0.025em] mb-12"
             style={{ fontSize: 'clamp(2.5rem, 5.5vw, 4.75rem)', color: 'var(--color-luxe-ink)' }}
           >
-            We accept a limited number
+            {t('h2_1')}
             <br />
-            of <span className="italic" style={{ color: 'var(--color-brand-gold)' }}>new engagements</span> each year.
+            <span className="italic" style={{ color: 'var(--color-brand-gold)' }}>{t('h2_2')}</span>{' '}
+            {t('h2_3')}
           </motion.h2>
 
           {/* Subline */}
@@ -80,7 +83,7 @@ export default function CTASection() {
             className="font-sans text-lg leading-[1.7] mb-14 max-w-[52ch] mx-auto"
             style={{ color: 'var(--color-luxe-muted)' }}
           >
-            Should our practice align with your needs, we would be glad to begin a conversation. There is no obligation — only an exchange.
+            {t('body')}
           </motion.p>
 
           {/* CTA */}
@@ -100,18 +103,18 @@ export default function CTASection() {
               }}
             >
               <span className="font-sans text-sm tracking-[0.2em] uppercase font-medium">
-                Request an introduction
+                {t('cta')}
               </span>
               <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-500 group-hover:translate-x-1" />
             </Link>
             <p className="font-display italic text-base" style={{ color: 'var(--color-luxe-quiet)' }}>
-              or write to us directly at{' '}
+              {t('or')}{' '}
               <a
-                href="mailto:support@humancreativesolution.id"
+                href="mailto:hacs.creative@gmail.com"
                 className="underline underline-offset-4 hover:text-brand-gold transition-colors duration-500"
                 style={{ textDecorationColor: 'rgba(203,164,71,0.4)' }}
               >
-                support@humancreativesolution.id
+                hacs.creative@gmail.com
               </a>
             </p>
           </motion.div>

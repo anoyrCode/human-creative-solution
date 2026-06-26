@@ -2,31 +2,22 @@
 
 import { motion } from 'framer-motion';
 import LetterReveal from '@/components/ui/LetterReveal';
+import { useTranslations } from 'next-intl';
 
 const ease = [0.22, 1, 0.36, 1] as const;
-
-const principles = [
-  {
-    numeral: 'I',
-    label: 'The Silence',
-    title: 'Discretion',
-    body: 'Your business is not material for a case study. What we discuss stays between us.',
-  },
-  {
-    numeral: 'II',
-    label: 'The Tenure',
-    title: 'Continuity',
-    body: 'We do not hand off and disappear. We remain on call long after the engagement begins.',
-  },
-  {
-    numeral: 'III',
-    label: 'The Method',
-    title: 'Precision',
-    body: 'Every recommendation is weighed against your specific circumstances — not a generic playbook.',
-  },
-];
+const NUMERALS = ['I', 'II', 'III'];
 
 export default function ValueProposition() {
+  const t = useTranslations('value_proposition');
+
+  const principles = [0, 1, 2].map((i) => ({
+    numeral: NUMERALS[i],
+    label: t(`principles.${i}.label`),
+    title: t(`principles.${i}.title`),
+    body: t(`principles.${i}.body`),
+    footer: t(`principles.${i}.footer`),
+  }));
+
   return (
     <section
       className="py-section-md relative overflow-hidden"
@@ -62,7 +53,7 @@ export default function ValueProposition() {
         >
           <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
           <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-            I · Our Approach
+            {t('eyebrow')}
           </span>
         </motion.div>
 
@@ -74,14 +65,14 @@ export default function ValueProposition() {
               style={{ fontSize: 'clamp(2rem, 5.5vw, 5rem)', color: 'var(--color-luxe-ink)' }}
             >
               <LetterReveal
-                text="We do not hand off decks."
+                text={t('h2_1')}
                 delay={0.05}
                 stagger={0.025}
                 className="block"
               />
               <span className="italic block" style={{ color: 'var(--color-brand-gold)' }}>
                 <LetterReveal
-                  text="We remain."
+                  text={t('h2_2')}
                   delay={0.7}
                   stagger={0.04}
                   className="block"
@@ -98,14 +89,14 @@ export default function ValueProposition() {
               className="font-sans text-base leading-[1.75] max-w-[36ch]"
               style={{ color: 'var(--color-luxe-muted)' }}
             >
-              A consultancy chosen by businesses that value quiet competence over loud promises. Our work is measured in years, not quarters.
+              {t('body')}
             </motion.p>
           </div>
         </div>
 
         {/* Three principles — jewelry-box layered cards */}
         <div className="grid md:grid-cols-3 gap-px" style={{ background: 'rgba(203,164,71,0.35)' }}>
-          {principles.map(({ numeral, label, title, body }, i) => (
+          {principles.map(({ numeral, label, title, body, footer }, i) => (
             <motion.div
               key={title}
               initial={{ opacity: 0, y: 20, filter: 'blur(4px)' }}
@@ -192,7 +183,7 @@ export default function ValueProposition() {
                   style={{ borderTop: '1px solid var(--color-luxe-hairline)' }}
                 >
                   <span className="font-display italic text-sm" style={{ color: 'var(--color-brand-gold)' }}>
-                    principle
+                    {footer}
                   </span>
                   <span className="flex-1 h-px" style={{ background: 'rgba(203,164,71,0.2)' }} />
                   <span className="font-mono text-[0.55rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.5)' }}>

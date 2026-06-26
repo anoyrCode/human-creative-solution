@@ -5,49 +5,32 @@ import Link from 'next/link';
 import { Briefcase, Calculator, Laptop, Megaphone, ArrowUpRight } from 'lucide-react';
 import LetterReveal from '@/components/ui/LetterReveal';
 import TiltCard from '@/components/ui/TiltCard';
+import { useTranslations } from 'next-intl';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const services = [
-  {
-    Icon: Briefcase,
-    numeral: 'I',
-    label: 'Statute',
-    title: 'Management & Licensing',
-    slug: 'management-license-consultant',
-    description:
-      'Regulatory architecture, permits, operational refinement — the foundation upon which serious businesses are built.',
-  },
-  {
-    Icon: Calculator,
-    numeral: 'II',
-    label: 'Capital',
-    title: 'Finance & Tax',
-    slug: 'finance-tax-planning',
-    description:
-      'Strategic financial planning and tax optimization, designed to preserve capital and reveal opportunity within compliance.',
-  },
-  {
-    Icon: Laptop,
-    numeral: 'III',
-    label: 'System',
-    title: 'Technology',
-    slug: 'it-services',
-    description:
-      'Considered, durable systems — built to outlast the trend cycle and serve the operation, not the demo.',
-  },
-  {
-    Icon: Megaphone,
-    numeral: 'IV',
-    label: 'Voice',
-    title: 'Marketing',
-    slug: 'digital-marketing',
-    description:
-      'A deliberate approach to audience and message. Reach the right rooms; spare yourself the noise.',
-  },
-];
+const SERVICE_SLUGS = [
+  'management-license-consultant',
+  'finance-tax-planning',
+  'it-services',
+  'digital-marketing',
+] as const;
+const SERVICE_ICONS = [Briefcase, Calculator, Laptop, Megaphone];
+const NUMERALS = ['I', 'II', 'III', 'IV'];
 
 export default function ServicesGrid() {
+  const t = useTranslations('services_grid');
+
+  const services = SERVICE_SLUGS.map((slug, i) => ({
+    Icon: SERVICE_ICONS[i],
+    numeral: NUMERALS[i],
+    label: t(`services.${slug}.label`),
+    title: t(`services.${slug}.title`),
+    slug,
+    description: t(`services.${slug}.description`),
+    footer: t(`services.${slug}.footer`),
+  }));
+
   return (
     <section
       className="py-section-md relative overflow-hidden"
@@ -84,7 +67,7 @@ export default function ServicesGrid() {
           >
             <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
             <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-              IV · Disciplines
+              {t('eyebrow')}
             </span>
           </motion.div>
           <Link
@@ -92,7 +75,7 @@ export default function ServicesGrid() {
             className="font-mono text-[0.65rem] tracking-[0.3em] uppercase transition-colors duration-500 hover:text-brand-gold"
             style={{ color: 'rgba(203,164,71,0.6)' }}
           >
-            View the full register →
+            {t('link_all')}
           </Link>
         </div>
 
@@ -103,14 +86,14 @@ export default function ServicesGrid() {
             style={{ fontSize: 'clamp(2rem, 6.5vw, 5.5rem)', color: 'var(--color-luxe-ink)' }}
           >
             <LetterReveal
-              text="Four disciplines,"
+              text={t('h2_1')}
               delay={0.05}
               stagger={0.025}
               className="block"
             />
             <span className="italic block" style={{ color: 'var(--color-brand-gold)' }}>
               <LetterReveal
-                text="one quiet standard."
+                text={t('h2_2')}
                 delay={0.55}
                 stagger={0.035}
                 className="block"
@@ -121,7 +104,7 @@ export default function ServicesGrid() {
 
         {/* 2×2 jewelry-box card grid */}
         <div className="grid md:grid-cols-2 gap-px" style={{ background: 'rgba(203,164,71,0.35)' }}>
-          {services.map(({ Icon, numeral, label, title, slug, description }, i) => (
+          {services.map(({ Icon, numeral, label, title, slug, description, footer }, i) => (
             <motion.div
               key={slug}
               initial={{ opacity: 0, y: 24, filter: 'blur(4px)' }}
@@ -232,7 +215,7 @@ export default function ServicesGrid() {
                       style={{ borderTop: '1px solid var(--color-luxe-hairline)' }}
                     >
                       <span className="font-display italic text-base" style={{ color: 'var(--color-brand-gold)' }}>
-                        explore
+                        {footer}
                       </span>
                       <span className="flex-1 h-px transition-all duration-700 group-hover:bg-[rgba(203,164,71,0.5)]" style={{ background: 'rgba(203,164,71,0.2)' }} />
                       <ArrowUpRight

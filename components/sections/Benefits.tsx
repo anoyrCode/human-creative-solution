@@ -1,28 +1,20 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 
 const ease = [0.22, 1, 0.36, 1] as const;
-
-const benefits = [
-  {
-    numeral: 'I',
-    title: 'Quiet attention',
-    body: 'No mass marketing. No CRM cadences. When you write, a partner reads it. When you call, a partner answers.',
-  },
-  {
-    numeral: 'II',
-    title: 'Embedded craft',
-    body: 'Your concerns become ours. Our team learns your operation as if we had built it ourselves.',
-  },
-  {
-    numeral: 'III',
-    title: 'A single relationship',
-    body: 'Licensing, finance, technology, marketing — four disciplines, one accountable team. You will never be passed between vendors.',
-  },
-];
+const NUMERALS = ['I', 'II', 'III'];
 
 export default function Benefits() {
+  const t = useTranslations('benefits');
+
+  const benefits = [0, 1, 2].map((i) => ({
+    numeral: NUMERALS[i],
+    title: t(`items.${i}.title`),
+    body: t(`items.${i}.body`),
+  }));
+
   return (
     <section
       className="py-section-md relative overflow-hidden"
@@ -62,7 +54,7 @@ export default function Benefits() {
         >
           <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
           <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-            III · Why Clients Remain
+            {t('eyebrow')}
           </span>
         </motion.div>
 
@@ -76,10 +68,10 @@ export default function Benefits() {
             className="font-display font-light leading-[1.1] tracking-tight"
             style={{ fontSize: 'clamp(1.75rem, 5vw, 4.5rem)', color: 'var(--color-luxe-ink)' }}
           >
-            We are not the largest firm in the room.
+            {t('h2_1')}
             <br className="hidden sm:inline" />{' '}
             <span className="italic" style={{ color: 'var(--color-brand-gold)' }}>
-              We are, however, the one that picks up the phone.
+              {t('h2_2')}
             </span>
           </motion.h2>
         </div>
@@ -176,7 +168,7 @@ export default function Benefits() {
                     <div className={isReversed ? 'md:pl-24' : 'md:pr-24'}>
                       <div className={`hidden md:flex items-center gap-3 mb-6 ${isReversed ? 'md:justify-end md:flex-row-reverse' : ''}`}>
                         <span className="font-mono text-[0.6rem] tracking-[0.4em] uppercase" style={{ color: 'rgba(203,164,71,0.7)' }}>
-                          Reason · {numeral}
+                          {t('reason_label')} · {numeral}
                         </span>
                         <span className="w-8 h-px" style={{ background: 'rgba(203,164,71,0.4)' }} />
                       </div>

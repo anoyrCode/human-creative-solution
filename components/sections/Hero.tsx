@@ -6,10 +6,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import CountUp from '@/components/ui/CountUp';
+import { useTranslations } from 'next-intl';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
+  const t = useTranslations('hero');
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -86,11 +88,11 @@ export default function Hero() {
         >
           <span className="w-12 h-px" style={{ background: 'rgba(203,164,71,0.6)' }} />
           <span className="font-mono text-[0.65rem] tracking-[0.4em] uppercase text-brand-gold">
-            Human Creative Solution
+            {t('eyebrow')}
           </span>
           <span className="hidden md:block flex-1 h-px" style={{ background: 'rgba(203,164,71,0.15)' }} />
           <span className="hidden md:block font-mono text-[0.65rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.5)' }}>
-            Est. Sidoarjo, 2023
+            {t('eyebrow_est')}
           </span>
         </motion.div>
 
@@ -110,7 +112,7 @@ export default function Hero() {
                 transition={{ delay: 0.2, duration: 1, ease }}
                 className="inline"
               >
-                Unlock your{' '}
+                {t('h1_1')}{' '}
               </motion.span>
               <motion.span
                 initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
@@ -119,7 +121,7 @@ export default function Hero() {
                 className="italic inline-block relative"
                 style={{ color: 'var(--color-brand-gold)' }}
               >
-                business
+                {t('h1_2')}
                 {/* Hand-drawn wavy underline — drawn in after word reveals */}
                 <motion.svg
                   viewBox="0 0 100 8"
@@ -147,7 +149,7 @@ export default function Hero() {
                 transition={{ delay: 0.6, duration: 1, ease }}
                 className="inline"
               >
-                {' '}potential.
+                {' '}{t('h1_3')}
               </motion.span>
             </h1>
 
@@ -159,7 +161,7 @@ export default function Hero() {
               className="font-sans text-base md:text-lg leading-[1.7] max-w-[52ch] mb-10 md:mb-12"
               style={{ color: 'var(--color-luxe-body)' }}
             >
-              A private consultancy for businesses that prize precision, discretion, and outcomes over decks. We work alongside you — and we stay.
+              {t('body')}
             </motion.p>
 
             {/* CTAs */}
@@ -175,7 +177,7 @@ export default function Hero() {
                 style={{ borderColor: 'rgba(203,164,71,0.6)', color: 'var(--color-brand-gold)' }}
               >
                 <span className="font-sans text-xs sm:text-sm tracking-[0.15em] uppercase font-medium">
-                  Discover our practice
+                  {t('cta_primary')}
                 </span>
                 <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-500 group-hover:translate-x-1" />
               </Link>
@@ -184,7 +186,7 @@ export default function Hero() {
                 className="font-sans text-xs sm:text-sm tracking-[0.15em] uppercase font-medium transition-colors duration-500 hover:text-brand-gold"
                 style={{ color: 'var(--color-luxe-muted)' }}
               >
-                Request an introduction
+                {t('cta_secondary')}
               </Link>
             </motion.div>
 
@@ -204,7 +206,7 @@ export default function Hero() {
                   <CountUp end={25} suffix="+" />
                 </p>
                 <p className="font-mono text-[0.55rem] sm:text-[0.6rem] tracking-[0.2em] sm:tracking-[0.3em] uppercase leading-snug" style={{ color: 'var(--color-luxe-quiet)' }}>
-                  Businesses entrusted
+                  {t('stat1_label')}
                 </p>
               </div>
               <div className="hidden md:block w-px h-12" style={{ background: 'rgba(203,164,71,0.18)' }} />
@@ -216,7 +218,7 @@ export default function Hero() {
                   <CountUp end={4} />
                 </p>
                 <p className="font-mono text-[0.55rem] sm:text-[0.6rem] tracking-[0.2em] sm:tracking-[0.3em] uppercase leading-snug" style={{ color: 'var(--color-luxe-quiet)' }}>
-                  Disciplines
+                  {t('stat2_label')}
                 </p>
               </div>
               <div className="hidden md:block w-px h-12" style={{ background: 'rgba(203,164,71,0.18)' }} />
@@ -228,7 +230,7 @@ export default function Hero() {
                   III
                 </p>
                 <p className="font-mono text-[0.55rem] sm:text-[0.6rem] tracking-[0.2em] sm:tracking-[0.3em] uppercase leading-snug" style={{ color: 'var(--color-luxe-quiet)' }}>
-                  Years
+                  {t('stat3_label')}
                 </p>
               </div>
             </motion.div>
@@ -255,7 +257,7 @@ export default function Hero() {
               {/* Dark portrait — cinematic treatment */}
               <div className="relative w-full h-full overflow-hidden">
                 <Image
-                  src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=85"
+                  src="https://images.unsplash.com/photo-1722927731527-a6cd21b33b27?w=900&q=85"
                   alt=""
                   fill
                   priority
@@ -286,10 +288,10 @@ export default function Hero() {
                   className="font-display italic font-light text-xl mb-1"
                   style={{ color: 'var(--color-luxe-ink)' }}
                 >
-                  &ldquo;Quietly, with great care.&rdquo;
+                  {t('image_caption')}
                 </p>
                 <p className="font-mono text-[0.6rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.6)' }}>
-                  — the hcs philosophy
+                  {t('image_caption_sub')}
                 </p>
               </div>
             </motion.div>
