@@ -2,22 +2,23 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { Menu } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import MobileMenu from './MobileMenu';
-
-const navLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'Practice', href: '/about' },
-  { label: 'Disciplines', href: '/services' },
-  { label: 'Journal', href: '/news' },
-  { label: 'Careers', href: '/jobs' },
-  { label: 'Contact', href: '/contact' },
-];
+import LocaleSwitcher from '@/components/ui/LocaleSwitcher';
 
 export default function Navbar() {
+  const t = useTranslations('nav');
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const navLinks = [
+    { label: t('about'), href: '/about' },
+    { label: t('services'), href: '/services' },
+    { label: t('news'), href: '/news' },
+    { label: t('jobs'), href: '/jobs' },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -37,9 +38,9 @@ export default function Navbar() {
           backdropFilter: scrolled ? 'blur(12px)' : 'none',
         }}
       >
-        <div className="max-w-330 mx-auto px-6 md:px-10 lg:px-16 flex items-center justify-between h-18">
+        <div className="max-w-330 mx-auto px-6 md:px-10 lg:px-16 flex items-center justify-between h-18 relative">
           {/* Logo */}
-          <Link href="/" aria-label="Human Creative Solution — Home" className="block">
+          <Link href="/" aria-label="Human Creative Solution — Beranda" className="block relative z-10">
             <Image
               src="/logo.png"
               alt="Human Creative Solution"
@@ -52,8 +53,8 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-10">
+          {/* Nav — absolut tepat tengah */}
+          <nav className="hidden lg:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -70,8 +71,9 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* CTA + Mobile toggle */}
-          <div className="flex items-center gap-3">
+          {/* Kanan: Locale + CTA + Mobile toggle */}
+          <div className="flex items-center gap-4 relative z-10">
+            <LocaleSwitcher />
             <Link
               href="/contact"
               className="hidden lg:inline-flex items-center font-mono text-[0.65rem] tracking-[0.3em] uppercase px-5 py-2.5 border transition-all duration-500 hover:bg-[rgba(203,164,71,0.08)]"
@@ -80,13 +82,13 @@ export default function Navbar() {
                 color: 'var(--color-brand-gold)',
               }}
             >
-              Request an Introduction
+              {t('cta')}
             </Link>
             <button
               onClick={() => setMenuOpen(true)}
               className="lg:hidden p-2 transition-colors"
               style={{ color: 'var(--color-brand-gold)' }}
-              aria-label="Open menu"
+              aria-label="Buka menu"
             >
               <Menu size={22} strokeWidth={1.2} />
             </button>
@@ -94,7 +96,7 @@ export default function Navbar() {
         </div>
       </header>
 
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} links={navLinks} />
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} links={navLinks} ctaLabel={t('cta')} />
     </>
   );
 }
