@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export default function CTASection() {
+export default function CTASection({ email = 'hacs.creative@gmail.com' }: { email?: string }) {
   const t = useTranslations('cta_section');
   return (
     <section
@@ -110,11 +110,11 @@ export default function CTASection() {
             <p className="font-display italic text-base" style={{ color: 'var(--color-luxe-quiet)' }}>
               {t('or')}{' '}
               <a
-                href="mailto:hacs.creative@gmail.com"
+                href={`mailto:${email}`}
                 className="underline underline-offset-4 hover:text-brand-gold transition-colors duration-500"
                 style={{ textDecorationColor: 'rgba(203,164,71,0.4)' }}
               >
-                hacs.creative@gmail.com
+                {email}
               </a>
             </p>
           </motion.div>

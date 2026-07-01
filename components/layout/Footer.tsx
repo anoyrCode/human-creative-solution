@@ -49,7 +49,13 @@ const legalLinks = [
   { label: 'Terms', href: '/help' },
 ];
 
-export default function Footer() {
+interface FooterProps {
+  phone?: string;
+  email?: string;
+  address?: string;
+}
+
+export default function Footer({ phone = '+62 878-3321-9823', email = 'hacs.creative@gmail.com', address = '61254 Valencia Garden BB 05/20, Sidoarjo' }: FooterProps) {
   const t = useTranslations('footer');
   const tNav = useTranslations('nav');
 
@@ -264,9 +270,9 @@ export default function Footer() {
             </p>
             <ul className="space-y-4">
               {[
-                { Icon: Phone, text: '+62 878-3321-9823' },
-                { Icon: Mail, text: 'hacs.creative@gmail.com' },
-                { Icon: MapPin, text: '61254 Valencia Garden BB 05/20, Sidoarjo' },
+                { Icon: Phone, text: phone },
+                { Icon: Mail, text: email },
+                { Icon: MapPin, text: address },
               ].map(({ Icon, text }, i) => (
                 <motion.li
                   key={text}

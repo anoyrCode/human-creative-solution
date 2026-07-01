@@ -50,7 +50,17 @@ function FieldUnderline() {
   );
 }
 
-export default function ContactContent() {
+interface ContactContentProps {
+  phone?: string;
+  email?: string;
+  address?: string;
+}
+
+export default function ContactContent({
+  phone = '+62 878-3321-9823',
+  email = 'hacs.creative@gmail.com',
+  address = '61254 Valencia Garden BB 05/20, Sidoarjo',
+}: ContactContentProps) {
   const t = useTranslations('contact');
   const {
     register,
@@ -653,7 +663,7 @@ export default function ContactContent() {
 
                   {/* Phone */}
                   <a
-                    href="tel:+6287833219823"
+                    href={`tel:${phone.replace(/[\s\-]/g, '')}`}
                     className="group/row relative block py-5 px-4 -mx-4 transition-colors duration-500 hover:bg-[rgba(203,164,71,0.04)] rounded-sm"
                   >
                     <div className="flex items-center gap-4">
@@ -665,7 +675,7 @@ export default function ContactContent() {
                       </span>
                       <div className="flex-1 min-w-0">
                         <p className="font-mono text-[0.55rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.6)' }}>{t('phone_label')}</p>
-                        <p className="font-mono text-sm mt-1" style={{ color: 'var(--color-luxe-ink)' }}>+62 878-3321-9823</p>
+                        <p className="font-mono text-sm mt-1" style={{ color: 'var(--color-luxe-ink)' }}>{phone}</p>
                       </div>
                       <ArrowRight
                         size={14}
@@ -684,7 +694,7 @@ export default function ContactContent() {
 
                   {/* Email */}
                   <a
-                    href="mailto:hacs.creative@gmail.com"
+                    href={`mailto:${email}`}
                     className="group/row relative block py-5 px-4 -mx-4 transition-colors duration-500 hover:bg-[rgba(203,164,71,0.04)] rounded-sm"
                   >
                     <div className="flex items-center gap-4">
@@ -696,7 +706,7 @@ export default function ContactContent() {
                       </span>
                       <div className="flex-1 min-w-0">
                         <p className="font-mono text-[0.55rem] tracking-[0.3em] uppercase" style={{ color: 'rgba(203,164,71,0.6)' }}>{t('email_label')}</p>
-                        <p className="font-mono text-sm mt-1 break-all" style={{ color: 'var(--color-luxe-ink)' }}>hacs.creative@gmail.com</p>
+                        <p className="font-mono text-sm mt-1 break-all" style={{ color: 'var(--color-luxe-ink)' }}>{email}</p>
                       </div>
                       <ArrowRight
                         size={14}
