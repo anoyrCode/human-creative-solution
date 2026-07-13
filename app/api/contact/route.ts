@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     const token = process.env.DIRECTUS_ADMIN_TOKEN;
     if (directusUrl && token) {
       try {
-        await fetch(`${directusUrl}/items/contact_submissions`, {
+        const res = await fetch(`${directusUrl}/items/contact_submissions`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -28,8 +28,11 @@ export async function POST(request: Request) {
           },
           body: JSON.stringify({ ...data, submitted_at: new Date().toISOString() }),
         });
+        if (!res.ok) {
+          console.error('Directus rejected contact_submissions write:', res.status, await res.text());
+        }
       } catch {
-        // Directus not yet reachable — submission accepted, not persisted
+        // Directus not reachable — submission accepted, not persisted
       }
     }
 

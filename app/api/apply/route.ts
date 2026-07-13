@@ -15,7 +15,8 @@ export async function POST(request: Request) {
     const cvFile = cvEntry instanceof File && cvEntry.size > 0 ? cvEntry : null;
 
     // Required field validation
-    if (!job_id || !name || name.length < 2 || !email || !cover_letter || cover_letter.length < 20) {
+    const emailValid = !!email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!job_id || !name || name.length < 2 || !emailValid || !cover_letter || cover_letter.length < 20) {
       return NextResponse.json({ error: 'Invalid form data' }, { status: 400 });
     }
 
@@ -53,7 +54,7 @@ export async function POST(request: Request) {
         }
 
         // Create job_applications record
-        await fetch(`${directusUrl}/items/job_applications`, {
+        const res = await fetch(`${directusUrl}/items/job_applications`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -69,8 +70,11 @@ export async function POST(request: Request) {
             applied_at: new Date().toISOString(),
           }),
         });
+        if (!res.ok) {
+          console.error('Directus rejected job_applications write:', res.status, await res.text());
+        }
       } catch {
-        // Directus not yet reachable — submission accepted, not persisted
+        // Directus not reachable — submission accepted, not persisted
       }
     }
 
