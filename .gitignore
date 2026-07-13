@@ -44,7 +44,6 @@ next-env.d.ts
 # local project notes
 CLAUDE.md
 AGENTS.md
-GEMINI.md
 PRD.md
 .claude/
 docs/superpowers/
