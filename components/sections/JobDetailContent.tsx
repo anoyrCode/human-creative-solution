@@ -160,7 +160,7 @@ export default function JobDetailContent({ job }: Props) {
               style={{ color: 'var(--color-luxe-muted)' }}
             >
               <Briefcase className="w-3.5 h-3.5" strokeWidth={1.2} style={{ color: 'var(--color-brand-gold)' }} />
-              {job.employment_type.replace('-', ' ')}
+              {(job.employment_type ?? 'full-time').replace('-', ' ')}
             </span>
             <span
               className="font-mono text-[0.6rem] tracking-[0.25em] uppercase px-2.5 py-1"
@@ -205,7 +205,7 @@ export default function JobDetailContent({ job }: Props) {
                 className="font-display italic font-light leading-[1.15] tracking-[-0.02em]"
                 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 3rem)', color: 'var(--color-luxe-ink)' }}
               >
-                &ldquo;{job.description.replace(/<[^>]+>/g, '').trim()}&rdquo;
+                &ldquo;{(job.description ?? '').replace(/<[^>]+>/g, '').trim()}&rdquo;
               </motion.p>
             </div>
           </div>

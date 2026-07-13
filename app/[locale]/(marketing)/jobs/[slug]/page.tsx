@@ -99,7 +99,7 @@ export default async function JobDetailPage({
     '@type': 'JobPosting',
     title: job.title,
     description: job.description,
-    datePosted: job.posted_at.split('T')[0],
+    datePosted: (job.posted_at ?? new Date().toISOString()).split('T')[0],
     employmentType: EMPLOYMENT_TYPE_MAP[job.employment_type] ?? 'FULL_TIME',
     hiringOrganization: {
       '@type': 'Organization',
