@@ -186,10 +186,12 @@ export default function NewsDetailContent({ article }: Props) {
               transition={{ delay: 0.45, duration: 0.9, ease }}
               className="lg:col-start-2 lg:col-span-8"
             >
-              <div
-                className="article-body"
-                dangerouslySetInnerHTML={{ __html: article.content }}
-              />
+              {article.content && (
+                <div
+                  className="article-body"
+                  dangerouslySetInnerHTML={{ __html: article.content }}
+                />
+              )}
             </motion.div>
           </div>
         </div>
