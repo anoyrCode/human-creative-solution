@@ -151,10 +151,22 @@
     "commitment_body": "Four principles that have guided every engagement since we began. Not aspirations — the way we actually work.",
     "commitment_footer": "commitment",
     "commitments": {
-      "0": { "label": "Service", "text": "Delivering superior service" },
-      "1": { "label": "Standard", "text": "Exceeding expectations" },
-      "2": { "label": "Manner", "text": "Humanistic approach" },
-      "3": { "label": "Ambition", "text": "Empowering business growth" }
+      "0": {
+        "label": "Service",
+        "text": "Delivering superior service"
+      },
+      "1": {
+        "label": "Standard",
+        "text": "Exceeding expectations"
+      },
+      "2": {
+        "label": "Manner",
+        "text": "Humanistic approach"
+      },
+      "3": {
+        "label": "Ambition",
+        "text": "Empowering business growth"
+      }
     },
     "divider": "focus over breadth.",
     "focus_eyebrow": "II · Our Focus",
@@ -163,9 +175,18 @@
     "focus_body": "The three areas where our attention is most deliberate — and where clients tend to find the clearest return.",
     "focus_footer": "pillar",
     "focus_items": {
-      "0": { "label": "Counsel", "title": "Expert guidance" },
-      "1": { "label": "Foresight", "title": "Innovative thinking" },
-      "2": { "label": "Devotion", "title": "Dedication to client success" }
+      "0": {
+        "label": "Counsel",
+        "title": "Expert guidance"
+      },
+      "1": {
+        "label": "Foresight",
+        "title": "Innovative thinking"
+      },
+      "2": {
+        "label": "Devotion",
+        "title": "Dedication to client success"
+      }
     }
   },
   "services_index": {
@@ -306,6 +327,7 @@
     "heading_1": "Those who have placed",
     "heading_gold": "their trust",
     "heading_2": "with us.",
-    "empty": "Further relationships in due course"
+    "empty": "Further relationships in due course",
+    "subline": "Each relationship — considered, and built to last."
   }
 }

@@ -45,6 +45,7 @@ export interface Job {
 export interface Partner {
   name: string;
   logo: string;
+  logo_bg: 'light' | 'dark';
   website_url: string | null;
   order: number;
   status: 'active' | 'inactive';

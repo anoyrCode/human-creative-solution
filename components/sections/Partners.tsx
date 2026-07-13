@@ -14,32 +14,35 @@ interface Props {
 
 function PartnerLogo({ partner }: { partner: Partner }) {
   if (!partner.logo) return null;
+  const isDark = partner.logo_bg === 'dark';
   const card = (
-    <div className="group/logo relative flex items-center justify-center px-8 py-5 transition-all duration-500"
+    <div
+      className="group/logo relative flex items-center justify-center px-12 py-8 transition-all duration-500 hover:-translate-y-1.5"
       style={{
-        background: 'linear-gradient(135deg, #1c1608 0%, #221b08 100%)',
-        border: '1px solid rgba(203,164,71,0.2)',
-        minWidth: '220px',
-        minHeight: '100px',
+        background: isDark
+          ? 'linear-gradient(155deg, #1c1608 0%, #221b08 100%)'
+          : 'linear-gradient(155deg, #ffffff 0%, #fbf7ee 100%)',
+        boxShadow: isDark
+          ? '0 10px 40px rgba(0,0,0,0.35), 0 2px 10px rgba(0,0,0,0.25)'
+          : '0 1px 0 rgba(255,255,255,0.6) inset, 0 10px 40px rgba(0,0,0,0.28), 0 2px 10px rgba(0,0,0,0.18)',
+        borderRadius: '14px',
+        minWidth: '240px',
+        minHeight: '110px',
       }}
     >
-      {/* Corner brackets */}
+      {/* Faint gold inner ring */}
       <div
-        className="absolute top-2.5 left-2.5 w-4 h-4 pointer-events-none transition-all duration-500 group-hover/logo:w-6 group-hover/logo:h-6"
-        style={{ borderTop: '1px solid rgba(203,164,71,0.6)', borderLeft: '1px solid rgba(203,164,71,0.6)' }}
-      />
-      <div
-        className="absolute bottom-2.5 right-2.5 w-4 h-4 pointer-events-none transition-all duration-500 group-hover/logo:w-6 group-hover/logo:h-6"
-        style={{ borderBottom: '1px solid rgba(203,164,71,0.6)', borderRight: '1px solid rgba(203,164,71,0.6)' }}
+        className="absolute inset-0 rounded-[14px] pointer-events-none transition-opacity duration-500 opacity-0 group-hover/logo:opacity-100"
+        style={{ boxShadow: '0 0 0 1px rgba(203,164,71,0.35) inset' }}
       />
       <Image
         src={`${process.env.NEXT_PUBLIC_DIRECTUS_URL}/assets/${partner.logo}`}
         alt={partner.name}
-        width={140}
-        height={48}
-        sizes="140px"
-        className="h-14 w-auto object-contain relative z-10"
-        style={{ width: 'auto', maxHeight: '64px', filter: 'brightness(1.5) contrast(1.05)' }}
+        width={160}
+        height={56}
+        sizes="160px"
+        className="h-12 w-auto object-contain transition-transform duration-500 group-hover/logo:scale-[1.04]"
+        style={{ width: 'auto', maxHeight: '56px', filter: isDark ? 'brightness(1.5) contrast(1.05)' : undefined }}
       />
     </div>
   );
@@ -73,6 +76,18 @@ export default function Partners({ partners }: Props) {
       <div
         className="absolute bottom-0 left-0 right-0 h-px"
         style={{ background: 'linear-gradient(90deg, transparent, rgba(203,164,71,0.12) 50%, transparent)' }}
+      />
+
+      {/* Warm candlelight glow — anchors the logos in the dark */}
+      <motion.div
+        className="absolute left-1/2 top-[62%] -translate-x-1/2 -translate-y-1/2 w-225 h-130 rounded-full pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse, rgba(203,164,71,0.10) 0%, rgba(203,164,71,0.03) 38%, transparent 68%)',
+          willChange: 'transform, opacity',
+        }}
+        animate={{ scale: [1, 1.06, 1], opacity: [0.85, 1, 0.85] }}
+        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+        aria-hidden
       />
 
       <div className="relative max-w-330 mx-auto px-6 md:px-10 lg:px-16">
@@ -129,10 +144,7 @@ export default function Partners({ partners }: Props) {
             style={{ ['--marquee-duration' as string]: `${marqueeDuration}s` } as React.CSSProperties}
           >
             {marqueeItems.map((partner, i) => (
-              <div
-                key={`${partner.name}-${i}`}
-                className="shrink-0 opacity-70 hover:opacity-100 transition-opacity duration-500"
-              >
+              <div key={`${partner.name}-${i}`} className="shrink-0">
                 <PartnerLogo partner={partner} />
               </div>
             ))}
@@ -140,20 +152,60 @@ export default function Partners({ partners }: Props) {
         </motion.div>
       ) : (
         // ── Static centered — for few partners (<5) ──
-        <div className="max-w-330 mx-auto px-6 md:px-10 lg:px-16">
-          <div className="flex flex-wrap items-center justify-center gap-12 lg:gap-20">
-            {partners.map((partner, i) => (
-              <motion.div
-                key={`${partner.name}-${i}`}
-                initial={{ opacity: 0, y: 12, filter: 'blur(3px)' }}
-                whileInView={{ opacity: 0.75, y: 0, filter: 'blur(0px)' }}
-                whileHover={{ opacity: 1 }}
-                viewport={{ once: true, margin: '-10%' }}
-                transition={{ delay: i * 0.07, duration: 0.6, ease }}
+        <div className="relative max-w-330 mx-auto px-6 md:px-10 lg:px-16">
+          <div className="flex flex-col items-center">
+            {/* Logo row with flanking decorative dots */}
+            <div className="flex items-center justify-center gap-8 lg:gap-12">
+              <motion.span
+                initial={{ opacity: 0, scaleX: 0 }}
+                whileInView={{ opacity: 1, scaleX: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.9, ease }}
+                className="hidden md:flex items-center gap-2 origin-right"
+                aria-hidden
               >
-                <PartnerLogo partner={partner} />
-              </motion.div>
-            ))}
+                <span className="w-16 lg:w-24 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(203,164,71,0.4))' }} />
+                <span className="w-1 h-1 rounded-full" style={{ background: 'rgba(203,164,71,0.6)' }} />
+              </motion.span>
+
+              <div className="flex flex-wrap items-center justify-center gap-8 lg:gap-12">
+                {partners.map((partner, i) => (
+                  <motion.div
+                    key={`${partner.name}-${i}`}
+                    initial={{ opacity: 0, y: 16, scale: 0.96 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, margin: '-10%' }}
+                    transition={{ delay: i * 0.09, duration: 0.7, ease }}
+                  >
+                    <PartnerLogo partner={partner} />
+                  </motion.div>
+                ))}
+              </div>
+
+              <motion.span
+                initial={{ opacity: 0, scaleX: 0 }}
+                whileInView={{ opacity: 1, scaleX: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.9, ease }}
+                className="hidden md:flex items-center gap-2 origin-left"
+                aria-hidden
+              >
+                <span className="w-1 h-1 rounded-full" style={{ background: 'rgba(203,164,71,0.6)' }} />
+                <span className="w-16 lg:w-24 h-px" style={{ background: 'linear-gradient(90deg, rgba(203,164,71,0.4), transparent)' }} />
+              </motion.span>
+            </div>
+
+            {/* Subline — closes the composition */}
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-10%' }}
+              transition={{ delay: 0.25, duration: 0.8, ease }}
+              className="mt-12 font-display italic text-center text-base md:text-lg"
+              style={{ color: 'var(--color-luxe-quiet)' }}
+            >
+              {t('subline')}
+            </motion.p>
           </div>
         </div>
       )}

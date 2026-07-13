@@ -151,10 +151,22 @@
     "commitment_body": "Empat prinsip yang memandu setiap keterlibatan sejak kami berdiri. Bukan sekadar aspirasi — inilah cara kami benar-benar bekerja.",
     "commitment_footer": "komitmen",
     "commitments": {
-      "0": { "label": "Layanan", "text": "Memberikan layanan terbaik" },
-      "1": { "label": "Standar", "text": "Melampaui ekspektasi" },
-      "2": { "label": "Cara", "text": "Pendekatan yang humanis" },
-      "3": { "label": "Ambisi", "text": "Mendorong pertumbuhan bisnis" }
+      "0": {
+        "label": "Layanan",
+        "text": "Memberikan layanan terbaik"
+      },
+      "1": {
+        "label": "Standar",
+        "text": "Melampaui ekspektasi"
+      },
+      "2": {
+        "label": "Cara",
+        "text": "Pendekatan yang humanis"
+      },
+      "3": {
+        "label": "Ambisi",
+        "text": "Mendorong pertumbuhan bisnis"
+      }
     },
     "divider": "fokus, bukan sekadar luas.",
     "focus_eyebrow": "II · Fokus Kami",
@@ -163,9 +175,18 @@
     "focus_body": "Tiga area yang mendapat perhatian paling serius dari kami — dan di mana klien paling sering merasakan hasilnya secara nyata.",
     "focus_footer": "pilar",
     "focus_items": {
-      "0": { "label": "Konsultasi", "title": "Panduan dari ahlinya" },
-      "1": { "label": "Wawasan", "title": "Pemikiran yang inovatif" },
-      "2": { "label": "Dedikasi", "title": "Komitmen untuk kesuksesan klien" }
+      "0": {
+        "label": "Konsultasi",
+        "title": "Panduan dari ahlinya"
+      },
+      "1": {
+        "label": "Wawasan",
+        "title": "Pemikiran yang inovatif"
+      },
+      "2": {
+        "label": "Dedikasi",
+        "title": "Komitmen untuk kesuksesan klien"
+      }
     }
   },
   "services_index": {
@@ -306,6 +327,7 @@
     "heading_1": "Mereka yang telah menaruh",
     "heading_gold": "kepercayaan mereka",
     "heading_2": "kepada kami.",
-    "empty": "Informasi mitra segera hadir."
+    "empty": "Informasi mitra segera hadir.",
+    "subline": "Setiap hubungan — dipertimbangkan, dan dibangun untuk bertahan."
   }
 }
