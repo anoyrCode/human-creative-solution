@@ -14,7 +14,7 @@ export async function getServiceBySlug(slug: string): Promise<Service | null> {
   const items = await directus.request(readItems('services', { filter: { slug: { _eq: slug }, status: { _eq: 'published' } } })) as (Service & { items: unknown[] })[];
   if (!items[0]) return null;
   const raw = items[0];
-  // Directus sometimes returns JSON string arrays as [{item:"..."}] — normalize
+  // directus gives these back as [{item:"..."}] sometimes instead of plain strings, flatten it
   const normalizeArr = (arr: unknown[]): string[] => arr.map(r => {
     if (typeof r === 'string') return r;
     if (r && typeof r === 'object') {

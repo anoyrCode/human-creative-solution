@@ -32,9 +32,7 @@ export default async function AboutPage() {
   let partners: Partner[] = [];
   try {
     partners = await getPartners();
-  } catch {
-    // Directus not yet configured
-  }
+  } catch {}
 
   return (
     <>

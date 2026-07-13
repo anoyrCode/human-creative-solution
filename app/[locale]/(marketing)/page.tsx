@@ -40,9 +40,7 @@ export default async function HomePage() {
     const [fetchedPartners, settings] = await Promise.all([getPartners(), getSiteSettings()]);
     partners = fetchedPartners;
     if (settings.email) email = settings.email;
-  } catch {
-    // Directus not yet configured — use fallbacks
-  }
+  } catch {}
 
   return (
     <>

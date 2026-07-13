@@ -29,9 +29,7 @@ export default async function NewsPage() {
   let articles: NewsArticle[] = [];
   try {
     articles = await getNews(9);
-  } catch {
-    // Directus not yet configured — render empty state
-  }
+  } catch {}
 
   return <NewsIndexContent articles={articles} />;
 }

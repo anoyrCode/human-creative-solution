@@ -144,9 +144,7 @@ export default async function ServiceDetailPage({
   try {
     const fromCMS = await getServiceBySlug(slug);
     if (fromCMS) service = fromCMS;
-  } catch {
-    // Directus not yet configured — use fallback
-  }
+  } catch {}
 
   const serviceSchema = {
     '@context': 'https://schema.org',

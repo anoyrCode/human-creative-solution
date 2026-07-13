@@ -31,9 +31,7 @@ export default async function JobsPage() {
   let jobs: Job[] = [];
   try {
     jobs = await getJobs();
-  } catch {
-    // Directus not yet configured — render seed data fallback
-  }
+  } catch {}
 
   return <JobsIndexContent jobs={jobs} />;
 }

@@ -32,9 +32,7 @@ export default async function ServicesPage() {
   try {
     const all = await getServices();
     services = all.map(({ slug, title, short_description }) => ({ slug, title, short_description }));
-  } catch {
-    // Directus not yet configured
-  }
+  } catch {}
 
   return <ServicesIndexContent services={services} />;
 }

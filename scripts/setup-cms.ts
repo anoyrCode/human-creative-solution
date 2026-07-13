@@ -15,7 +15,7 @@ const BASE  = process.env.DIRECTUS_URL            ?? 'http://localhost:8055';
 const EMAIL = process.env.DIRECTUS_ADMIN_EMAIL    ?? 'admin@humancreativesolution.id';
 const PASS  = process.env.DIRECTUS_ADMIN_PASSWORD ?? '';
 
-// ── primitives ─────────────────────────────────────────────────────────────
+// primitives
 
 async function login(): Promise<string> {
   const r = await fetch(`${BASE}/auth/login`, {
@@ -49,7 +49,7 @@ async function apiGet<T>(token: string, path: string): Promise<T | null> {
   return ((await r.json()) as { data: T }).data;
 }
 
-// ── types ──────────────────────────────────────────────────────────────────
+// types
 
 type Field = {
   field: string;
@@ -66,7 +66,7 @@ type CollDef = {
   fields: Field[];
 };
 
-// ── collection builder ─────────────────────────────────────────────────────
+// collection builder
 
 async function createCollection(token: string, def: CollDef): Promise<void> {
   process.stdout.write(`  ${def.collection} ...`);
@@ -88,10 +88,10 @@ async function createCollection(token: string, def: CollDef): Promise<void> {
   console.log(' ✓');
 }
 
-// ── schema ─────────────────────────────────────────────────────────────────
+// schema
 
 const SCHEMA: CollDef[] = [
-  // ── site_settings (singleton) ─────────────────────────────────────────
+  // site_settings (singleton)
   {
     collection: 'site_settings',
     singleton: true,
@@ -112,7 +112,7 @@ const SCHEMA: CollDef[] = [
     ],
   },
 
-  // ── services ──────────────────────────────────────────────────────────
+  // services
   {
     collection: 'services',
     icon: 'dns',
@@ -151,7 +151,7 @@ const SCHEMA: CollDef[] = [
     ],
   },
 
-  // ── news ──────────────────────────────────────────────────────────────
+  // news
   {
     collection: 'news',
     icon: 'article',
@@ -170,7 +170,7 @@ const SCHEMA: CollDef[] = [
     ],
   },
 
-  // ── jobs ──────────────────────────────────────────────────────────────
+  // jobs
   {
     collection: 'jobs',
     icon: 'work',
@@ -212,7 +212,7 @@ const SCHEMA: CollDef[] = [
     ],
   },
 
-  // ── pages ─────────────────────────────────────────────────────────────
+  // pages
   {
     collection: 'pages',
     icon: 'article',
@@ -227,7 +227,7 @@ const SCHEMA: CollDef[] = [
     ],
   },
 
-  // ── partners ──────────────────────────────────────────────────────────
+  // partners
   {
     collection: 'partners',
     icon: 'handshake',
@@ -241,7 +241,7 @@ const SCHEMA: CollDef[] = [
     ],
   },
 
-  // ── contact_submissions ───────────────────────────────────────────────
+  // contact_submissions
   {
     collection: 'contact_submissions',
     icon: 'mail',
@@ -258,7 +258,7 @@ const SCHEMA: CollDef[] = [
     ],
   },
 
-  // ── job_applications ──────────────────────────────────────────────────
+  // job_applications
   {
     collection: 'job_applications',
     icon: 'person',
@@ -276,7 +276,7 @@ const SCHEMA: CollDef[] = [
   },
 ];
 
-// ── relations ──────────────────────────────────────────────────────────────
+// relations
 
 async function setupRelations(token: string): Promise<void> {
   console.log('\nRelations:');
@@ -313,7 +313,7 @@ async function setupRelations(token: string): Promise<void> {
   }
 }
 
-// ── public access ──────────────────────────────────────────────────────────
+// public access
 // Directus 11 uses Policies (not roles) for access control. Public permissions
 // must be attached to the built-in Public policy ($t:public_label), otherwise
 // the frontend gets 403 on collections AND on /assets (image URLs).
@@ -359,7 +359,7 @@ async function setupPublicAccess(token: string): Promise<void> {
   }
 }
 
-// ── main ───────────────────────────────────────────────────────────────────
+// main
 
 async function main(): Promise<void> {
   console.log(`\nDirectus CMS Setup`);

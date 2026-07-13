@@ -37,9 +37,7 @@ export default async function ContactPage() {
     if (settings.phone) phone = settings.phone;
     if (settings.email) email = settings.email;
     if (settings.address) address = settings.address;
-  } catch {
-    // Directus not available — use fallback values
-  }
+  } catch {}
 
   const localBusinessSchema = {
     '@context': 'https://schema.org',

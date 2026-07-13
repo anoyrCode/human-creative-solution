@@ -90,9 +90,7 @@ export default async function JobDetailPage({
   try {
     const fromCMS = await getJobBySlug(slug);
     if (fromCMS) job = fromCMS;
-  } catch {
-    // Directus not yet configured — use fallback
-  }
+  } catch {}
 
   const jobPostingSchema = {
     '@context': 'https://schema.org',

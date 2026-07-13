@@ -58,10 +58,9 @@ function PartnerLogo({ partner }: { partner: Partner }) {
 export default function Partners({ partners }: Props) {
   const t = useTranslations('partners');
   const useMarquee = partners.length >= MARQUEE_THRESHOLD;
-  // Duplicate so the -50% translation lands seamlessly on the start of the duplicate
+  // duplicated so the loop wraps without a visible jump
   const marqueeItems = useMarquee ? [...partners, ...partners] : partners;
-  // Roughly 6 seconds per logo — slow & luxurious
-  const marqueeDuration = Math.max(28, partners.length * 6);
+  const marqueeDuration = Math.max(28, partners.length * 6); // ~6s per logo, kept slow on purpose
 
   return (
     <section

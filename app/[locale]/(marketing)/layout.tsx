@@ -26,9 +26,7 @@ export default async function MarketingLayout({
       email: settings.email || FALLBACK.email,
       address: settings.address || FALLBACK.address,
     };
-  } catch {
-    // Directus not available — use fallback values
-  }
+  } catch {}
 
   const organizationSchema = {
     '@context': 'https://schema.org',

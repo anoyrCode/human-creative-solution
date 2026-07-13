@@ -43,7 +43,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/contact', lastModified: now, changeFrequency: 'yearly', priority: 0.5 },
   ];
 
-  // Service routes — try Directus, fall back to known slugs
   let serviceSlugs = FALLBACK_SERVICE_SLUGS;
   try {
     const services = await getServices();
@@ -57,7 +56,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  // News routes — dynamic from Directus
   let newsEntries: Entry[] = [];
   try {
     const articles = await getNews(100);
@@ -69,7 +67,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
   } catch {}
 
-  // Job routes — try Directus, fall back to known slugs
   let jobEntries: Entry[] = FALLBACK_JOB_SLUGS.map((slug) => ({
     path: `/jobs/${slug}`,
     lastModified: now,

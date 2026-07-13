@@ -14,13 +14,11 @@ export async function POST(request: Request) {
     const cvEntry = formData.get('cv_file');
     const cvFile = cvEntry instanceof File && cvEntry.size > 0 ? cvEntry : null;
 
-    // Required field validation
     const emailValid = !!email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     if (!job_id || !name || name.length < 2 || !emailValid || !cover_letter || cover_letter.length < 20) {
       return NextResponse.json({ error: 'Invalid form data' }, { status: 400 });
     }
 
-    // CV file validation (if provided)
     if (cvFile) {
       if (cvFile.type !== 'application/pdf') {
         return NextResponse.json({ error: 'CV must be a PDF file' }, { status: 400 });
@@ -30,7 +28,6 @@ export async function POST(request: Request) {
       }
     }
 
-    // Attempt Directus submission if configured
     const directusUrl = process.env.NEXT_PUBLIC_DIRECTUS_URL;
     const token = process.env.DIRECTUS_ADMIN_TOKEN;
 
@@ -38,7 +35,6 @@ export async function POST(request: Request) {
       try {
         let cv_file_id: string | null = null;
 
-        // Upload CV to Directus assets
         if (cvFile) {
           const uploadBody = new FormData();
           uploadBody.append('file', cvFile, cvFile.name);
@@ -53,7 +49,6 @@ export async function POST(request: Request) {
           }
         }
 
-        // Create job_applications record
         const res = await fetch(`${directusUrl}/items/job_applications`, {
           method: 'POST',
           headers: {
@@ -74,7 +69,7 @@ export async function POST(request: Request) {
           console.error('Directus rejected job_applications write:', res.status, await res.text());
         }
       } catch {
-        // Directus not reachable — submission accepted, not persisted
+        // if Directus is down we still tell the applicant it went through, just nothing gets saved
       }
     }
 

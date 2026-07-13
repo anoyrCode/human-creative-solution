@@ -58,9 +58,7 @@ export default async function NewsDetailPage({
   let article = null;
   try {
     article = await getNewsBySlug(slug);
-  } catch {
-    // Directus not yet configured
-  }
+  } catch {}
 
   if (!article) notFound();
 

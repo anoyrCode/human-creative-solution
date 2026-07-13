@@ -15,7 +15,6 @@ export async function POST(request: Request) {
     const body = await request.json();
     const data = contactSchema.parse(body);
 
-    // Submit to Directus if configured
     const directusUrl = process.env.NEXT_PUBLIC_DIRECTUS_URL;
     const token = process.env.DIRECTUS_ADMIN_TOKEN;
     if (directusUrl && token) {
@@ -32,7 +31,7 @@ export async function POST(request: Request) {
           console.error('Directus rejected contact_submissions write:', res.status, await res.text());
         }
       } catch {
-        // Directus not reachable — submission accepted, not persisted
+        // same deal here — don't block the visitor just because the CMS is unreachable
       }
     }
 

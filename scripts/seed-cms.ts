@@ -15,7 +15,7 @@ const BASE  = process.env.DIRECTUS_URL            ?? 'http://localhost:8055';
 const EMAIL = process.env.DIRECTUS_ADMIN_EMAIL    ?? 'admin@humancreativesolution.id';
 const PASS  = process.env.DIRECTUS_ADMIN_PASSWORD ?? '';
 
-// ── primitives ─────────────────────────────────────────────────────────────
+// primitives
 
 async function login(): Promise<string> {
   const r = await fetch(`${BASE}/auth/login`, {
@@ -55,7 +55,7 @@ async function patchSingleton(token: string, collection: string, data: Record<st
   }
 }
 
-// ── site_settings ─────────────────────────────────────────────────────────
+// site_settings
 
 async function seedSiteSettings(token: string): Promise<void> {
   await patchSingleton(token, 'site_settings', {
@@ -73,7 +73,7 @@ async function seedSiteSettings(token: string): Promise<void> {
   console.log('  ✓ site_settings');
 }
 
-// ── services ──────────────────────────────────────────────────────────────
+// services
 
 async function seedServices(token: string): Promise<void> {
   const services: Record<string, unknown>[] = [
@@ -170,7 +170,7 @@ async function seedServices(token: string): Promise<void> {
   }
 }
 
-// ── jobs ──────────────────────────────────────────────────────────────────
+// jobs
 
 async function seedJobs(token: string): Promise<void> {
   await post(token, 'jobs', {
@@ -219,7 +219,7 @@ async function seedJobs(token: string): Promise<void> {
   console.log('  ✓ Job: Community Manager');
 }
 
-// ── main ───────────────────────────────────────────────────────────────────
+// main
 
 async function main(): Promise<void> {
   console.log(`\nDirectus CMS Seed`);

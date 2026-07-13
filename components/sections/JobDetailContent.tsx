@@ -278,7 +278,7 @@ export default function JobDetailContent({ job }: Props) {
                 style={{ background: 'rgba(203,164,71,0.35)' }}
               >
                 {cols.map((col, ci) => {
-                  // Column metadata — labels are legal/HR semantic equivalents; asides paraphrased from intro paragraph above
+                  // labels map loosely to HR terms, asides just restate the intro above
                   const COL_META = [
                     { numeral: 'I', label: t('col_duties'), aside: t('col_duties_sub') },
                     { numeral: 'II', label: t('col_reqs'), aside: t('col_reqs_sub') },
