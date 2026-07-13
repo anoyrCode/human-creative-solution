@@ -234,6 +234,7 @@ const SCHEMA: CollDef[] = [
     fields: [
       { field: 'name',        type: 'string',  meta: { interface: 'input', required: false } },
       { field: 'logo',        type: 'uuid',    meta: { interface: 'file-image', special: ['file'] } },
+      { field: 'logo_bg',     type: 'string',  schema: { default_value: 'light' }, meta: { interface: 'select-dropdown', note: 'Pilih Dark kalau logo punya background putih/transparan agar tetap terlihat', options: { choices: [{ text: 'Light (card putih)', value: 'light' }, { text: 'Dark (card gelap)', value: 'dark' }] } } },
       { field: 'website_url', type: 'string',  meta: { interface: 'input' } },
       { field: 'order',       type: 'integer', schema: { default_value: 0 },       meta: { interface: 'input' } },
       { field: 'status',      type: 'string',  schema: { default_value: 'active' }, meta: { interface: 'select-dropdown', options: { choices: [{ text: 'Active', value: 'active' }, { text: 'Inactive', value: 'inactive' }] } } },
@@ -288,17 +289,28 @@ async function setupRelations(token: string): Promise<void> {
   });
   console.log('  job_applications.job_id → jobs ✓');
 
-  // partners.logo → directus_files
+  // File/image fields → directus_files
   // A uuid field with special:['file'] does NOT auto-create the FK relation,
   // so the admin file picker selects an image but never binds it. Create it explicitly.
-  await api(token, 'POST', '/relations', {
-    collection: 'partners',
-    field: 'logo',
-    related_collection: 'directus_files',
-    schema: { on_delete: 'SET NULL' },
-    meta: { sort_field: null },
-  });
-  console.log('  partners.logo → directus_files ✓');
+  const fileFields: Array<{ collection: string; field: string }> = [
+    { collection: 'partners', field: 'logo' },
+    { collection: 'site_settings', field: 'logo' },
+    { collection: 'site_settings', field: 'seo_default_og_image' },
+    { collection: 'services', field: 'cover_image' },
+    { collection: 'news', field: 'cover_image' },
+    { collection: 'pages', field: 'seo_og_image' },
+    { collection: 'job_applications', field: 'cv_file' },
+  ];
+  for (const { collection, field } of fileFields) {
+    await api(token, 'POST', '/relations', {
+      collection,
+      field,
+      related_collection: 'directus_files',
+      schema: { on_delete: 'SET NULL' },
+      meta: { sort_field: null },
+    });
+    console.log(`  ${collection}.${field} → directus_files ✓`);
+  }
 }
 
 // ── public access ──────────────────────────────────────────────────────────
