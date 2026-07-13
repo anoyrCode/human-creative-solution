@@ -1,8 +1,18 @@
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 
+function revalidateBothLocales(path: string, type?: 'page') {
+  if (type) {
+    revalidatePath(path, type);
+    revalidatePath(`/en${path}`, type);
+  } else {
+    revalidatePath(path);
+    revalidatePath(`/en${path}`);
+  }
+}
+
 export async function POST(request: Request) {
-  const secret = process.env.DIRECTUS_WEBHOOK_SECRET;
+  const secret = process.env.REVALIDATE_SECRET;
   const authHeader = request.headers.get('authorization');
 
   if (secret && authHeader !== `Bearer ${secret}`) {
@@ -14,24 +24,24 @@ export async function POST(request: Request) {
 
     switch (collection) {
       case 'services':
-        revalidatePath('/services');
-        revalidatePath('/services/[slug]', 'page');
-        revalidatePath('/');
+        revalidateBothLocales('/services');
+        revalidateBothLocales('/services/[slug]', 'page');
+        revalidateBothLocales('/');
         break;
       case 'news':
-        revalidatePath('/news');
-        revalidatePath('/news/[slug]', 'page');
+        revalidateBothLocales('/news');
+        revalidateBothLocales('/news/[slug]', 'page');
         break;
       case 'jobs':
-        revalidatePath('/jobs');
-        revalidatePath('/jobs/[slug]', 'page');
+        revalidateBothLocales('/jobs');
+        revalidateBothLocales('/jobs/[slug]', 'page');
         break;
       case 'partners':
-        revalidatePath('/');
-        revalidatePath('/about');
+        revalidateBothLocales('/');
+        revalidateBothLocales('/about');
         break;
       default:
-        revalidatePath('/');
+        revalidateBothLocales('/');
     }
 
     return NextResponse.json({ revalidated: true, collection });
